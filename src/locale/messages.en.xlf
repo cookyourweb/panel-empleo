@@ -4122,6 +4122,16 @@
         <target>This month the free allowance has run out for everyone. It renews on <ph id="0" equiv="fecha" disp="fecha"/>.</target>
       </segment>
     </unit>
+    <unit id="cuota.agotada.clave">
+      <notes>
+        <note category="location">src/app/cuota/medidor-de-cuota.ts:1</note>
+        <note category="description">Como seguir gratis con la clave propia de Groq cuando se acaba la cuota</note>
+      </notes>
+      <segment>
+        <source>Si quieres seguir ahora sin pagar, crea una clave gratuita de Groq y añádela en Cuenta → Tu clave de IA: esas generaciones usan tu clave y no cuentan en esta cuota.</source>
+        <target>If you want to keep going now without paying, create a free Groq key and add it in Account → Your AI key: those generations use your key and do not count against this quota.</target>
+      </segment>
+    </unit>
     <unit id="cuota.agotada.cuota">
       <notes>
         <note category="location">src/app/cuota/cuota.ts:1</note>
@@ -4230,6 +4240,69 @@
       <segment>
         <source>Avisarme</source>
         <target>Notify me</target>
+      </segment>
+    </unit>
+
+    <unit id="cuenta.ia.titulo">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note></notes>
+      <segment>
+        <source>Tu clave de IA</source>
+        <target>Your AI key</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.campo">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note></notes>
+      <segment>
+        <source>API key</source>
+        <target>Access token</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.error">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note></notes>
+      <segment>
+        <source>No hemos podido guardar la clave. Prueba de nuevo.</source>
+        <target>We could not save the key. Try again.</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.exito">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note></notes>
+      <segment>
+        <source>Clave guardada correctamente.</source>
+        <target>Key saved successfully.</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.guardar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note></notes>
+      <segment>
+        <source>Guardar clave</source>
+        <target>Save key</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.borrar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note></notes>
+      <segment>
+        <source>Borrar clave</source>
+        <target>Delete key</target>
+      </segment>
+    </unit>
+
+    <unit id="cuenta.ia.ayuda">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Ayuda del bloque BYOK</note></notes>
+      <segment>
+        <source>Guarda tu propia clave de Anthropic o Groq para generar CV y cartas. Groq tiene un nivel gratuito, así que
+      puedes seguir generando sin pagar cuando se acabe tu cuota del mes: las generaciones con tu clave no cuentan en tu cuota.
+      Se guarda cifrada y nunca se muestra completa. Si no tienes clave, puedes usar las 3 generaciones de prueba.</source>
+        <target>Save your own Anthropic or Groq key to generate CVs and cover letters. Groq has a free tier, so you can
+      keep generating without paying when your monthly quota runs out: generations with your key do not count against your quota.
+      It is stored encrypted and never shown in full. If you do not have a key, you can use the 3 free trial generations.</target>
+      </segment>
+    </unit>
+
+    <unit id="cuenta.ia.mostrar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton que muestra u oculta la clave</note></notes>
+      <segment>
+        <source>Mostrar</source>
+        <target>Show</target>
       </segment>
     </unit>
   </file>
