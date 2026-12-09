@@ -48,6 +48,24 @@ describe('MedidorDeCuota', () => {
     expect(raiz.querySelector('[data-cuota-restantes]')).toBeNull();
   });
 
+  it('agotada, por cuota o por tope, dice como seguir gratis con una clave de Groq propia', async () => {
+    const texto =
+      'Si quieres seguir ahora sin pagar, crea una clave gratuita de Groq y añádela en Cuenta → Tu clave de IA: esas generaciones usan tu clave y no cuentan en esta cuota.';
+    for (const cuota of [AGOTADA, { ...AGOTADA, topeAgotado: true }]) {
+      const { raiz } = await pintar({ cuota });
+
+      const aviso = raiz.querySelector('[data-cuota-clave-propia]')!.textContent!.trim();
+      expect(aviso).toBe(texto);
+      expect(aviso.toLowerCase()).not.toMatch(/suscripci|precio|\bplan\b|\bpago\b/);
+    }
+  });
+
+  it('con saldo no se ofrece la clave propia', async () => {
+    const { raiz } = await pintar({ cuota: CUOTA });
+
+    expect(raiz.querySelector('[data-cuota-clave-propia]')).toBeNull();
+  });
+
   it('con saldo para una carta pero no para un CV, lo dice y sigue ofreciendo el aviso', async () => {
     const { raiz } = await pintar({ cuota: { ...CUOTA, usadas: 7.5 } });
 

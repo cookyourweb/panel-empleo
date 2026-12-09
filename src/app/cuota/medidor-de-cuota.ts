@@ -35,6 +35,9 @@ import {
     @if (sinSaldo()) {
       <div class="cuota agotada panel-suave">
         <p data-cuota-agotada>{{ mensajeAgotada() }}</p>
+        <p data-cuota-clave-propia i18n="Como seguir gratis con la clave propia de Groq cuando se acaba la cuota@@cuota.agotada.clave">
+          Si quieres seguir ahora sin pagar, crea una clave gratuita de Groq y añádela en Cuenta → Tu clave de IA: esas generaciones usan tu clave y no cuentan en esta cuota.
+        </p>
 
         @if (enviado()) {
           <p data-interes-enviado i18n="Confirmacion de que se guardo el aviso de interes@@cuota.interes.gracias">

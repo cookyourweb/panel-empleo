@@ -3710,6 +3710,15 @@
         <source>Este mes se ha agotado el cupo gratuito para todo el mundo. Se renueva el <ph id="0" equiv="fecha" disp="fecha"/>.</source>
       </segment>
     </unit>
+    <unit id="cuota.agotada.clave">
+      <notes>
+        <note category="location">src/app/cuota/medidor-de-cuota.ts:1</note>
+        <note category="description">Como seguir gratis con la clave propia de Groq cuando se acaba la cuota</note>
+      </notes>
+      <segment>
+        <source>Si quieres seguir ahora sin pagar, crea una clave gratuita de Groq y añádela en Cuenta → Tu clave de IA: esas generaciones usan tu clave y no cuentan en esta cuota.</source>
+      </segment>
+    </unit>
     <unit id="cuota.agotada.cuota">
       <notes>
         <note category="location">src/app/cuota/cuota.ts:1</note>
@@ -3838,8 +3847,9 @@
     <unit id="cuenta.ia.ayuda">
       <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Ayuda del bloque BYOK</note></notes>
       <segment>
-        <source>Guarda tu propia clave de Anthropic para generar CV y cartas. Se guarda cifrada y nunca se muestra completa.
-      Si no tienes clave, puedes usar las 3 generaciones de prueba.</source>
+        <source>Guarda tu propia clave de Anthropic o Groq para generar CV y cartas. Groq tiene un nivel gratuito, así que
+      puedes seguir generando sin pagar cuando se acabe tu cuota del mes: las generaciones con tu clave no cuentan en tu cuota.
+      Se guarda cifrada y nunca se muestra completa. Si no tienes clave, puedes usar las 3 generaciones de prueba.</source>
       </segment>
     </unit>
 

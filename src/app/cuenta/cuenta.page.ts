@@ -174,7 +174,9 @@ export class CuentaPage {
     this.errorDeClave.set(false);
     this.exitoDeClave.set(false);
     try {
-      await this.repositorio.guardarClave('anthropic', this.valorClave());
+      const clave = this.valorClave().trim();
+      // Las claves de Groq empiezan por gsk_; las de Anthropic por sk-ant-. El servidor valida el prefijo.
+      await this.repositorio.guardarClave(clave.startsWith('gsk_') ? 'groq' : 'anthropic', clave);
       this.claveConfigurada.set(true);
       this.trialRestante.set(0);
       this.valorClave.set('');
