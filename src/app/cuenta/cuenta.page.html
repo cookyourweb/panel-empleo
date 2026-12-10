@@ -310,9 +310,9 @@
     </p>
     <p class="resultado" role="status" aria-live="polite" data-estado-ia>
       @if (claveConfigurada()) {
-        Clave configurada. Te quedan {{ trialRestante() }} generaciones gratuitas.
+        <ng-container i18n="Aviso de clave configurada y pruebas que quedan@@cuenta.ia.estado.configurada">Clave configurada. Te quedan {{ trialRestante() }} generaciones gratuitas.</ng-container>
       } @else {
-        No has configurado tu clave. Trials restantes: {{ trialRestante() }}.
+        <ng-container i18n="Aviso de que no hay clave y pruebas que quedan@@cuenta.ia.estado.sinclave">No has configurado tu clave. Trials restantes: {{ trialRestante() }}.</ng-container>
       }
     </p>
     @if (errorDeClave()) {
@@ -328,22 +328,30 @@
     <div class="campo">
       <label for="clave-ia" i18n="Etiqueta de la API key@@cuenta.ia.campo">API key</label>
       <input id="clave-ia" [type]="mostrarClave() ? 'text' : 'password'" (input)="onClaveInput($event)" [attr.aria-invalid]="errorDeClave() ? 'true' : null" aria-describedby="cuenta-ia-ayuda" data-campo-clave />
-      <button type="button" class="boton boton--neutro boton--compacto" (click)="alternarMostrarClave()" i18n="Boton que muestra u oculta la clave@@cuenta.ia.mostrar">
-        @if (mostrarClave()) { Ocultar } @else { Mostrar }
+      <button type="button" class="boton boton--neutro boton--compacto" (click)="alternarMostrarClave()">
+        @if (mostrarClave()) {
+          <ng-container i18n="Boton que oculta la clave@@cuenta.ia.ocultar">Ocultar</ng-container>
+        } @else {
+          <ng-container i18n="Boton que muestra la clave@@cuenta.ia.mostrar">Mostrar</ng-container>
+        }
       </button>
     </div>
     <p class="pista" data-ayuda-api>
-      ¿No tienes clave? Consíguela en
+      <ng-container i18n="Inicio de donde conseguir una clave@@cuenta.ia.consigue.inicio">¿No tienes clave? Consíguela en</ng-container>
       <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic</a>
-      o
+      <ng-container i18n="Union entre Anthropic y Groq@@cuenta.ia.consigue.o">o</ng-container>
       <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a>.
     </p>
-    <p class="pista" data-ayuda-historia>
+    <p class="pista" data-ayuda-historia i18n="Aviso de que la herramienta es gratuita con la clave propia@@cuenta.ia.gratis">
       Esta herramienta es gratuita y puedes usarla con tus propios créditos de IA. Así pagas solo lo que consumes.
     </p>
     <div class="acciones">
-      <button type="button" class="boton boton--primario" [disabled]="guardandoClave() || !valorClave().trim()" (click)="guardarClave()" i18n="Boton que guarda la API key@@cuenta.ia.guardar">
-        @if (guardandoClave()) { Guardando… } @else { Guardar clave }
+      <button type="button" class="boton boton--primario" [disabled]="guardandoClave() || !valorClave().trim()" (click)="guardarClave()">
+        @if (guardandoClave()) {
+          <ng-container i18n="Boton de guardar la clave mientras se guarda@@cuenta.ia.guardando">Guardando…</ng-container>
+        } @else {
+          <ng-container i18n="Boton que guarda la API key@@cuenta.ia.guardar">Guardar clave</ng-container>
+        }
       </button>
       <button type="button" class="boton boton--neutro" [disabled]="guardandoClave()" (click)="borrarClave()" i18n="Boton que borra la API key@@cuenta.ia.borrar">
         Borrar clave
