@@ -4254,7 +4254,7 @@
       <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note></notes>
       <segment>
         <source>API key</source>
-        <target>Access token</target>
+        <target>API key</target>
       </segment>
     </unit>
     <unit id="cuenta.ia.error">
@@ -4303,6 +4303,55 @@
       <segment>
         <source>Mostrar</source>
         <target>Show</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.ocultar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton que oculta la clave</note></notes>
+      <segment>
+        <source>Ocultar</source>
+        <target>Hide</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.guardando">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton de guardar la clave mientras se guarda</note></notes>
+      <segment>
+        <source>Guardando…</source>
+        <target>Saving…</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.estado.configurada">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Aviso de clave configurada y pruebas que quedan</note></notes>
+      <segment>
+        <source>Clave configurada. Te quedan <ph id="0" equiv="INTERPOLATION" disp="{{ trialRestante() }}"/> generaciones gratuitas.</source>
+        <target>Key set. You have <ph id="0" equiv="INTERPOLATION" disp="{{ trialRestante() }}"/> free generations left.</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.estado.sinclave">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Aviso de que no hay clave y pruebas que quedan</note></notes>
+      <segment>
+        <source>No has configurado tu clave. Trials restantes: <ph id="0" equiv="INTERPOLATION" disp="{{ trialRestante() }}"/>.</source>
+        <target>You have not set your key. Trials left: <ph id="0" equiv="INTERPOLATION" disp="{{ trialRestante() }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.consigue.inicio">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Inicio de donde conseguir una clave</note></notes>
+      <segment>
+        <source>¿No tienes clave? Consíguela en</source>
+        <target>Don't have a key? Get one from</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.consigue.o">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Union entre Anthropic y Groq</note></notes>
+      <segment>
+        <source>o</source>
+        <target>or</target>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.gratis">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Aviso de que la herramienta es gratuita con la clave propia</note></notes>
+      <segment>
+        <source>Esta herramienta es gratuita y puedes usarla con tus propios créditos de IA. Así pagas solo lo que consumes.</source>
+        <target>This tool is free and you can use it with your own AI credits. That way you only pay for what you use.</target>
       </segment>
     </unit>
   </file>
