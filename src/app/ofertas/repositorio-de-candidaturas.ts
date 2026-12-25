@@ -14,4 +14,7 @@ import { Candidatura } from './dominio';
  */
 export abstract class RepositorioDeCandidaturas {
   abstract listar(): Promise<Candidatura[]>;
+
+  /** De quien son los datos, si la fuente es de una persona; null si no ha entrado nadie. */
+  duena?(): string | null;
 }
