@@ -1,4 +1,4 @@
-import { isDevMode } from '@angular/core';
+import { inject, isDevMode } from '@angular/core';
 import { Routes } from '@angular/router';
 
 import { conPerfil, sinPerfil } from './alta/con-perfil';
@@ -19,6 +19,7 @@ import { elegirRepositorio } from './ofertas/elegir-repositorio';
 import { elegirFuenteDeAcciones, FuenteDeAcciones } from './ofertas/fuente-de-acciones';
 import { RepositorioDeCandidaturas } from './ofertas/repositorio-de-candidaturas';
 import { ALTA_CON_BACKEND, ENCAJE_CON_BACKEND } from './configuracion';
+import { Sesion } from './sesion/sesion';
 import { soloConSesion } from './sesion/solo-con-sesion';
 
 /** Which backend-dependent features are exposed. See configuracion.ts. */
@@ -78,7 +79,11 @@ export function crearRutas({ alta, encaje }: InterruptoresDeRutas): Routes {
       // comparten las mismas candidaturas, y abrir una no vuelve a pedirlas.
       providers: [
         CandidaturasStore,
-        { provide: RepositorioDeCandidaturas, useClass: elegirRepositorio(isDevMode()) },
+        // Factoria y no useClass: la eleccion depende de la sesion, que solo se sabe en ejecucion.
+        {
+          provide: RepositorioDeCandidaturas,
+          useFactory: () => new (elegirRepositorio(isDevMode(), inject(Sesion).activa()))(),
+        },
         { provide: FuenteDeAcciones, useClass: elegirFuenteDeAcciones(isDevMode()) },
         { provide: EditorDeCandidaturas, useClass: elegirEditor(isDevMode()) },
         { provide: FuenteDeEncaje, useClass: elegirFuenteDeEncaje(encaje) },

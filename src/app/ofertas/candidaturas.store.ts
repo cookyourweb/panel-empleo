@@ -59,6 +59,8 @@ export class CandidaturasStore {
   private ultimaMarcada: string | null = null;
   private readonly papelera = signal<Eliminada[]>([]);
   private readonly todas = signal<Candidatura[]>([]);
+  /** De quien es lo cargado: el store vive en la ruta y sobrevive a cerrar sesion. */
+  private duena: string | null = null;
   private readonly filtro = signal<EstadoDeCandidatura | null>(null);
   private readonly texto = signal('');
   private readonly ordenActual = signal<Orden | null>(null);
@@ -273,12 +275,20 @@ export class CandidaturasStore {
    * pintandose.
    */
   async cargar(): Promise<void> {
+    const duena = this.repositorio.duena?.() ?? null;
+    if (duena !== this.duena) {
+      // Antes de pedir nada: lo de la anterior no puede verse ni un momento.
+      this.duena = duena;
+      this.olvidar();
+    }
     await this.tareas.run(async () => {
       const [candidaturas, opciones, eliminadas] = await Promise.all([
         this.repositorio.listar(),
         this.editor?.opciones() ?? null,
         this.editor?.eliminadas() ?? [],
       ]);
+      // Si entretanto cambio la sesion, esta respuesta ya no es de quien mira.
+      if ((this.repositorio.duena?.() ?? null) !== duena) return;
       this.todas.set(candidaturas);
       this.opciones.set(opciones ? { ...opciones, ...OPCIONES_FIJAS } : null);
       this.papelera.set(
@@ -288,6 +298,14 @@ export class CandidaturasStore {
         }),
       );
     });
+  }
+
+  private olvidar(): void {
+    this.todas.set([]);
+    this.papelera.set([]);
+    this.opciones.set(null);
+    this.marcadas.set(new Set());
+    this.ofertasPermitidas.set(null);
   }
 
   /**

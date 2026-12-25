@@ -25,10 +25,10 @@ candidate reviews and decides.
 
 | Mode | Command | Data | Sign-in |
 |---|---|---|---|
-| Demo data | `npx ng serve --configuration production` | Sample data bundled with the project | Yes |
+| Production build | `npx ng serve --configuration production` | Your own applications, read from `cv-server` | Yes |
 | Development with real data | `npm start` | Local files and a local bridge that are not in this repository | Yes |
 
-You can run the demo data right after cloning (the panel still asks for an invited Google account). The development mode needs files and a bridge
+The production build asks for an invited Google account and shows only that account's rows. The development mode needs files and a bridge
 that live outside this public repository (see [Development](#development)).
 
 Looking for work is usually a collection of disconnected tools. Jobs are discovered on
@@ -150,8 +150,8 @@ That is the criterion that decides what gets built next.
 ### What is built, and what is not
 
 The panel already has the screens a candidate uses every day. The table, the side panel
-and the detail page run on sample data in the demo build. Actions, editing and deleting
-only work with real data in development: the demo has none of them switched on.
+and the detail page read your applications from `cv-server` in the production build, read only. Actions, editing and deleting
+only work in development.
 
 | Screen | What you can do |
 |---|---|
@@ -168,8 +168,7 @@ Not built yet:
 - Interview preparation view.
 - Panel-owned storage. Postgres (Neon) is **planned** (ADR-002 in the
   [system repository](https://github.com/cookyourweb/buscartrabajo)), not implemented.
-- Per-user data in production. The public site shows demo data to invited accounts only
-  until each user has their own.
+- Editing in production. Each invited account reads its own applications, but cannot change them yet.
 
 ## Sign-in
 
@@ -194,8 +193,8 @@ its console.
 The guard applies to the whole panel in development and in production. Only the welcome
 page and the sign-in page are public. The public site shows a welcome page, says the
 product is coming soon and that access is by invitation, and links to the CookYourWebAI
-waiting list (our own form, sent to the CookYourWeb AI leads workflow in n8n and stored in Notion; the panel itself stores no data). Until per-user data exists, an invited account sees
-the demo data in production.
+waiting list (our own form, sent to the CookYourWeb AI leads workflow in n8n and stored in Notion; the panel itself stores no data). In production an invited account sees
+its own applications, read from `cv-server`.
 
 | Route | Access | What it shows |
 |---|---|---|
@@ -376,7 +375,7 @@ Requires Node 22, pinned in `.nvmrc`.
 ```bash
 nvm use
 npm ci
-npx ng serve --configuration production   # demo data, sign-in required
+npx ng serve --configuration production   # your data from cv-server, sign-in required
 npm start                                 # development: real data, sign-in
 npx ng test --watch=false                 # 305 component tests
 npm test                                  # those 305 plus 53 design token tests
