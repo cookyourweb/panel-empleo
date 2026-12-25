@@ -48,3 +48,10 @@ Thumbs.db
 
 # Registro local de skills para agentes
 .atl/
+
+# Local agent tooling (worktrees, local settings) and Playwright output
+# (reports and traces can contain screenshots with personal data)
+.claude/
+playwright-report/
+test-results/
+blob-report/

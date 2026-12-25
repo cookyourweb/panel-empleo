@@ -38,6 +38,62 @@ function store(candidaturas?: Candidatura[], locale = 'es'): CandidaturasStore {
   return TestBed.inject(CandidaturasStore);
 }
 
+/** El store vive en la ruta y sobrevive a cerrar sesion: no puede guardar lo de otra persona. */
+describe('CandidaturasStore al cambiar de usuaria', () => {
+  function compartido() {
+    const repositorio = {
+      quien: 'ana' as string | null,
+      respuesta: Promise.resolve([UNA]),
+      duena() {
+        return this.quien;
+      },
+      listar() {
+        return this.respuesta;
+      },
+    };
+    TestBed.configureTestingModule({
+      providers: [CandidaturasStore, { provide: RepositorioDeCandidaturas, useValue: repositorio }],
+    });
+    return { repositorio, s: TestBed.inject(CandidaturasStore) };
+  }
+
+  it('olvida lo de la anterior antes de que llegue lo de la nueva', async () => {
+    const { repositorio, s } = compartido();
+    await s.cargar();
+
+    repositorio.quien = 'bea';
+    repositorio.respuesta = new Promise(() => {});
+    void s.cargar();
+
+    expect(s.candidaturas()).toEqual([]);
+  });
+
+  it('volver a cargar con la misma no vacia la tabla', async () => {
+    const { repositorio, s } = compartido();
+    await s.cargar();
+
+    repositorio.respuesta = new Promise(() => {});
+    void s.cargar();
+
+    expect(s.candidaturas()).toHaveLength(1);
+  });
+
+  it('una respuesta que llega tarde, pedida por la anterior, se tira', async () => {
+    const { repositorio, s } = compartido();
+    let llega!: (lista: Candidatura[]) => void;
+    repositorio.respuesta = new Promise((resolver) => (llega = resolver));
+    const carga = s.cargar();
+
+    repositorio.quien = 'bea';
+    llega([UNA]);
+    await carga;
+    // PendingTasks.run no devuelve la promesa: hay que dejar que la carga termine.
+    await new Promise((resolver) => setTimeout(resolver));
+
+    expect(s.candidaturas()).toEqual([]);
+  });
+});
+
 describe('CandidaturasStore', () => {
   it('empieza vacio, sin haber cargado nada', () => {
     expect(store().candidaturas()).toEqual([]);
