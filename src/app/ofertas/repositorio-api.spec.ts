@@ -68,4 +68,8 @@ describe('RepositorioApi', () => {
     TestBed.inject(Sesion).cerrar();
     expect(repositorio.duena()).toBeNull();
   });
+
+  it('volver a leer trae lo recien guardado: el panel relee tras cada cambio', () => {
+    expect(repositorio.alDia).toBe(true);
+  });
 });

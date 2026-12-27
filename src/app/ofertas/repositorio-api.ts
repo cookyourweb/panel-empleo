@@ -19,6 +19,8 @@ export class RepositorioApi implements RepositorioDeCandidaturas {
   private readonly configuracion = inject(CONFIGURACION_DE_SESION);
   private readonly sesion = inject(Sesion);
 
+  readonly alDia = true;
+
   duena(): string | null {
     return this.sesion.usuaria()?.sub ?? null;
   }

@@ -17,4 +17,7 @@ export abstract class RepositorioDeCandidaturas {
 
   /** De quien son los datos, si la fuente es de una persona; null si no ha entrado nadie. */
   duena?(): string | null;
+
+  /** Si al volver a listar trae lo recien guardado; el fichero local y la demo, no. */
+  readonly alDia?: boolean;
 }
