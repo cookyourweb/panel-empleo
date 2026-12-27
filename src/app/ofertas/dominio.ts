@@ -41,6 +41,8 @@ export interface Oferta {
   puesto: string;
   /** En que idioma esta escrita. Decide en que idioma se genera el curriculum. */
   idioma: Idioma;
+  /** Nadie ha dicho el idioma: se muestra español, pero se puede elegir a mano. */
+  idiomaSinDato?: true;
 
   /**
    * Lo que sigue es opcional a proposito: la captacion no siempre lo encuentra.
@@ -57,6 +59,8 @@ export interface Oferta {
   tipoContrato?: string;
   modoContratacion?: string;
   palabrasClave?: string;
+  /** De donde salio la oferta. */
+  fuente?: string;
   /** Las etiquetas, ya unidas por comas: aqui solo se leen. */
   tags?: string;
   /** Que alguien comprobo que la oferta existe de verdad. */
@@ -97,6 +101,10 @@ export interface Candidatura {
   id: string;
   oferta: Oferta;
   estado: EstadoDeCandidatura;
+  /** La puntuacion que calcula el sistema, o la que se pone a mano. 0 es un valor. */
+  encaje?: number;
+  /** Lo que conviene mirar antes de presentarse: codigos del sistema o texto propio. */
+  avisos?: string[];
 
   /** Por donde se mando: LinkedIn, portal de la empresa, email... */
   viaEnvio?: string;

@@ -187,5 +187,172 @@ describe('FichaCandidatura', () => {
       expect(ficha.querySelector('form')).toBeNull();
       expect(ficha.textContent).not.toContain('No quiero esto');
     });
+
+    /** Abre la edicion y recoge lo que se manda al guardar. */
+    async function editando(una: Candidatura = BASE) {
+      const guardadas: CambiosDeCandidatura[] = [];
+      const ficha = await pintar(una, {
+        opciones: OPCIONES,
+        alGuardar: async (_id, cambios) => {
+          guardadas.push(cambios);
+        },
+      });
+      ficha.querySelector<HTMLButtonElement>('[data-editar]')!.click();
+      await estable();
+      return { ficha, guardadas };
+    }
+
+    async function guardarYa(ficha: HTMLElement) {
+      ficha.querySelector<HTMLButtonElement>('[data-guardar]')!.click();
+      await estable();
+    }
+
+    const chips = (ficha: HTMLElement) => [...ficha.querySelectorAll('[data-aviso] span')].map((e) => e.textContent?.trim());
+
+    async function anadirAviso(ficha: HTMLElement, texto: string) {
+      escribir(ficha, 'avisos', texto);
+      await estable();
+      ficha.querySelector<HTMLButtonElement>('[data-anadir-aviso]')!.click();
+      await estable();
+    }
+
+    it('cada campo nuevo tiene su control: fecha, numero, idioma, texto y lista', async () => {
+      const { ficha } = await editando();
+      const tipo = (clave: string) => ficha.querySelector<HTMLInputElement>(`#editar-${clave}`)?.type;
+
+      expect(tipo('fechaEnvio')).toBe('date');
+      expect(tipo('encaje')).toBe('number');
+      expect(tipo('fuente')).toBe('text');
+      expect([...ficha.querySelectorAll<HTMLOptionElement>('#editar-idioma option')].map((o) => o.value)).toEqual(['', 'es', 'en']);
+      expect(ficha.querySelector('label[for="editar-avisos"]')?.textContent).toContain('Avisos');
+    });
+
+    it('el estado se puede poner a mano, salvo Aprobado, que genera un CV', async () => {
+      const { ficha, guardadas } = await editando();
+      const estados = [...ficha.querySelectorAll<HTMLOptionElement>('#editar-estado option')].map((o) => o.value);
+
+      expect(estados).not.toContain('Aprobado');
+      expect(estados).not.toContain('');
+      escribir(ficha, 'estado', 'Entrevista');
+      await guardarYa(ficha);
+      expect(guardadas).toEqual([{ estado: 'Entrevista' }]);
+    });
+
+    it('una que ya esta en Aprobado lo enseña, y no lo reenvia si no se toca', async () => {
+      const { ficha, guardadas } = await editando({ ...BASE, estado: 'Aprobado' });
+
+      expect(ficha.querySelector<HTMLSelectElement>('#editar-estado')?.value).toBe('Aprobado');
+      escribir(ficha, 'notas', 'x');
+      await guardarYa(ficha);
+      expect(guardadas).toEqual([{ notas: 'x' }]);
+    });
+
+    it('cada campo automatico lleva una ayuda que se lee con el campo', async () => {
+      const { ficha } = await editando();
+
+      for (const clave of ['estado', 'fechaEnvio', 'fechaEntrevista', 'encaje', 'avisos', 'idioma', 'fuente', 'cv', 'carta', 'cvUsado', 'avisoAutonoma', 'emailEnviado']) {
+        const id = ficha.querySelector(`#editar-${clave}`)?.getAttribute('aria-describedby');
+        expect(ficha.querySelector(`#${id}`)?.textContent?.trim(), clave).toBeTruthy();
+      }
+      expect(ficha.querySelector('#editar-notas')?.getAttribute('aria-describedby')).toBeNull();
+      expect(ficha.querySelector('#ayuda-fechaEnvio')?.textContent).toContain('Enviado');
+    });
+
+    it('quitar y añadir avisos manda la lista que queda', async () => {
+      const { ficha, guardadas } = await editando({ ...BASE, avisos: ['salario_bajo', 'ubicacion'] });
+
+      expect(chips(ficha)).toEqual(['Salario bajo', 'Ubicación lejana']);
+      const quitar = ficha.querySelector<HTMLButtonElement>('[data-aviso] button')!;
+      expect(quitar.getAttribute('aria-label')).toContain('Salario bajo');
+      quitar.click();
+      await estable();
+      await anadirAviso(ficha, '  Piden viajar ');
+      expect(ficha.querySelector<HTMLInputElement>('#editar-avisos')?.value).toBe('');
+      await guardarYa(ficha);
+
+      expect(guardadas).toEqual([{ avisos: ['ubicacion', 'Piden viajar'] }]);
+    });
+
+    it('Enter en el aviso lo añade sin guardar la ficha', async () => {
+      const { ficha, guardadas } = await editando();
+      escribir(ficha, 'avisos', 'Piden viajar');
+      const tecla = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+      ficha.querySelector('#editar-avisos')!.dispatchEvent(tecla);
+      await estable();
+
+      expect(tecla.defaultPrevented).toBe(true);
+      expect(chips(ficha)).toEqual(['Piden viajar']);
+      expect(guardadas).toEqual([]);
+    });
+
+    it('ni vacios ni repetidos', async () => {
+      const { ficha } = await editando({ ...BASE, avisos: ['a'] });
+
+      await anadirAviso(ficha, '   ');
+      await anadirAviso(ficha, 'a');
+
+      expect(chips(ficha)).toEqual(['a']);
+    });
+
+    it('un aviso escrito y sin añadir no se pierde al guardar', async () => {
+      const { ficha, guardadas } = await editando();
+
+      escribir(ficha, 'avisos', 'Piden viajar');
+      await guardarYa(ficha);
+
+      expect(guardadas).toEqual([{ avisos: ['Piden viajar'] }]);
+    });
+
+    it('el formulario se guarda tambien con su propio boton de envio (Enter)', async () => {
+      const { ficha, guardadas } = await editando();
+
+      escribir(ficha, 'notas', 'x');
+      ficha.querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
+      await estable();
+
+      expect(guardadas).toEqual([{ notas: 'x' }]);
+    });
+
+    it('un encaje imposible se dice en la ficha y no se manda nada', async () => {
+      const { ficha, guardadas } = await editando();
+
+      escribir(ficha, 'encaje', '5000');
+      await guardarYa(ficha);
+
+      expect(ficha.querySelector('[role="alert"]')?.textContent).toContain('-2000');
+      expect(guardadas).toEqual([]);
+    });
+
+    it('una fecha o un numero a medias no se toma por vaciado', async () => {
+      const { ficha, guardadas } = await editando({ ...BASE, fechaEnvio: '2026-09-01' });
+      const fecha = ficha.querySelector<HTMLInputElement>('#editar-fechaEnvio')!;
+
+      escribir(ficha, 'fechaEnvio', '');
+      Object.defineProperty(fecha, 'validity', { value: { badInput: true } });
+      await guardarYa(ficha);
+
+      expect(ficha.querySelector('[role="alert"]')?.textContent).toContain('Fecha envío');
+      expect(guardadas).toEqual([]);
+    });
+
+    it('lo que cambie por detras mientras se edita no se reenvia como propio', async () => {
+      const { ficha, guardadas } = await editando({ ...BASE, fechaEnvio: '2026-09-01' });
+
+      pintada.componentRef.setInput('candidatura', { ...BASE, fechaEnvio: '2026-09-05' });
+      await estable();
+      escribir(ficha, 'notas', 'x');
+      await guardarYa(ficha);
+
+      expect(guardadas).toEqual([{ notas: 'x' }]);
+    });
+
+    it('la lectura enseña encaje 0, avisos legibles y la fuente', async () => {
+      const ficha = await pintar({ ...BASE, encaje: 0, avisos: ['posible_duplicada', 'otro'], oferta: { ...BASE.oferta, fuente: 'LinkedIn' } });
+      const dato = (clave: string) => ficha.querySelector(`[data-campo="${clave}"] dd`)?.textContent?.trim();
+
+      expect(dato('encaje')).toBe('0');
+      expect(dato('avisos')).toBe('Posible duplicada, otro');
+      expect(dato('fuente')).toBe('LinkedIn');
+    });
   });
 });

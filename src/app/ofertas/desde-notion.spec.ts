@@ -39,7 +39,7 @@ describe('candidaturaDesdeRegistro', () => {
     expect(una).toEqual({
       id: 'n1',
       estado: 'Enviado',
-      oferta: { id: 'n1', empresa: 'Nordlicht Logistics', puesto: 'Staff Frontend Engineer', idioma: 'es' },
+      oferta: { id: 'n1', empresa: 'Nordlicht Logistics', puesto: 'Staff Frontend Engineer', idioma: 'es', idiomaSinDato: true },
     });
   });
 
@@ -145,5 +145,32 @@ describe('candidaturaDesdeRegistro', () => {
 
   it('trae cuando entro la ficha en Notion, para ordenar por lo mas reciente', () => {
     expect(candidaturaDesdeRegistro({ ...base, creada: '2026-10-05T18:00:00.000Z' })?.creada).toBe('2026-10-05T18:00:00.000Z');
+  });
+});
+
+describe('candidaturaDesdeRegistro · lo que rellena el sistema', () => {
+  const BASE = { id: 'f1', empresa: 'Acme', puesto: 'Dev', estado: 'Pendiente', idioma: 'es' };
+
+  it('trae el encaje (0 incluido), los avisos y la fuente', () => {
+    const una = candidaturaDesdeRegistro({ ...BASE, encaje: 0, avisos: ['salario_bajo'], fuente: 'LinkedIn' });
+
+    expect(una?.encaje).toBe(0);
+    expect(una?.avisos).toEqual(['salario_bajo']);
+    expect(una?.oferta.fuente).toBe('LinkedIn');
+  });
+
+  it('lo que no sea un numero o una lista de textos se descarta', () => {
+    const una = candidaturaDesdeRegistro({ ...BASE, encaje: '7' as unknown as number, avisos: [3, ''] });
+
+    expect(una).not.toHaveProperty('encaje');
+    expect(una).not.toHaveProperty('avisos');
+  });
+
+  it('sin idioma se muestra español pero queda anotado que nadie lo ha dicho', () => {
+    const sin = candidaturaDesdeRegistro({ ...BASE, idioma: undefined });
+
+    expect(sin?.oferta.idioma).toBe('es');
+    expect(sin?.oferta.idiomaSinDato).toBe(true);
+    expect(candidaturaDesdeRegistro(BASE)?.oferta).not.toHaveProperty('idiomaSinDato');
   });
 });

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { CandidaturasStore } from './candidaturas.store';
 import { Candidatura, MODALIDADES } from './dominio';
-import { CambiosDeCandidatura } from './edicion';
+import { CambiosDeCandidatura, OPCIONES_FIJAS } from './edicion';
 import { EditorDeCandidaturas } from './editor-de-candidaturas';
 import { RepositorioDeCandidaturas } from './repositorio-de-candidaturas';
 
@@ -399,7 +399,8 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
       const s = conEditor(async () => undefined);
       await s.cargar();
 
-      expect(s.opcionesDeEdicion()).toEqual({ fase: ['CV enviado'], modalidad: [...MODALIDADES] });
+      expect(s.opcionesDeEdicion()).toEqual({ fase: ['CV enviado'], ...OPCIONES_FIJAS });
+      expect(s.opcionesDeEdicion()?.['modalidad']).toEqual([...MODALIDADES]);
     });
 
     it('cuando Notion lo acepta, el cambio se ve ya en la tabla', async () => {

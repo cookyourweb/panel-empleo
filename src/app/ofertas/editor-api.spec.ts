@@ -18,7 +18,8 @@ describe('EditorApi', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([]),
+        // Un 401 lleva a la pantalla de entrada: tiene que existir.
+        provideRouter([{ path: 'entrar', children: [] }]),
         provideHttpClient(withInterceptors([conToken])),
         provideHttpClientTesting(),
         EditorApi,
@@ -83,6 +84,16 @@ describe('EditorApi', () => {
 
     await expect(resultado).rejects.toThrow(frase);
     await expect(resultado).rejects.not.toThrow('servicio no disponible x');
+  });
+
+  it('encaje, avisos y fechas llegan al servidor con su tipo', async () => {
+    const cambios = { encaje: 0, avisos: [], fechaEnvio: '', fuente: '' };
+    const resultado = editor.guardar('f1', cambios);
+    const peticion = http.expectOne(`${URL_API}/candidaturas/f1`);
+
+    expect(peticion.request.serializeBody()).toBe('{"encaje":0,"avisos":[],"fechaEnvio":"","fuente":""}');
+    peticion.flush({ ok: true });
+    await resultado;
   });
 
   it('deshacer lo pide al servidor, que sabe como estaba, y devuelve ese estado', async () => {

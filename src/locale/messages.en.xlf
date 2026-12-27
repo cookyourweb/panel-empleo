@@ -1124,12 +1124,12 @@
     </unit>
     <unit id="ficha.avisoNoEditable">
       <notes>
-        <note category="location">src/app/ofertas/ficha-candidatura.html:138,143</note>
+        <note category="location">src/app/ofertas/ficha-candidatura.html:200,205</note>
         <note category="description">Aviso de lo que no se edita aqui</note>
       </notes>
       <segment>
-        <source> El estado se cambia con las acciones; la fecha de envío y el contenido de la página, en Notion. </source>
-        <target> Status is changed with the actions; the sent date and the page content are edited in Notion. </target>
+        <source> El contenido de la página se edita en Notion. </source>
+        <target> The page content is edited in Notion. </target>
       </segment>
     </unit>
     <unit id="ficha.grupoVacio">
@@ -4280,6 +4280,246 @@
       <segment>
         <source>Ahora está en: <ph id="0" equiv="estado" disp="estado"/>.</source>
         <target>Current status: <ph id="0" equiv="estado" disp="estado"/>.</target>
+      </segment>
+    </unit>
+    <unit id="ficha.encajeNoValido">
+      <notes>
+        <note category="location">src/app/ofertas/edicion.ts:156</note>
+        <note category="description">Puntuacion fuera de rango</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="campo" disp="etiqueta"/> tiene que ser un número entero entre -2000 y 2000.</source>
+        <target><ph id="0" equiv="campo" disp="campo"/>: it must be a whole number between -2000 and 2000.</target>
+      </segment>
+    </unit>
+    <unit id="campo.fuente">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:51</note>
+        <note category="description">Nombre de campo</note>
+      </notes>
+      <segment>
+        <source>Fuente</source>
+        <target>Source</target>
+      </segment>
+    </unit>
+    <unit id="campo.encaje">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:52</note>
+        <note category="description">Nombre de campo</note>
+      </notes>
+      <segment>
+        <source>Puntuación de encaje</source>
+        <target>Match score</target>
+      </segment>
+    </unit>
+    <unit id="campo.avisos">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:53</note>
+        <note category="description">Nombre de campo</note>
+      </notes>
+      <segment>
+        <source>Avisos</source>
+        <target>Warnings</target>
+      </segment>
+    </unit>
+    <unit id="aviso.salarioBajo">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:73</note>
+        <note category="description">Aviso de una oferta</note>
+      </notes>
+      <segment>
+        <source>Salario bajo</source>
+        <target>Low salary</target>
+      </segment>
+    </unit>
+    <unit id="aviso.ubicacion">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:74</note>
+        <note category="description">Aviso de una oferta</note>
+      </notes>
+      <segment>
+        <source>Ubicación lejana</source>
+        <target>Far location</target>
+      </segment>
+    </unit>
+    <unit id="aviso.duplicada">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:75</note>
+        <note category="description">Aviso de una oferta</note>
+      </notes>
+      <segment>
+        <source>Posible duplicada</source>
+        <target>Possible duplicate</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.oferta">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:82</note>
+        <note category="description">Ayuda del grupo de datos de la oferta</note>
+      </notes>
+      <segment>
+        <source>Los datos de la oferta se rellenan solos al captarla; puedes corregirlos y el cambio solo lo ves tú.</source>
+        <target>Job details are filled in automatically when the job is captured; you can correct them and only you see the change.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.estado">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:83</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Cambia solo cuando el sistema genera el CV o envía la candidatura; puedes cambiarlo a mano.</source>
+        <target>It changes on its own when the system generates the CV or sends the application; you can change it by hand.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.fechaEnvio">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:84</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Se rellena sola al marcar Enviado; puedes cambiarla. Si la borras, vuelve la fecha automática.</source>
+        <target>Filled in when marked as Sent; you can change it. If you clear it, the automatic date comes back.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.fechaEntrevista">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:85</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Se rellena sola al marcar Entrevista si está vacía; puedes cambiarla.</source>
+        <target>Filled in when marked as Interview if it is empty; you can change it.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.encaje">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:86</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>La calcula el sistema; puedes cambiarla. Si la borras en una Pendiente, se vuelve a calcular.</source>
+        <target>The system calculates it; you can change it. If you clear it on a Pending one, it is calculated again.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.avisos">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:87</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Los añade el sistema al revisar la oferta; puedes quitarlos o escribir los tuyos.</source>
+        <target>The system adds them when it reviews the job; you can remove them or write your own.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.idioma">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:88</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Se detecta al captar la oferta y decide el idioma del CV; puedes corregirlo.</source>
+        <target>Detected when the job is captured and decides the CV language; you can correct it.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.fuente">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:89</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Se anota sola al captar la oferta; puedes corregirla.</source>
+        <target>Noted when the job is captured; you can correct it.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.emailEnviado">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:90</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Puede anotarlo el sistema al enviar; puedes corregirlo.</source>
+        <target>The system may note it when sending; you can correct it.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.cv">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:91</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Se rellena solo al generar el CV; puedes cambiar el enlace.</source>
+        <target>Filled in when the CV is generated; you can change the link.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.carta">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:92</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Se escribe sola al generar el CV; puedes editarla.</source>
+        <target>Written when the CV is generated; you can edit it.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.cvUsado">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:93</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Se anota solo al generar el CV; puedes cambiarlo.</source>
+        <target>Noted when the CV is generated; you can change it.</target>
+      </segment>
+    </unit>
+    <unit id="ayuda.avisoAutonoma">
+      <notes>
+        <note category="location">src/app/ofertas/etiquetas.ts:94</note>
+        <note category="description">Ayuda de un campo</note>
+      </notes>
+      <segment>
+        <source>Puede marcarlo el sistema al escribir la carta; puedes cambiarlo.</source>
+        <target>The system may tick it when writing the cover letter; you can change it.</target>
+      </segment>
+    </unit>
+    <unit id="ficha.aviso.quitar">
+      <notes>
+        <note category="location">src/app/ofertas/ficha-candidatura.html:153,156</note>
+        <note category="description">Boton que quita un aviso de la lista</note>
+      </notes>
+      <segment>
+        <source>Quitar</source>
+        <target> Remove </target>
+      </segment>
+    </unit>
+    <unit id="ficha.aviso.anadir">
+      <notes>
+        <note category="location">src/app/ofertas/ficha-candidatura.html:174,177</note>
+        <note category="description">Boton que añade un aviso a la lista</note>
+      </notes>
+      <segment>
+        <source>Añadir</source>
+        <target> Add </target>
+      </segment>
+    </unit>
+    <unit id="ficha.aviso.quitarEtiqueta">
+      <notes>
+        <note category="location">src/app/ofertas/ficha-candidatura.ts:122</note>
+        <note category="description">Nombre accesible del boton que quita un aviso</note>
+      </notes>
+      <segment>
+        <source>Quitar aviso: <ph id="0" equiv="aviso" disp="nombre"/></source>
+        <target>Remove warning: <ph id="0" equiv="aviso" disp="aviso"/></target>
+      </segment>
+    </unit>
+    <unit id="ficha.campoIncompleto">
+      <notes>
+        <note category="location">src/app/ofertas/ficha-candidatura.ts:196</note>
+        <note category="description">Campo escrito a medias</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="campo" disp="etiqueta"/> está a medias o no es válido.</source>
+        <target><ph id="0" equiv="campo" disp="campo"/>: it is half typed or not valid.</target>
       </segment>
     </unit>
   </file>

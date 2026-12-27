@@ -1,5 +1,5 @@
 import { Bloque, Candidatura } from './dominio';
-import { ETIQUETAS, IDIOMAS_DE_OFERTA, SI, TEXTOS_DE_ENLACE, TITULOS_DE_GRUPO } from './etiquetas';
+import { ETIQUETAS, IDIOMAS_DE_OFERTA, nombreDeAviso, SI, TEXTOS_DE_ENLACE, TITULOS_DE_GRUPO } from './etiquetas';
 import { formatearFecha } from './fecha';
 
 export type TipoDeCampo = 'texto' | 'enlace' | 'email' | 'tel' | 'largo';
@@ -48,6 +48,7 @@ const SECCIONES: { titulo: string; campos: Definicion[] }[] = [
       { clave: 'salario', etiqueta: ETIQUETAS.salario, formato: 'texto', leer: (u) => u.oferta.salario },
       { clave: 'fechaPublicacion', etiqueta: ETIQUETAS.fechaPublicacion, formato: 'fecha', leer: (u) => u.oferta.fechaPublicacion },
       { clave: 'idioma', etiqueta: ETIQUETAS.idioma, formato: 'texto', leer: (u) => IDIOMAS_DE_OFERTA[u.oferta.idioma] },
+      { clave: 'fuente', etiqueta: ETIQUETAS.fuente, formato: 'texto', leer: (u) => u.oferta.fuente },
       { clave: 'tipoContrato', etiqueta: ETIQUETAS.tipoContrato, formato: 'texto', leer: (u) => u.oferta.tipoContrato },
       {
         clave: 'modoContratacion',
@@ -64,6 +65,9 @@ const SECCIONES: { titulo: string; campos: Definicion[] }[] = [
   {
     titulo: TITULOS_DE_GRUPO.Candidatura,
     campos: [
+      // Como texto: un 0 es una puntuacion y tiene que verse.
+      { clave: 'encaje', etiqueta: ETIQUETAS.encaje, formato: 'texto', leer: (u) => u.encaje?.toString() },
+      { clave: 'avisos', etiqueta: ETIQUETAS.avisos, formato: 'texto', leer: (u) => u.avisos?.map(nombreDeAviso).join(', ') },
       { clave: 'fase', etiqueta: ETIQUETAS.fase, formato: 'texto', leer: (u) => u.fase },
       { clave: 'viaEnvio', etiqueta: ETIQUETAS.viaEnvio, formato: 'texto', leer: (u) => u.viaEnvio },
       { clave: 'fechaEnvio', etiqueta: ETIQUETAS.fechaEnvio, formato: 'fecha', leer: (u) => u.fechaEnvio },

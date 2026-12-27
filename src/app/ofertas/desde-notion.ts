@@ -49,6 +49,9 @@ export interface RegistroLocal {
   cvUsado?: string;
   prep?: string;
   avisoAutonoma?: boolean;
+  encaje?: number;
+  avisos?: unknown[];
+  fuente?: string;
   notion?: string;
   creada?: string;
   /** Sin tipo a proposito: se valida bloque a bloque al traducirlo. */
@@ -88,6 +91,9 @@ export function candidaturaDesdeRegistro(registro: RegistroLocal): Candidatura |
     puesto: registro.puesto?.trim() ?? '',
     idioma: registro.idioma === 'en' ? 'en' : 'es',
   };
+  if (registro.idioma !== 'es' && registro.idioma !== 'en') {
+    oferta.idiomaSinDato = true;
+  }
 
   const opcionales = [
     'descripcion',
@@ -99,6 +105,7 @@ export function candidaturaDesdeRegistro(registro: RegistroLocal): Candidatura |
     'modoContratacion',
     'palabrasClave',
     'tags',
+    'fuente',
   ] as const;
   for (const campo of opcionales) {
     const valor = registro[campo]?.trim();
@@ -145,6 +152,16 @@ export function candidaturaDesdeRegistro(registro: RegistroLocal): Candidatura |
 
   if (registro.avisoAutonoma === true) {
     candidatura.avisoAutonoma = true;
+  }
+
+  if (typeof registro.encaje === 'number') {
+    candidatura.encaje = registro.encaje;
+  }
+  const avisos = Array.isArray(registro.avisos)
+    ? registro.avisos.filter((a): a is string => typeof a === 'string' && a.trim() !== '')
+    : [];
+  if (avisos.length) {
+    candidatura.avisos = avisos;
   }
 
   const cuerpo = bloquesDesde(registro.cuerpo);
