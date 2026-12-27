@@ -1939,7 +1939,7 @@
     </unit>
     <unit id="ofertas.aviso.deshacer">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.html:292,296</note>
+        <note category="location">src/app/ofertas/aviso-general.ts:22,27</note>
         <note category="description">Boton que revierte la ultima accion</note>
       </notes>
       <segment>
@@ -2029,7 +2029,7 @@
     </unit>
     <unit id="ofertas.aviso.sinCambios">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:267</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:30</note>
         <note category="description">Aviso de que ningun cambio de estado hizo falta</note>
       </notes>
       <segment>
@@ -2038,7 +2038,7 @@
     </unit>
     <unit id="ofertas.aviso.cambioUna">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:274</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:37</note>
         <note category="description">Aviso de que una ficha cambio de estado</note>
       </notes>
       <segment>
@@ -2047,7 +2047,7 @@
     </unit>
     <unit id="ofertas.aviso.cambioVarias">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:275</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:38</note>
         <note category="description">Aviso de que varias fichas cambiaron de estado</note>
       </notes>
       <segment>
@@ -2056,7 +2056,7 @@
     </unit>
     <unit id="ofertas.aviso.deshecho">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:278</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:41</note>
         <note category="description">Aviso tras deshacer un cambio de estado</note>
       </notes>
       <segment>
@@ -2065,7 +2065,7 @@
     </unit>
     <unit id="ofertas.aviso.errorDesconocido">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:314</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:77</note>
         <note category="description">Motivo cuando el error no trae mensaje</note>
       </notes>
       <segment>
@@ -2074,7 +2074,7 @@
     </unit>
     <unit id="ofertas.aviso.fallo">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:315</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:78</note>
         <note category="description">Aviso de que una accion fallo, con el motivo</note>
       </notes>
       <segment>
@@ -2227,7 +2227,8 @@
     </unit>
     <unit id="alta.anuncio.registrando">
       <notes>
-        <note category="location">src/app/alta/alta.page.ts:33</note>
+        <note category="location">src/app/alta/alta.page.ts:49</note>
+        <note category="location">src/app/cuenta/cuenta.page.ts:39</note>
         <note category="description">Aviso de que se registra el consentimiento</note>
       </notes>
       <segment>
@@ -2263,7 +2264,8 @@
     </unit>
     <unit id="alta.extrayendo.subiendo">
       <notes>
-        <note category="location">src/app/alta/alta.page.ts:24</note>
+        <note category="location">src/app/alta/alta.page.ts:52</note>
+        <note category="location">src/app/cuenta/cuenta.page.ts:40</note>
         <note category="description">Aviso de que se esta subiendo el CV</note>
       </notes>
       <segment>
@@ -2299,7 +2301,7 @@
     </unit>
     <unit id="alta.consentimiento.texto">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:20</note>
+        <note category="location">src/app/compartido/texto-de-consentimiento.ts:17,19</note>
         <note category="description">Que se guarda del CV</note>
       </notes>
       <segment>
@@ -2308,7 +2310,7 @@
     </unit>
     <unit id="alta.consentimiento.textoIa">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:23</note>
+        <note category="location">src/app/compartido/texto-de-consentimiento.ts:20,24</note>
         <note category="description">A quien se envia el CV y para que</note>
       </notes>
       <segment>
@@ -2317,7 +2319,7 @@
     </unit>
     <unit id="alta.consentimiento.textoDerechos">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:28</note>
+        <note category="location">src/app/compartido/texto-de-consentimiento.ts:25,29</note>
         <note category="description">Como borrar el CV o retirar el consentimiento</note>
       </notes>
       <segment>
@@ -2326,7 +2328,7 @@
     </unit>
     <unit id="alta.consentimiento.privacidadAntes">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:32</note>
+        <note category="location">src/app/compartido/texto-de-consentimiento.ts:29,33</note>
         <note category="description">Antes del enlace a la politica de privacidad</note>
       </notes>
       <segment>
@@ -2335,7 +2337,7 @@
     </unit>
     <unit id="alta.consentimiento.privacidad">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:33</note>
+        <note category="location">src/app/compartido/texto-de-consentimiento.ts:36,43</note>
         <note category="description">Enlace a la politica de privacidad</note>
       </notes>
       <segment>
@@ -2353,7 +2355,8 @@
     </unit>
     <unit id="alta.consentimiento.mayor">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:70</note>
+        <note category="location">src/app/alta/consentimiento.ts:48,53</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:145,148</note>
         <note category="description">Casilla de mayoria de edad</note>
       </notes>
       <segment>
@@ -2362,7 +2365,8 @@
     </unit>
     <unit id="alta.consentimiento.error">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:40</note>
+        <note category="location">src/app/alta/consentimiento.ts:54,59</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:157,160</note>
         <note category="description">Error al registrar el consentimiento</note>
       </notes>
       <segment>
@@ -2398,7 +2402,7 @@
     </unit>
     <unit id="alta.subida.rechazo.tamano">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:6</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:7</note>
         <note category="description">Rechazo de la subida, archivo grande</note>
       </notes>
       <segment>
@@ -2407,7 +2411,7 @@
     </unit>
     <unit id="alta.subida.rechazo.tipo">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:7</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:8</note>
         <note category="description">Rechazo de la subida, tipo de archivo</note>
       </notes>
       <segment>
@@ -2416,7 +2420,7 @@
     </unit>
     <unit id="alta.subida.rechazo.ilegible">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:8</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:9</note>
         <note category="description">Rechazo de la subida, sin texto legible</note>
       </notes>
       <segment>
@@ -2425,7 +2429,7 @@
     </unit>
     <unit id="alta.subida.rechazo.sinConsentimiento">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:9</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:10</note>
         <note category="description">Rechazo de la subida, falta consentimiento</note>
       </notes>
       <segment>
@@ -2434,7 +2438,7 @@
     </unit>
     <unit id="alta.subida.rechazo.servidor">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:10</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:11</note>
         <note category="description">Rechazo de la subida, fallo del servidor</note>
       </notes>
       <segment>
@@ -2443,7 +2447,7 @@
     </unit>
     <unit id="alta.subida.titulo">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:23</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:26,30</note>
         <note category="description">Titulo del paso de subida</note>
       </notes>
       <segment>
@@ -2452,7 +2456,7 @@
     </unit>
     <unit id="alta.subida.etiqueta">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:25</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:33,37</note>
         <note category="description">Etiqueta del campo de archivo</note>
       </notes>
       <segment>
@@ -2461,7 +2465,7 @@
     </unit>
     <unit id="alta.subida.pista">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:35</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:71,76</note>
         <note category="description">Pista del formato aceptado</note>
       </notes>
       <segment>
@@ -2470,7 +2474,7 @@
     </unit>
     <unit id="alta.subida.arrastra">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:50</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:64,67</note>
         <note category="description">Texto de la zona de subida</note>
       </notes>
       <segment>
@@ -2479,7 +2483,7 @@
     </unit>
     <unit id="alta.subida.soltar">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:50</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:62,64</note>
         <note category="description">Texto de la zona al arrastrar encima</note>
       </notes>
       <segment>
@@ -2488,7 +2492,7 @@
     </unit>
     <unit id="alta.subida.elegir">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:50</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:68,70</note>
         <note category="description">Boton para elegir el CV</note>
       </notes>
       <segment>
@@ -2497,7 +2501,7 @@
     </unit>
     <unit id="alta.subida.archivoElegido">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:50</note>
+        <note category="location">src/app/compartido/resumen-de-archivo.ts:13,15</note>
         <note category="description">Etiqueta del archivo elegido</note>
       </notes>
       <segment>
@@ -2506,7 +2510,7 @@
     </unit>
     <unit id="alta.subida.aMano">
       <notes>
-        <note category="location">src/app/alta/subida-de-cv.ts:48</note>
+        <note category="location">src/app/compartido/subida-de-cv.ts:95,100</note>
         <note category="description">Boton para rellenar el perfil sin subir CV</note>
       </notes>
       <segment>
@@ -2902,7 +2906,7 @@
     </unit>
     <unit id="cuenta.titulo">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:18</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:53,56</note>
         <note category="description">Titulo de la pagina de cuenta</note>
       </notes>
       <segment>
@@ -2911,7 +2915,7 @@
     </unit>
     <unit id="cuenta.borrada.titulo">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:18</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:29,31</note>
         <note category="description">Titulo de la confirmacion de que la cuenta se ha borrado</note>
       </notes>
       <segment>
@@ -2920,7 +2924,7 @@
     </unit>
     <unit id="cuenta.borrada.introduccion">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:23</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:31,33</note>
         <note category="description">Introduccion de lo que se ha borrado</note>
       </notes>
       <segment>
@@ -2929,7 +2933,7 @@
     </unit>
     <unit id="cuenta.borrada.perfil">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:25</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:33,34</note>
         <note category="description">Se ha borrado el perfil</note>
       </notes>
       <segment>
@@ -2947,7 +2951,7 @@
     </unit>
     <unit id="cuenta.borrada.consentimientos">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:27</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:35,36</note>
         <note category="description">Se han borrado los consentimientos</note>
       </notes>
       <segment>
@@ -3325,7 +3329,7 @@
     </unit>
     <unit id="cuenta.borrada.despues">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:29</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:41,43</note>
         <note category="description">Que pasa ahora que la cuenta esta borrada</note>
       </notes>
       <segment>
@@ -3397,7 +3401,7 @@
     </unit>
     <unit id="cuenta.subir.hecho">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.html:1</note>
+        <note category="location">src/app/cuenta/cuenta.page.ts:41</note>
         <note category="description">Resultado de subir un CV desde la cuenta</note>
       </notes>
       <segment>
@@ -3415,7 +3419,7 @@
     </unit>
     <unit id="cuenta.borrada.salir">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:33</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:46,51</note>
         <note category="description">Boton que cierra la sesion tras borrar la cuenta</note>
       </notes>
       <segment>
@@ -3433,7 +3437,7 @@
     </unit>
     <unit id="cuenta.borrar">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:26</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:312,315</note>
         <note category="description">Boton que inicia el borrado</note>
       </notes>
       <segment>
@@ -3442,7 +3446,7 @@
     </unit>
     <unit id="cuenta.confirmar.titulo">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:37</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:325,327</note>
         <note category="description">Titulo de la confirmacion del borrado</note>
       </notes>
       <segment>
@@ -3460,7 +3464,7 @@
     </unit>
     <unit id="cuenta.error">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:47</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:335,339</note>
         <note category="description">Error al borrar la cuenta</note>
       </notes>
       <segment>
@@ -3469,7 +3473,7 @@
     </unit>
     <unit id="cuenta.confirmar">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:53</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:344,347</note>
         <note category="description">Boton que confirma el borrado</note>
       </notes>
       <segment>
@@ -3478,7 +3482,7 @@
     </unit>
     <unit id="cuenta.borrando">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:80</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:342,344</note>
         <note category="description">Boton de borrar mientras se borra la cuenta</note>
       </notes>
       <segment>
@@ -3487,7 +3491,9 @@
     </unit>
     <unit id="cuenta.cancelar">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:56</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:202,205</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:295,298</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:348,353</note>
         <note category="description">Boton que cancela el borrado</note>
       </notes>
       <segment>
