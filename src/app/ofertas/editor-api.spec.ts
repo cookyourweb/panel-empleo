@@ -54,6 +54,37 @@ describe('EditorApi', () => {
     await expect(resultado).rejects.toThrow('ese cambio de estado no se puede hacer desde el panel');
   });
 
+  it('un 400 nombra el campo como se lee en la ficha, no con su clave interna', async () => {
+    const resultado = editor.guardar('f1', { telefonoContacto: 'x' });
+    http
+      .expectOne(`${URL_API}/candidaturas/f1`)
+      .flush({ ok: false, error: 'telefonoContacto: tiene que ser un texto' }, { status: 400, statusText: 'Bad Request' });
+
+    await expect(resultado).rejects.toThrow('Teléfono contacto: tiene que ser un texto');
+  });
+
+  it('un 409 dice tambien en que estado esta, para saber por que no se puede', async () => {
+    const resultado = editor.guardar('f1', { estado: 'Pendiente' });
+    http.expectOne(`${URL_API}/candidaturas/f1`).flush(
+      { ok: false, error: 'ya llegó a la empresa', estado_actual: 'Enviado' },
+      { status: 409, statusText: 'Conflict' },
+    );
+
+    await expect(resultado).rejects.toThrow('ya llegó a la empresa. Ahora está en: Enviado.');
+  });
+
+  it.each([
+    [401, 'Tu sesión ha caducado'],
+    [404, 'ya no existe'],
+    [503, 'no está disponible'],
+  ])('un %i se explica en castellano llano, sin el texto del servidor', async (status, frase) => {
+    const resultado = editor.guardar('f1', { notas: 'a' });
+    http.expectOne(`${URL_API}/candidaturas/f1`).flush({ ok: false, error: 'servicio no disponible x' }, { status, statusText: 'x' });
+
+    await expect(resultado).rejects.toThrow(frase);
+    await expect(resultado).rejects.not.toThrow('servicio no disponible x');
+  });
+
   it('deshacer lo pide al servidor, que sabe como estaba, y devuelve ese estado', async () => {
     const resultado = editor.deshacerEstado('f 1');
     const peticion = http.expectOne(`${URL_API}/candidaturas/f%201/deshacer-estado`);

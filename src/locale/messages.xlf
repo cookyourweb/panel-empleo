@@ -3818,5 +3818,41 @@
         <source>Avisarme</source>
       </segment>
     </unit>
+    <unit id="editor.api.sesion">
+      <notes>
+        <note category="location">src/app/ofertas/editor-api.ts:68</note>
+        <note category="description">Error al guardar con la sesion caducada</note>
+      </notes>
+      <segment>
+        <source>Tu sesión ha caducado. Vuelve a entrar y guarda otra vez.</source>
+      </segment>
+    </unit>
+    <unit id="editor.api.noExiste">
+      <notes>
+        <note category="location">src/app/ofertas/editor-api.ts:71</note>
+        <note category="description">Error al guardar una candidatura que no esta</note>
+      </notes>
+      <segment>
+        <source>Esta candidatura ya no existe en tu lista. Recarga la página.</source>
+      </segment>
+    </unit>
+    <unit id="editor.api.noDisponible">
+      <notes>
+        <note category="location">src/app/ofertas/editor-api.ts:74</note>
+        <note category="description">Error al guardar con el servicio caido</note>
+      </notes>
+      <segment>
+        <source>El servicio no está disponible (503). Vuelve a intentarlo en un momento.</source>
+      </segment>
+    </unit>
+    <unit id="editor.api.estadoActual">
+      <notes>
+        <note category="location">src/app/ofertas/editor-api.ts:87</note>
+        <note category="description">Estado que tiene la candidatura cuando no se puede cambiar</note>
+      </notes>
+      <segment>
+        <source>Ahora está en: <ph id="0" equiv="estado" disp="estado"/>.</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

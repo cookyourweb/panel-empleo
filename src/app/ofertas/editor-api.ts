@@ -4,7 +4,8 @@ import { firstValueFrom, Observable } from 'rxjs';
 
 import { CONFIGURACION_DE_SESION } from '../sesion/configuracion';
 import { EstadoDeCandidatura } from './dominio';
-import { CambiosDeCandidatura, OpcionesDeEdicion } from './edicion';
+import { ETIQUETAS } from './etiquetas';
+import { CAMPOS_EDITABLES, CambiosDeCandidatura, OpcionesDeEdicion } from './edicion';
 import { EditorDeCandidaturas, EliminadaGuardada } from './editor-de-candidaturas';
 
 /**
@@ -50,14 +51,38 @@ export class EditorApi implements EditorDeCandidaturas {
     return respuesta.hechas;
   }
 
-  /** El aviso de la pantalla enseña el mensaje del error: que sea el motivo del servidor. */
+  /** El aviso de la pantalla enseña el mensaje del error: que se entienda. */
   private async pedir<T>(peticion: Observable<T>): Promise<T> {
     try {
       return await firstValueFrom(peticion);
     } catch (e) {
       if (!(e instanceof HttpErrorResponse)) throw e;
-      const motivo = (e.error as { error?: string } | null)?.error;
-      throw new Error(motivo ?? $localize`:Error de cv-server con su codigo HTTP@@editor.api.respuesta:El servidor respondió ${e.status}:estado:`);
+      throw new Error(explicacion(e));
     }
   }
+}
+
+/** Lo que se le dice a la persona. El 400 y el 409 traen un motivo util; el resto, no. */
+function explicacion(e: HttpErrorResponse): string {
+  if (e.status === 401) {
+    return $localize`:Error al guardar con la sesion caducada@@editor.api.sesion:Tu sesión ha caducado. Vuelve a entrar y guarda otra vez.`;
+  }
+  if (e.status === 404) {
+    return $localize`:Error al guardar una candidatura que no esta@@editor.api.noExiste:Esta candidatura ya no existe en tu lista. Recarga la página.`;
+  }
+  if (e.status === 503) {
+    return $localize`:Error al guardar con el servicio caido@@editor.api.noDisponible:El servicio no está disponible (503). Vuelve a intentarlo en un momento.`;
+  }
+  const cuerpo = e.error as { error?: string; estado_actual?: string } | null;
+  if (!cuerpo?.error) {
+    return $localize`:Error de cv-server con su codigo HTTP@@editor.api.respuesta:El servidor respondió ${e.status}:estado:`;
+  }
+  // El servidor nombra el campo por su clave (telefonoContacto): aqui, como en la ficha.
+  const motivo = cuerpo.error.replace(/^(\w+):/, (todo, clave: string) => {
+    const etiqueta = CAMPOS_EDITABLES.find((c) => c.clave === clave)?.etiqueta;
+    return etiqueta ? `${etiqueta}:` : todo;
+  });
+  if (!cuerpo.estado_actual) return motivo;
+  const estado = cuerpo.estado_actual;
+  return `${motivo}. ${$localize`:Estado que tiene la candidatura cuando no se puede cambiar@@editor.api.estadoActual:Ahora está en: ${estado}:estado:.`}`;
 }
