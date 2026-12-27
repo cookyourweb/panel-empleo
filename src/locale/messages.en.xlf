@@ -283,7 +283,7 @@
     </unit>
     <unit id="barra.menuEstados">
       <notes>
-        <note category="location">src/app/ofertas/barra-de-seleccion.ts:30</note>
+        <note category="location">src/app/ofertas/opciones-de-estado.ts:14</note>
         <note category="description">Nombre del menu de estados</note>
       </notes>
       <segment>
@@ -1623,7 +1623,7 @@
     </unit>
     <unit id="ofertas.aviso.deshacer">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.html:292,296</note>
+        <note category="location">src/app/ofertas/aviso-general.ts:22,27</note>
         <note category="description">Boton que revierte la ultima accion</note>
       </notes>
       <segment>
@@ -1723,7 +1723,7 @@
     </unit>
     <unit id="ofertas.aviso.sinCambios">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:267</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:30</note>
         <note category="description">Aviso de que ningun cambio de estado hizo falta</note>
       </notes>
       <segment>
@@ -1733,7 +1733,7 @@
     </unit>
     <unit id="ofertas.aviso.cambioUna">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:274</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:37</note>
         <note category="description">Aviso de que una ficha cambio de estado</note>
       </notes>
       <segment>
@@ -1743,7 +1743,7 @@
     </unit>
     <unit id="ofertas.aviso.cambioVarias">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:275</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:38</note>
         <note category="description">Aviso de que varias fichas cambiaron de estado</note>
       </notes>
       <segment>
@@ -1753,7 +1753,7 @@
     </unit>
     <unit id="ofertas.aviso.deshecho">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:278</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:41</note>
         <note category="description">Aviso tras deshacer un cambio de estado</note>
       </notes>
       <segment>
@@ -1763,7 +1763,7 @@
     </unit>
     <unit id="ofertas.aviso.errorDesconocido">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:314</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:77</note>
         <note category="description">Motivo cuando el error no trae mensaje</note>
       </notes>
       <segment>
@@ -1773,7 +1773,7 @@
     </unit>
     <unit id="ofertas.aviso.fallo">
       <notes>
-        <note category="location">src/app/ofertas/ofertas.page.ts:315</note>
+        <note category="location">src/app/ofertas/avisos-de-cambios.ts:78</note>
         <note category="description">Aviso de que una accion fallo, con el motivo</note>
       </notes>
       <segment>
@@ -4520,6 +4520,16 @@
       <segment>
         <source><ph id="0" equiv="campo" disp="etiqueta"/> está a medias o no es válido.</source>
         <target><ph id="0" equiv="campo" disp="campo"/>: it is half typed or not valid.</target>
+      </segment>
+    </unit>
+    <unit id="ficha.estado.cambiar">
+      <notes>
+        <note category="location">src/app/ofertas/menu-de-estado.ts:46</note>
+        <note category="description">Nombre accesible del boton que cambia el estado desde la ficha</note>
+      </notes>
+      <segment>
+        <source>Estado: <ph id="0" equiv="estado" disp="estado"/>, cambiar</source>
+        <target>Status: <ph id="0" equiv="estado" disp="estado"/>, change</target>
       </segment>
     </unit>
   </file>

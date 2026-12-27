@@ -13,7 +13,11 @@
   </div>
   <p class="puesto">{{ una.oferta.puesto }}</p>
   <div class="botones">
-    <app-estado [estado]="una.estado" />
+    @if (editable() && alCambiarEstado() && !editando()) {
+      <app-menu-de-estado [estado]="una.estado" (elegido)="alCambiarEstado()!(una.id, $event)" />
+    } @else {
+      <app-estado [estado]="una.estado" />
+    }
     @if (una.oferta.enlace) {
       <a
         class="boton boton--neutro boton--compacto"

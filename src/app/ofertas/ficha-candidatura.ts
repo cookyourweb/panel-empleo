@@ -2,7 +2,7 @@ import { Component, computed, effect, ElementRef, inject, input, LOCALE_ID, sign
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 import { Accion } from './acciones';
-import { Bloque, Candidatura } from './dominio';
+import { Bloque, Candidatura, EstadoDeCandidatura } from './dominio';
 import {
   CAMPOS_EDITABLES,
   CambiosDeCandidatura,
@@ -18,6 +18,7 @@ import {
   valoresEditables,
 } from './edicion';
 import { EtiquetaEstado } from './etiqueta-estado';
+import { MenuDeEstado } from './menu-de-estado';
 import { AYUDAS, TITULOS_DE_GRUPO } from './etiquetas';
 import { agruparBloques, GrupoDeBloques, seccionesDeFicha } from './ficha-campos';
 
@@ -31,7 +32,7 @@ import { agruparBloques, GrupoDeBloques, seccionesDeFicha } from './ficha-campos
  */
 @Component({
   selector: 'app-ficha-candidatura',
-  imports: [EtiquetaEstado],
+  imports: [EtiquetaEstado, MenuDeEstado],
   templateUrl: './ficha-candidatura.html',
   styleUrl: './ficha-candidatura.css',
 })
@@ -51,6 +52,9 @@ export class FichaCandidatura {
   readonly opciones = input<OpcionesDeEdicion | null>(null);
   /** Quien la contiene decide donde se guarda: la ficha solo entrega los cambios. */
   readonly alGuardar = input<((id: string, cambios: CambiosDeCandidatura) => Promise<void>) | null>(null);
+
+  /** Cambiar el estado desde la cabecera, sin abrir el formulario. */
+  readonly alCambiarEstado = input<((id: string, estado: EstadoDeCandidatura) => Promise<void>) | null>(null);
 
   protected readonly editable = computed(
     () => !!this.opciones() && !!this.alGuardar() && !this.candidatura().id.startsWith('local-'),

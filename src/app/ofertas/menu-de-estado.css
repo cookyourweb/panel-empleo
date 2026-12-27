@@ -1,0 +1,9 @@
+.menu-envoltorio {
+  position: relative;
+}
+
+/* El boton es la propia etiqueta de estado, con su flecha. */
+.disparador {
+  gap: 0.25rem;
+  padding-inline: 0.35rem;
+}

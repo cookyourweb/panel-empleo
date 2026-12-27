@@ -7,6 +7,7 @@
       [acciones]="acciones()"
       [opciones]="store.opcionesDeEdicion()"
       [alGuardar]="guardar"
+      [alCambiarEstado]="cambiarEstadoDe"
       [nivel]="1"
     />
 
@@ -14,6 +15,7 @@
       <app-tu-encaje [vista]="vistaDeEncaje()" />
     }
   </article>
+  <app-aviso-general />
 } @else {
   <article>
     <h1 i18n="Titulo cuando la candidatura no existe@@detalle.noEsta.titulo">Esa candidatura no está</h1>

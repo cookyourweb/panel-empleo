@@ -733,7 +733,7 @@
     </unit>
     <unit id="barra.menuEstados">
       <notes>
-        <note category="location">src/app/ofertas/barra-de-seleccion.ts:30</note>
+        <note category="location">src/app/ofertas/opciones-de-estado.ts:14</note>
         <note category="description">Nombre del menu de estados</note>
       </notes>
       <segment>
@@ -4074,6 +4074,15 @@
       </notes>
       <segment>
         <source><ph id="0" equiv="campo" disp="etiqueta"/> está a medias o no es válido.</source>
+      </segment>
+    </unit>
+    <unit id="ficha.estado.cambiar">
+      <notes>
+        <note category="location">src/app/ofertas/menu-de-estado.ts:46</note>
+        <note category="description">Nombre accesible del boton que cambia el estado desde la ficha</note>
+      </notes>
+      <segment>
+        <source>Estado: <ph id="0" equiv="estado" disp="estado"/>, cambiar</source>
       </segment>
     </unit>
   </file>
