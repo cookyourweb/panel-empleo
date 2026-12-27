@@ -153,8 +153,8 @@ el criterio que decide qué se construye a continuación.
 ### Qué está construido y qué no
 
 El panel ya tiene las pantallas que se usan cada día. La tabla, el panel lateral y la
-ficha funcionan con datos de ejemplo en la build de demo. Las acciones, la edición y el
-borrado solo funcionan con datos reales en desarrollo: la demo no los tiene activados.
+ficha leen en producción las candidaturas de quien ha entrado desde `cv-server`, y por él se
+edita, se elimina y se restaura. Las acciones (aprobar, descartar, enviar) solo funcionan en desarrollo.
 
 | Pantalla | Qué se puede hacer |
 |---|---|
@@ -162,7 +162,7 @@ borrado solo funcionan con datos reales en desarrollo: la demo no los tiene acti
 | Panel lateral | Abrir una candidatura sin salir de la tabla y pasar a la anterior o a la siguiente |
 | Ficha | Leer la oferta entera, el currículum y la carta incrustados, y el contenido de la página de Notion |
 | Acciones | Aprobar, descartar y enviar, con los mismos enlaces que usa el correo diario |
-| Edición | Cambiar los campos de una candidatura a través de un puente local a Notion |
+| Edición | Cambiar los campos de una candidatura: por `cv-server` o, en desarrollo, a través de un puente local a Notion |
 | Selección | Elegir filas, mandarlas a la papelera de Notion, cambiar su estado y deshacer |
 | Inicio de sesión | Entrar con una cuenta de Google invitada (mira [Inicio de sesión](#inicio-de-sesión)) |
 

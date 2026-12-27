@@ -150,8 +150,8 @@ That is the criterion that decides what gets built next.
 ### What is built, and what is not
 
 The panel already has the screens a candidate uses every day. The table, the side panel
-and the detail page read your applications from `cv-server` in the production build, read only. Actions, editing and deleting
-only work in development.
+and the detail page read your applications from `cv-server` in the production build, and editing, deleting and restoring
+go through it too. Actions (approve, discard, send) only work in development.
 
 | Screen | What you can do |
 |---|---|
@@ -159,7 +159,7 @@ only work in development.
 | Side panel | Open an application without leaving the table and move to the previous or next one |
 | Detail page | Read the full job, the embedded CV and cover letter, and the content of the Notion page |
 | Actions | Approve, discard and send, using the same links the daily email uses |
-| Editing | Change the fields of an application through a local bridge to Notion |
+| Editing | Change the fields of an application: through `cv-server`, or in development through a local bridge to Notion |
 | Selection | Select rows, move them to the Notion trash, change their status and undo |
 | Sign-in | Enter with a Google account that has been invited (see [Sign-in](#sign-in)) |
 
@@ -168,7 +168,7 @@ Not built yet:
 - Interview preparation view.
 - Panel-owned storage. Postgres (Neon) is **planned** (ADR-002 in the
   [system repository](https://github.com/cookyourweb/buscartrabajo)), not implemented.
-- Editing in production. Each invited account reads its own applications, but cannot change them yet.
+- Actions in production, and manual status changes beyond approving and discarding.
 
 ## Sign-in
 

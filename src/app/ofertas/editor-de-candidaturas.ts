@@ -2,6 +2,7 @@ import { Injectable, Type } from '@angular/core';
 
 import { RegistroLocal } from './desde-notion';
 import { CambiosDeCandidatura, OpcionesDeEdicion } from './edicion';
+import { EditorApi } from './editor-api';
 
 /** Una ficha eliminada desde el panel: cuando, y como estaba para poder devolverla. */
 export interface EliminadaGuardada {
@@ -11,8 +12,8 @@ export interface EliminadaGuardada {
 
 /**
  * Donde se guardan los cambios hechos desde la ficha. Mismo patron que el
- * repositorio: hoy es el puente local a Notion; con el backend de verdad sera
- * otro adaptador, y la ficha no se entera.
+ * repositorio: cv-server para quien ha entrado, el puente local a Notion en
+ * desarrollo, y la ficha no se entera.
  */
 export abstract class EditorDeCandidaturas {
   /** null si no se puede editar: la ficha entonces no ofrece el boton. */
@@ -111,6 +112,8 @@ export class EditorDemo implements EditorDeCandidaturas {
   }
 }
 
-export function elegirEditor(esDesarrollo: boolean): Type<EditorDeCandidaturas> {
-  return esDesarrollo ? EditorLocal : EditorDemo;
+/** La misma regla que elegirRepositorio: cada quien edita lo que lee. */
+export function elegirEditor(esDesarrollo: boolean, conSesion: boolean): Type<EditorDeCandidaturas> {
+  if (esDesarrollo) return EditorLocal;
+  return conSesion ? EditorApi : EditorDemo;
 }

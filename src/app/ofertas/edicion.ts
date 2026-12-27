@@ -29,9 +29,10 @@ const campo = (
 /**
  * Lo que se puede cambiar desde la ficha, en el orden en que se ve.
  *
- * Tiene que coincidir con CAMPOS de puente.py: lo que no esta alli, el puente
- * lo rechaza. No estan el estado (va por las acciones de n8n), el idioma y los
- * tags (deciden el CV y la captacion), ni la fecha de envio (en Notion son dos).
+ * Tiene que coincidir con lo que admite cv-server (rutas_ofertas.py) y con
+ * CAMPOS de puente.py: lo que no esta alli se rechaza. No estan el estado (va
+ * por las acciones), el idioma y los tags (deciden el CV y la captacion), ni la
+ * fecha de envio (en Notion son dos).
  */
 export const CAMPOS_EDITABLES: readonly CampoEditable[] = [
   campo('empresa', ETIQUETAS.empresa, 'texto', 'Cabecera'),

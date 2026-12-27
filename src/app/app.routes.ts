@@ -85,7 +85,10 @@ export function crearRutas({ alta, encaje }: InterruptoresDeRutas): Routes {
           useFactory: () => new (elegirRepositorio(isDevMode(), inject(Sesion).activa()))(),
         },
         { provide: FuenteDeAcciones, useClass: elegirFuenteDeAcciones(isDevMode()) },
-        { provide: EditorDeCandidaturas, useClass: elegirEditor(isDevMode()) },
+        {
+          provide: EditorDeCandidaturas,
+          useFactory: () => new (elegirEditor(isDevMode(), inject(Sesion).activa()))(),
+        },
         { provide: FuenteDeEncaje, useClass: elegirFuenteDeEncaje(encaje) },
         // /yo con cuota y /interes son del mismo backend que el alta.
         { provide: FuenteDeCuota, useClass: elegirFuenteDeCuota(alta) },

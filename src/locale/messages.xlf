@@ -921,6 +921,15 @@
         <source>El puente respondió <ph id="0" equiv="estado" disp="respuesta.status"/></source>
       </segment>
     </unit>
+    <unit id="editor.api.respuesta">
+      <notes>
+        <note category="location">src/app/ofertas/editor-api.ts:53</note>
+        <note category="description">Error de cv-server con su codigo HTTP</note>
+      </notes>
+      <segment>
+        <source>El servidor respondió <ph id="0" equiv="estado" disp="e.status"/></source>
+      </segment>
+    </unit>
     <unit id="editor.demo.noElimina">
       <notes>
         <note category="location">src/app/ofertas/editor-de-candidaturas.ts:88</note>
