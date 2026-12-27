@@ -54,6 +54,23 @@ describe('EditorApi', () => {
     await expect(resultado).rejects.toThrow('ese cambio de estado no se puede hacer desde el panel');
   });
 
+  it('deshacer lo pide al servidor, que sabe como estaba, y devuelve ese estado', async () => {
+    const resultado = editor.deshacerEstado('f 1');
+    const peticion = http.expectOne(`${URL_API}/candidaturas/f%201/deshacer-estado`);
+
+    expect(peticion.request.method).toBe('POST');
+    peticion.flush({ ok: true, estado: 'En proceso' });
+    expect(await resultado).toBe('En proceso');
+  });
+
+  it('el puente local no sabe deshacer: se manda el estado anterior', async () => {
+    const pedir = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
+
+    expect(await new EditorLocal().deshacerEstado('f1', 'Pendiente')).toBe('Pendiente');
+    expect(pedir).toHaveBeenCalledWith('/api/candidaturas/f1', expect.objectContaining({ method: 'PATCH', body: '{"estado":"Pendiente"}' }));
+    pedir.mockRestore();
+  });
+
   it('sin motivo en la respuesta, el error lleva el codigo', async () => {
     const resultado = editor.eliminar(['a']);
     http.expectOne(`${URL_API}/candidaturas/eliminar`).flush(null, { status: 503, statusText: 'Unavailable' });

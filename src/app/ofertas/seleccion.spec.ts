@@ -15,15 +15,19 @@ import { RepositorioDeCandidaturas } from './repositorio-de-candidaturas';
 
 /** Checks por fila y acciones en bloque, como en la maqueta. Demo: c1 Northwind Pendiente, c2 Marisma Pendiente... */
 describe('Seleccion y acciones en bloque', () => {
-  let llamadas: { eliminar: string[][]; restaurar: string[][]; guardar: [string, CambiosDeCandidatura][] };
+  let llamadas: { eliminar: string[][]; restaurar: string[][]; guardar: [string, CambiosDeCandidatura][]; deshacer: string[] };
 
   async function pintar(conEditor = true) {
     localStorage.clear();
-    llamadas = { eliminar: [], restaurar: [], guardar: [] };
+    llamadas = { eliminar: [], restaurar: [], guardar: [], deshacer: [] };
     const editor = {
       opciones: async () => (conEditor ? {} : null),
       guardar: async (id: string, cambios: CambiosDeCandidatura) => {
         llamadas.guardar.push([id, cambios]);
+      },
+      deshacerEstado: async (id: string, anterior: string) => {
+        llamadas.deshacer.push(id);
+        return anterior;
       },
       eliminar: async (ids: string[]) => {
         llamadas.eliminar.push(ids);
@@ -142,7 +146,7 @@ describe('Seleccion y acciones en bloque', () => {
     expect(llamadas.guardar).toEqual([['c1', { estado: 'Caducada' }]]);
     pagina.querySelector<HTMLButtonElement>('[data-aviso-general] [data-deshacer]')!.click();
     await estable();
-    expect(llamadas.guardar.at(-1)).toEqual(['c1', { estado: 'Pendiente' }]);
+    expect(llamadas.deshacer).toEqual(['c1']);
   });
 
   it('Cambiar estado ofrece todos los estados', async () => {

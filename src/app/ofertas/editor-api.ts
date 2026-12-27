@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 
 import { CONFIGURACION_DE_SESION } from '../sesion/configuracion';
+import { EstadoDeCandidatura } from './dominio';
 import { CambiosDeCandidatura, OpcionesDeEdicion } from './edicion';
 import { EditorDeCandidaturas, EliminadaGuardada } from './editor-de-candidaturas';
 
@@ -23,6 +24,12 @@ export class EditorApi implements EditorDeCandidaturas {
 
   async guardar(id: string, cambios: CambiosDeCandidatura): Promise<void> {
     await this.pedir(this.http.patch(`${this.url}/candidaturas/${encodeURIComponent(id)}`, cambios));
+  }
+
+  /** El servidor sabe como estaba y que fechas puso el cambio: no se le manda un estado. */
+  async deshacerEstado(id: string): Promise<EstadoDeCandidatura> {
+    const url = `${this.url}/candidaturas/${encodeURIComponent(id)}/deshacer-estado`;
+    return (await this.pedir(this.http.post<{ estado: EstadoDeCandidatura }>(url, {}))).estado;
   }
 
   eliminar(ids: string[]): Promise<string[]> {

@@ -228,8 +228,8 @@ export class CandidaturasStore {
   /** Para deshacer un cambio de estado en bloque: cada una vuelve al suyo. */
   async devolverEstados(antes: { id: string; estado: EstadoDeCandidatura }[]): Promise<void> {
     for (const una of antes) {
-      await this.editorObligatorio().guardar(una.id, { estado: una.estado });
-      this.todas.update((todas) => todas.map((t) => (t.id === una.id ? { ...t, estado: una.estado } : t)));
+      const estado = await this.editorObligatorio().deshacerEstado(una.id, una.estado);
+      this.todas.update((todas) => todas.map((t) => (t.id === una.id ? { ...t, estado } : t)));
     }
   }
 

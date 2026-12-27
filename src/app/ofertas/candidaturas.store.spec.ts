@@ -435,8 +435,8 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
       { id: 'c4', estado: 'En proceso', oferta: { id: 'o4', empresa: 'Delta', puesto: 'Tech Lead', idioma: 'es' } },
     ];
 
-    function conPapelera(): { s: CandidaturasStore; papelera: { eliminar: string[][]; restaurar: string[][]; estados: [string, CambiosDeCandidatura][] } } {
-      const papelera = { eliminar: [] as string[][], restaurar: [] as string[][], estados: [] as [string, CambiosDeCandidatura][] };
+    function conPapelera(): { s: CandidaturasStore; papelera: { eliminar: string[][]; restaurar: string[][]; estados: [string, CambiosDeCandidatura][]; deshacer: [string, string][] } } {
+      const papelera = { eliminar: [] as string[][], restaurar: [] as string[][], estados: [] as [string, CambiosDeCandidatura][], deshacer: [] as [string, string][] };
       TestBed.configureTestingModule({
         providers: [
           CandidaturasStore,
@@ -447,6 +447,10 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
               opciones: async () => ({}),
               guardar: async (id: string, cambios: CambiosDeCandidatura) => {
                 papelera.estados.push([id, cambios]);
+              },
+              deshacerEstado: async (id: string, anterior: string) => {
+                papelera.deshacer.push([id, anterior]);
+                return anterior;
               },
               eliminar: async (ids: string[]) => {
                 papelera.eliminar.push(ids);
@@ -531,6 +535,18 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
       expect(s.buscarPorId('c1')?.estado).toBe('Caducada');
       expect(papelera.estados).toEqual([['c1', { estado: 'Caducada' }]]);
     });
+    it('deshacer pide al editor que deshaga, no manda otro cambio de estado', async () => {
+      const { s, papelera } = conPapelera();
+      await s.cargar();
+      const antes = await s.cambiarEstado(['c1'], 'Caducada');
+
+      await s.devolverEstados(antes);
+
+      expect(papelera.deshacer).toEqual([['c1', 'Pendiente']]);
+      expect(papelera.estados).toHaveLength(1);
+      expect(s.buscarPorId('c1')?.estado).toBe('Pendiente');
+    });
+
   });
 
   describe('orden por defecto', () => {
