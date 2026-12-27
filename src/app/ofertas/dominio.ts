@@ -22,6 +22,12 @@ export const ESTADOS = [
 
 export type EstadoDeCandidatura = (typeof ESTADOS)[number];
 
+/**
+ * Los que se pueden poner a mano. Aprobado no: cv-server lo rechaza (409), porque
+ * a mano haria que el sistema generase un CV.
+ */
+export const ESTADOS_MANUALES: readonly EstadoDeCandidatura[] = ESTADOS.filter((e) => e !== 'Aprobado');
+
 export const MODALIDADES = ['Remoto', 'Hibrido', 'Presencial', 'Sin confirmar'] as const;
 
 export type Modalidad = (typeof MODALIDADES)[number];

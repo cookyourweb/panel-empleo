@@ -1,6 +1,6 @@
 import { Component, ElementRef, input, output, signal, viewChild, afterRenderEffect } from '@angular/core';
 
-import { EstadoDeCandidatura, ESTADOS } from './dominio';
+import { EstadoDeCandidatura, ESTADOS_MANUALES } from './dominio';
 import { EtiquetaEstado } from './etiqueta-estado';
 import { nombreDeEstado } from './nombre-de-estado';
 import { plural } from './plural';
@@ -48,7 +48,7 @@ export class BarraDeSeleccion {
   readonly caducar = output<void>();
   readonly limpiar = output<void>();
 
-  protected readonly estados = ESTADOS;
+  protected readonly estados = ESTADOS_MANUALES;
   protected readonly menuAbierto = signal(false);
   private readonly menu = viewChild<ElementRef<HTMLElement>>('menu');
 

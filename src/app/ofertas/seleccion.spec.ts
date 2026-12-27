@@ -149,7 +149,7 @@ describe('Seleccion y acciones en bloque', () => {
     expect(llamadas.deshacer).toEqual(['c1']);
   });
 
-  it('Cambiar estado ofrece todos los estados', async () => {
+  it('Cambiar estado ofrece los estados de mano: Aprobado no, porque cv-server lo rechaza con 409', async () => {
     const { pagina, estable, check } = await pintar();
     check('Northwind').click();
     await estable();
@@ -157,7 +157,17 @@ describe('Seleccion y acciones en bloque', () => {
     pagina.querySelector<HTMLButtonElement>('[data-bloque] [data-cambiar-estado]')!.click();
     await estable();
 
-    expect(pagina.querySelectorAll('[role="menu"] [role="menuitem"]').length).toBe(9);
+    const ofrecidos = [...pagina.querySelectorAll('[role="menu"] [role="menuitem"]')].map((e) => e.textContent?.trim());
+    expect(ofrecidos).toEqual([
+      'Pendiente',
+      'En proceso',
+      'Enviado',
+      'Entrevista',
+      'Rechazado',
+      'Descartado',
+      'Caducada',
+      'Contactada directamente',
+    ]);
   });
 
   it('Eliminadas enseña lo eliminado y deja restaurarlo', async () => {

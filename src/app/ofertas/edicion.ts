@@ -1,4 +1,4 @@
-import { Candidatura, ESTADOS, Modalidad, MODALIDADES, Oferta } from './dominio';
+import { Candidatura, ESTADOS_MANUALES, Modalidad, MODALIDADES, Oferta } from './dominio';
 import { AYUDAS, ETIQUETAS, IDIOMAS_DE_OFERTA, nombreDeAviso } from './etiquetas';
 import { nombreDeEstado } from './nombre-de-estado';
 
@@ -74,14 +74,11 @@ export const CAMPOS_EDITABLES: readonly CampoEditable[] = [
   campo('avisoAutonoma', ETIQUETAS.avisoAutonomaEnCarta, 'casilla', 'Documentos'),
 ];
 
-/**
- * Las que decide el panel y no Notion. Aprobado no se ofrece: a mano haria que
- * el sistema generase un CV.
- */
+/** Las que decide el panel y no Notion. */
 export const OPCIONES_FIJAS: OpcionesDeEdicion = {
   modalidad: [...MODALIDADES],
   idioma: ['es', 'en'],
-  estado: ESTADOS.filter((e) => e !== 'Aprobado'),
+  estado: [...ESTADOS_MANUALES],
 };
 
 /** Los que caben en una puntuacion (cv-server: MAXIMO_ENCAJE). */
