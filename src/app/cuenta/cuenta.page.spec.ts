@@ -532,6 +532,18 @@ describe('CuentaPage', () => {
       expect(ayuda).toContain('para generar CV y cartas, y para leer tu CV y rellenar tu perfil.');
     });
 
+    it('el campo de la clave se describe con el texto de ayuda: cada id de aria-describedby existe', async () => {
+      const { raiz } = await pintar();
+
+      const campo = raiz.querySelector<HTMLInputElement>('[data-campo-clave]')!;
+      const ids = (campo.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
+      expect(ids.length).toBeGreaterThan(0);
+      for (const id of ids) {
+        expect(raiz.querySelector(`#${id}`)).not.toBeNull();
+      }
+      expect(raiz.querySelector('[data-ayuda-ia]')!.id).toBe('cuenta-ia-ayuda');
+    });
+
     it('una clave de Groq (gsk_) se guarda como proveedor groq', async () => {
       repositorio.guardarClave.mockResolvedValue(undefined);
       const { raiz, fixture, pulsar } = await pintar();
