@@ -3726,6 +3726,15 @@
         <source>Este mes se ha agotado el cupo gratuito para todo el mundo. Se renueva el <ph id="0" equiv="fecha" disp="fecha"/>.</source>
       </segment>
     </unit>
+    <unit id="cuota.agotada.clave">
+      <notes>
+        <note category="location">src/app/cuota/medidor-de-cuota.ts:1</note>
+        <note category="description">Como seguir gratis con la clave propia de Groq cuando se acaba la cuota</note>
+      </notes>
+      <segment>
+        <source>Si quieres seguir ahora sin pagar, crea una clave gratuita de Groq y añádela en Cuenta → Tu clave de IA: esas generaciones usan tu clave y no cuentan en esta cuota.</source>
+      </segment>
+    </unit>
     <unit id="cuota.agotada.cuota">
       <notes>
         <note category="location">src/app/cuota/cuota.ts:1</note>
@@ -3824,6 +3833,72 @@
       <segment>
         <source>Avisarme</source>
       </segment>
+    </unit>
+    <unit id="cuenta.ia.titulo">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Titulo de la seccion de API key</note></notes>
+      <segment><source>Tu clave de IA</source></segment>
+    </unit>
+    <unit id="cuenta.ia.campo">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Etiqueta de la API key</note></notes>
+      <segment><source>API key</source></segment>
+    </unit>
+    <unit id="cuenta.ia.error">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Error al configurar clave</note></notes>
+      <segment><source>No hemos podido guardar la clave. Prueba de nuevo.</source></segment>
+    </unit>
+    <unit id="cuenta.ia.exito">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Clave guardada correctamente</note></notes>
+      <segment><source>Clave guardada correctamente.</source></segment>
+    </unit>
+    <unit id="cuenta.ia.guardar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton que guarda la API key</note></notes>
+      <segment><source>Guardar clave</source></segment>
+    </unit>
+    <unit id="cuenta.ia.borrar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton que borra la API key</note></notes>
+      <segment><source>Borrar clave</source></segment>
+    </unit>
+    <unit id="cuenta.ia.ayuda">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Ayuda del bloque BYOK</note></notes>
+      <segment>
+        <source>Guarda tu propia clave de Anthropic o Groq para generar CV y cartas. Groq tiene un nivel gratuito, así que
+      puedes seguir generando sin pagar cuando se acabe tu cuota del mes: las generaciones con tu clave no cuentan en tu cuota.
+      Se guarda cifrada y nunca se muestra completa. Si no tienes clave, puedes usar las 3 generaciones de prueba.</source>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.mostrar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton que muestra u oculta la clave</note></notes>
+      <segment>
+        <source>Mostrar</source>
+      </segment>
+    </unit>
+    <unit id="cuenta.ia.ocultar">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton que oculta la clave</note></notes>
+      <segment><source>Ocultar</source></segment>
+    </unit>
+    <unit id="cuenta.ia.guardando">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Boton de guardar la clave mientras se guarda</note></notes>
+      <segment><source>Guardando…</source></segment>
+    </unit>
+    <unit id="cuenta.ia.estado.configurada">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Aviso de clave configurada y pruebas que quedan</note></notes>
+      <segment><source>Clave configurada. Te quedan <ph id="0" equiv="INTERPOLATION" disp="{{ trialRestante() }}"/> generaciones gratuitas.</source></segment>
+    </unit>
+    <unit id="cuenta.ia.estado.sinclave">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Aviso de que no hay clave y pruebas que quedan</note></notes>
+      <segment><source>No has configurado tu clave. Trials restantes: <ph id="0" equiv="INTERPOLATION" disp="{{ trialRestante() }}"/>.</source></segment>
+    </unit>
+    <unit id="cuenta.ia.consigue.inicio">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Inicio de donde conseguir una clave</note></notes>
+      <segment><source>¿No tienes clave? Consíguela en</source></segment>
+    </unit>
+    <unit id="cuenta.ia.consigue.o">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Union entre Anthropic y Groq</note></notes>
+      <segment><source>o</source></segment>
+    </unit>
+    <unit id="cuenta.ia.gratis">
+      <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Aviso de que la herramienta es gratuita con la clave propia</note></notes>
+      <segment><source>Esta herramienta es gratuita y puedes usarla con tus propios créditos de IA. Así pagas solo lo que consumes.</source></segment>
     </unit>
     <unit id="editor.api.sesion">
       <notes>

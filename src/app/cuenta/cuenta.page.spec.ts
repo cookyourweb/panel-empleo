@@ -16,6 +16,7 @@ describe('CuentaPage', () => {
     retirarConsentimiento: vi.fn(),
     consentir: vi.fn(),
     subirCv: vi.fn(),
+    guardarClave: vi.fn(),
   };
   const consentimientos = signal<{ almacenarCv: boolean; enviarCvAIa: boolean } | null>(null);
   const sesion = { cerrar: vi.fn(), consentimientos, refrescar: vi.fn() };
@@ -496,6 +497,44 @@ describe('CuentaPage', () => {
       const { raiz } = await pintar();
 
       expect(raiz.querySelector('[data-consentimientos]')!.textContent).toContain('no cambia nada');
+    });
+  });
+
+  describe('clave de IA propia (Anthropic o Groq)', () => {
+    it('explica que sirve una clave de Anthropic o de Groq, que Groq tiene capa gratuita y que no cuenta en la cuota', async () => {
+      const { raiz } = await pintar();
+
+      const ayuda = raiz.querySelector('[data-ayuda-ia]')!.textContent ?? '';
+      expect(ayuda).toContain('Anthropic o Groq');
+      expect(ayuda).toContain('Groq tiene un nivel gratuito');
+      expect(ayuda).toContain('no cuentan en tu cuota');
+      expect(ayuda.toLowerCase()).not.toMatch(/suscripci|precio|plan /);
+    });
+
+    it('una clave de Groq (gsk_) se guarda como proveedor groq', async () => {
+      repositorio.guardarClave.mockResolvedValue(undefined);
+      const { raiz, fixture, pulsar } = await pintar();
+      const campo = raiz.querySelector<HTMLInputElement>('[data-campo-clave]')!;
+      campo.value = 'gsk_abcdefghijkl';
+      campo.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+
+      await pulsar('[data-seccion-ia] .acciones .boton--primario');
+
+      expect(repositorio.guardarClave).toHaveBeenCalledWith('groq', 'gsk_abcdefghijkl');
+    });
+
+    it('una clave de Anthropic (sk-ant-) sigue guardandose como proveedor anthropic', async () => {
+      repositorio.guardarClave.mockResolvedValue(undefined);
+      const { raiz, fixture, pulsar } = await pintar();
+      const campo = raiz.querySelector<HTMLInputElement>('[data-campo-clave]')!;
+      campo.value = 'sk-ant-abcdefghijkl';
+      campo.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+
+      await pulsar('[data-seccion-ia] .acciones .boton--primario');
+
+      expect(repositorio.guardarClave).toHaveBeenCalledWith('anthropic', 'sk-ant-abcdefghijkl');
     });
   });
 
