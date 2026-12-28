@@ -1,0 +1,320 @@
+import { signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { Sesion } from '../sesion/sesion';
+import { Busqueda, ErrorDeGuardado, Ficha } from './dominio';
+import { PerfilPage } from './perfil.page';
+import { RepositorioDeMiPerfil } from './repositorio-de-mi-perfil';
+
+const FICHA: Ficha = {
+  nombre_cv: 'Vero Serna', email_cv: 'vero@example.com', telefono: '600', linkedin: 'https://linkedin.com/in/v',
+  perfil: 'Hago frontend.', cv_master_url: 'https://docs.google.com/en', cv_master_url_es: null,
+  evitar: 'soporte, guardias, PHP', activo: true,
+};
+
+const BUSQUEDA: Busqueda = {
+  rol: 'Frontend', anios_experiencia: 8, stack: ['angular', 'react'], idiomas: ['es'], ubicacion: 'Madrid',
+  modalidad: ['remoto'], salario_min: 60000, salario_moneda: 'EUR', regiones_remoto: ['UE'],
+  ciudades_hibrido: ['Madrid'], tarifa_dia_min: 380,
+};
+
+describe('PerfilPage', () => {
+  const repositorio = { leerFicha: vi.fn(), leerBusqueda: vi.fn(), guardarFicha: vi.fn(), guardarBusqueda: vi.fn() };
+  const cuota = signal<object | null>(null);
+  const sesion = { cuota, refrescar: vi.fn() };
+  let fixture: ComponentFixture<PerfilPage>;
+  let raiz: HTMLElement;
+
+  async function estable(): Promise<void> {
+    for (let i = 0; i < 4; i++) {
+      await new Promise((r) => setTimeout(r));
+      await fixture.whenStable();
+    }
+  }
+
+  async function montar(): Promise<void> {
+    fixture = TestBed.createComponent(PerfilPage);
+    raiz = fixture.nativeElement;
+    document.body.appendChild(raiz);
+    await estable();
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    cuota.set(null);
+    sesion.refrescar.mockResolvedValue(undefined);
+    repositorio.leerFicha.mockResolvedValue(FICHA);
+    repositorio.leerBusqueda.mockResolvedValue(BUSQUEDA);
+    repositorio.guardarFicha.mockResolvedValue(undefined);
+    repositorio.guardarBusqueda.mockResolvedValue(undefined);
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: RepositorioDeMiPerfil, useValue: repositorio },
+        { provide: Sesion, useValue: sesion },
+      ],
+    });
+  });
+
+  afterEach(() => raiz?.remove());
+
+  const campo = <T extends HTMLElement = HTMLInputElement>(nombre: string) => raiz.querySelector<T>(`#perfil-${nombre}`)!;
+
+  async function escribir(nombre: string, valor: string): Promise<void> {
+    const control = campo(nombre);
+    control.value = valor;
+    control.dispatchEvent(new Event('input'));
+    await estable();
+  }
+
+  async function pulsar(selector: string): Promise<void> {
+    raiz.querySelector<HTMLElement>(selector)!.click();
+    await estable();
+  }
+
+  const guardar = () => pulsar('[data-guardar]');
+  const chips = (nombre: string) =>
+    [...raiz.querySelectorAll(`[data-lista="${nombre}"] [data-etiqueta]`)].map((e) => e.getAttribute('data-etiqueta'));
+
+  it('carga lo que hay en el servidor, sin convertir evitar en lista', async () => {
+    await montar();
+    expect(campo('nombre_cv').value).toBe('Vero Serna');
+    expect(campo<HTMLTextAreaElement>('perfil').value).toBe('Hago frontend.');
+    expect(campo('salario_min').value).toBe('60000');
+    expect(campo('tarifa_dia_min').value).toBe('380');
+    expect(campo<HTMLTextAreaElement>('evitar').value).toBe('soporte, guardias, PHP');
+    expect(chips('stack')).toEqual(['angular', 'react']);
+    expect(campo('modalidad-remoto').checked).toBe(true);
+    expect(campo('activo').checked).toBe(true);
+  });
+
+  it('si no puede leer no pinta un formulario vacio (guardarlo borraria datos) y deja reintentar', async () => {
+    repositorio.leerFicha.mockRejectedValueOnce(new Error('x'));
+    await montar();
+    expect(raiz.querySelector('form')).toBeNull();
+    expect(raiz.querySelector('[data-error-de-carga][role="alert"]')).not.toBeNull();
+    await pulsar('[data-reintentar]');
+    expect(campo('nombre_cv').value).toBe('Vero Serna');
+  });
+
+  it('sin cambios no escribe nada', async () => {
+    await montar();
+    await guardar();
+    expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+    expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+  });
+
+  it('manda solo lo cambiado: un cambio de ficha no toca /perfil', async () => {
+    await montar();
+    await escribir('telefono', ' 611 ');
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenCalledWith({ telefono: '611' });
+    expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+  });
+
+  it('un cambio de busqueda no toca la ficha', async () => {
+    await montar();
+    await escribir('salario_min', '70000');
+    await guardar();
+    expect(repositorio.guardarBusqueda).toHaveBeenCalledWith({ salario_min: 70000 });
+    expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+  });
+
+  it('vaciar un campo manda null; vaciar la tarifa tambien', async () => {
+    await montar();
+    await escribir('telefono', '');
+    await escribir('tarifa_dia_min', '');
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenCalledWith({ telefono: null });
+    expect(repositorio.guardarBusqueda).toHaveBeenCalledWith({ tarifa_dia_min: null });
+  });
+
+  it('evitar viaja tal cual, con sus comas', async () => {
+    await montar();
+    await escribir('evitar', 'guardias, soporte, ventas');
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenCalledWith({ evitar: 'guardias, soporte, ventas' });
+  });
+
+  it('las ciudades solo se ven con hibrido, y ocultarlas no las borra', async () => {
+    await montar();
+    expect(raiz.querySelector('[data-lista="ciudades_hibrido"]')).toBeNull();
+    await pulsar('#perfil-modalidad-hibrido');
+    expect(chips('ciudades_hibrido')).toEqual(['Madrid']);
+    await escribir('ciudades_hibrido', 'Barcelona');
+    campo('ciudades_hibrido').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    await estable();
+    await guardar();
+    expect(repositorio.guardarBusqueda).toHaveBeenCalledWith({
+      modalidad: ['remoto', 'hibrido'], ciudades_hibrido: ['Madrid', 'Barcelona'],
+    });
+  });
+
+  it('marcar y desmarcar una modalidad no cuenta como cambio', async () => {
+    await montar();
+    await pulsar('#perfil-modalidad-presencial');
+    await pulsar('#perfil-modalidad-presencial');
+    await guardar();
+    expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+  });
+
+  it('chips con teclado: Enter anade sin enviar el formulario, y cada quitar es un boton con nombre', async () => {
+    await montar();
+    await escribir('stack', 'vue, svelte');
+    const intro = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    campo('stack').dispatchEvent(intro);
+    await estable();
+    expect(intro.defaultPrevented).toBe(true);
+    expect(chips('stack')).toEqual(['angular', 'react', 'vue', 'svelte']);
+    expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+
+    const quitar = raiz.querySelector<HTMLButtonElement>('[data-quitar="react"]')!;
+    expect(quitar.tagName).toBe('BUTTON');
+    expect(quitar.type).toBe('button');
+    expect(quitar.getAttribute('aria-label')).toContain('react');
+    quitar.click();
+    await estable();
+    expect(chips('stack')).toEqual(['angular', 'vue', 'svelte']);
+    expect(document.activeElement).toBe(campo('stack'));
+  });
+
+  it('lo escrito en una lista sin pulsar Anadir no se pierde al salir del campo', async () => {
+    await montar();
+    await escribir('idiomas', 'en');
+    campo('idiomas').dispatchEvent(new Event('blur'));
+    await estable();
+    await guardar();
+    expect(repositorio.guardarBusqueda).toHaveBeenCalledWith({ idiomas: ['es', 'en'] });
+  });
+
+  it('cada control tiene su etiqueta', async () => {
+    await montar();
+    await pulsar('#perfil-modalidad-hibrido');
+    const controles = [...raiz.querySelectorAll<HTMLInputElement>('input, textarea, select')];
+    expect(controles.length).toBeGreaterThan(15);
+    expect(controles.filter((c) => !c.id || !raiz.querySelector(`label[for="${c.id}"]`)).map((c) => c.id)).toEqual([]);
+  });
+
+  it('el valor no numerico no se envia: error en el campo, anunciado y con el foco', async () => {
+    await montar();
+    await escribir('salario_min', '60k');
+    await escribir('telefono', '611');
+    await guardar();
+    expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+    expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+    const salario = campo('salario_min');
+    expect(salario.getAttribute('aria-invalid')).toBe('true');
+    expect(raiz.querySelector(`#${salario.getAttribute('aria-describedby')}`)?.getAttribute('role')).toBe('alert');
+    expect(document.activeElement).toBe(salario);
+  });
+
+  it.each([['anios_experiencia', '61'], ['rol', ' '], ['ubicacion', '']])('no envia %s = "%s"', async (nombre, valor) => {
+    await montar();
+    await escribir(nombre, valor);
+    await guardar();
+    expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+    expect(campo(nombre).getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('tras guardar vuelve a leer y pinta lo que dice el servidor', async () => {
+    await montar();
+    repositorio.leerBusqueda.mockResolvedValue({ ...BUSQUEDA, stack: ['react', 'native'] });
+    await escribir('stack', 'React Native');
+    campo('stack').dispatchEvent(new Event('blur'));
+    await estable();
+    await guardar();
+    expect(chips('stack')).toEqual(['react', 'native']);
+    expect(raiz.querySelector('[data-resultado][role="status"]')?.textContent).toContain('guardado');
+  });
+
+  it.each([
+    [400, ['email_cv'], 'email_cv'],
+    [404, ['evitar'], 'evitar'],
+  ])('un %i pinta el error junto a %s y conserva lo escrito', async (estado, campos, nombre) => {
+    repositorio.guardarFicha.mockRejectedValue(new ErrorDeGuardado(estado, campos));
+    await montar();
+    await escribir(nombre, 'algo');
+    await guardar();
+    expect(campo(nombre).value).toBe('algo');
+    expect(campo(nombre).getAttribute('aria-invalid')).toBe('true');
+    expect(raiz.querySelector(`#error-${nombre}`)?.textContent?.trim()).not.toBe('');
+  });
+
+  it.each([[401], [409], [503], [500]])('un %i se explica en la pagina', async (estado) => {
+    repositorio.guardarFicha.mockRejectedValue(new ErrorDeGuardado(estado, []));
+    await montar();
+    await escribir('telefono', '1');
+    await guardar();
+    expect(raiz.querySelector('[data-error-general][role="alert"]')?.textContent?.trim()).not.toBe('');
+    expect(raiz.querySelector('[data-resultado]')?.textContent?.trim()).toBe('');
+  });
+
+  it('un fallo en la busqueda no pierde lo escrito aunque la ficha si se guarde', async () => {
+    repositorio.guardarBusqueda.mockRejectedValue(new ErrorDeGuardado(422, ['salario_min']));
+    await montar();
+    await escribir('salario_min', '99');
+    await escribir('telefono', '611');
+    repositorio.leerFicha.mockResolvedValue({ ...FICHA, telefono: '611' });
+    await guardar();
+    expect(campo('salario_min').value).toBe('99');
+    expect(campo('salario_min').getAttribute('aria-invalid')).toBe('true');
+    expect(raiz.querySelector('[data-resultado]')?.textContent).toContain('una parte');
+    repositorio.guardarBusqueda.mockResolvedValue(undefined);
+    repositorio.guardarFicha.mockClear();
+    await guardar();
+    expect(repositorio.guardarBusqueda).toHaveBeenLastCalledWith({ salario_min: 99 });
+    expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+  });
+
+  it('si guarda pero no puede releer lo dice, y no repite el envio', async () => {
+    await montar();
+    repositorio.leerFicha.mockRejectedValueOnce(new Error('x'));
+    await escribir('telefono', '611');
+    await guardar();
+    expect(raiz.querySelector('[data-error-general]')?.textContent).toContain('Se ha guardado');
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenCalledTimes(1);
+  });
+
+  it('cuenta con cuota (no exenta): los enlaces de Drive se ven pero no se editan', async () => {
+    cuota.set({ usadas: 1 });
+    await montar();
+    expect(campo('cv_master_url').readOnly).toBe(true);
+    expect(campo('cv_master_url_es').readOnly).toBe(true);
+    expect(raiz.querySelector('[data-drive-bloqueado]')).not.toBeNull();
+  });
+
+  it('sin cuota se editan; si el servidor lo rechaza pasan a solo lectura y vuelven a su valor', async () => {
+    repositorio.guardarFicha.mockRejectedValueOnce(new ErrorDeGuardado(400, ['cv_master_url'], true));
+    await montar();
+    expect(campo('cv_master_url').readOnly).toBe(false);
+    await escribir('cv_master_url', 'https://docs.google.com/otro');
+    await escribir('telefono', '611');
+    await guardar();
+    expect(campo('cv_master_url').readOnly).toBe(true);
+    expect(campo('cv_master_url').value).toBe(FICHA.cv_master_url);
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenLastCalledWith({ telefono: '611' });
+  });
+
+  it('desactivar la busqueda avisa y manda activo false', async () => {
+    await montar();
+    expect(raiz.querySelector('[data-aviso-inactiva]')).toBeNull();
+    await pulsar('#perfil-activo');
+    expect(raiz.querySelector('[data-aviso-inactiva]')).not.toBeNull();
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenCalledWith({ activo: false });
+  });
+
+  it('sin perfil de busqueda: se edita el contacto, no hay campos de busqueda ni evitar', async () => {
+    repositorio.leerBusqueda.mockResolvedValue(null);
+    await montar();
+    expect(campo('rol')).toBeNull();
+    expect(campo('evitar')).toBeNull();
+    expect(raiz.querySelector('[data-sin-busqueda] a')?.getAttribute('href')).toBe('/alta');
+    await escribir('telefono', '611');
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenCalledWith({ telefono: '611' });
+  });
+});

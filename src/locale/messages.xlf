@@ -4085,5 +4085,455 @@
         <source>Estado: <ph id="0" equiv="estado" disp="estado"/>, cambiar</source>
       </segment>
     </unit>
+    <unit id="ruta.perfil">
+      <notes>
+        <note category="location">src/app/app.routes.ts:62</note>
+        <note category="description">Titulo de la pestana en mi perfil</note>
+      </notes>
+      <segment>
+        <source>Mi perfil</source>
+      </segment>
+    </unit>
+    <unit id="cuenta.miPerfil">
+      <notes>
+        <note category="location">src/app/cuenta/cuenta.page.html:59,61</note>
+        <note category="description">Enlace de la cuenta a mi perfil</note>
+      </notes>
+      <segment>
+        <source>Ver y editar mi perfil</source>
+      </segment>
+    </unit>
+    <unit id="perfil.lista.anadir">
+      <notes>
+        <note category="location">src/app/perfil/lista-de-etiquetas.ts:38,41</note>
+        <note category="description">Boton que anade un elemento a una lista del perfil</note>
+      </notes>
+      <segment>
+        <source>Añadir</source>
+      </segment>
+    </unit>
+    <unit id="perfil.lista.quitar">
+      <notes>
+        <note category="location">src/app/perfil/lista-de-etiquetas.ts:60</note>
+        <note category="description">Nombre accesible del boton que quita un elemento de una lista</note>
+      </notes>
+      <segment>
+        <source>Quitar <ph id="0" equiv="valor" disp="valor"/></source>
+      </segment>
+    </unit>
+    <unit id="perfil.volver">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:2,3</note>
+        <note category="description">Enlace para volver a la cuenta</note>
+      </notes>
+      <segment>
+        <source>Volver a tu cuenta</source>
+      </segment>
+    </unit>
+    <unit id="perfil.titulo">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:3,6</note>
+        <note category="description">Titulo de la pantalla del perfil</note>
+      </notes>
+      <segment>
+        <source>Mi perfil</source>
+      </segment>
+    </unit>
+    <unit id="perfil.cargando">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:6,8</note>
+        <note category="description">Aviso mientras se lee el perfil</note>
+      </notes>
+      <segment>
+        <source>Consultando tu perfil…</source>
+      </segment>
+    </unit>
+    <unit id="perfil.explicacion">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:9,12</note>
+        <note category="description">Explicacion de la pantalla del perfil</note>
+      </notes>
+      <segment>
+        <source> Con estos datos buscamos y puntuamos ofertas y preparamos tus CV. Corrige lo que no esté bien. </source>
+      </segment>
+    </unit>
+    <unit id="perfil.contacto">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:14,16</note>
+        <note category="description">Titulo de la seccion de contacto del perfil</note>
+      </notes>
+      <segment>
+        <source>Contacto y CV</source>
+      </segment>
+    </unit>
+    <unit id="perfil.driveBloqueado">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:17,20</note>
+        <note category="description">Por que no se pueden editar los enlaces al CV</note>
+      </notes>
+      <segment>
+        <source> Los enlaces al CV maestro no se pueden editar en tu cuenta. Para cambiar tu CV, súbelo desde «Tu cuenta». </source>
+      </segment>
+    </unit>
+    <unit id="perfil.texto">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:36,38</note>
+        <note category="description">Etiqueta del texto del perfil</note>
+      </notes>
+      <segment>
+        <source>Tu perfil profesional</source>
+      </segment>
+    </unit>
+    <unit id="perfil.busqueda">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:52,56</note>
+        <note category="description">Titulo de la seccion de busqueda del perfil</note>
+      </notes>
+      <segment>
+        <source>Tu búsqueda</source>
+      </segment>
+    </unit>
+    <unit id="perfil.activo">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:62,65</note>
+        <note category="description">Casilla de buscar ofertas cada dia</note>
+      </notes>
+      <segment>
+        <source>Buscar ofertas para mí cada día</source>
+      </segment>
+    </unit>
+    <unit id="perfil.avisoInactiva">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:66,70</note>
+        <note category="description">Aviso al desactivar la busqueda diaria</note>
+      </notes>
+      <segment>
+        <source> Si lo dejas desmarcado, no buscaremos ofertas para ti ni podrás generar CV y cartas hasta que lo vuelvas a marcar. </source>
+      </segment>
+    </unit>
+    <unit id="perfil.stack">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:85,86</note>
+        <note category="description">Etiqueta de la lista de tecnologias</note>
+      </notes>
+      <segment>
+        <source>Tecnologías</source>
+      </segment>
+    </unit>
+    <unit id="perfil.stack.pista">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:87,88</note>
+        <note category="description">Pista de como se guardan las tecnologias</note>
+      </notes>
+      <segment>
+        <source>Se guardan en minúsculas y palabra por palabra.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.idiomas">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:96</note>
+        <note category="description">Etiqueta de la lista de idiomas</note>
+      </notes>
+      <segment>
+        <source>Idiomas</source>
+      </segment>
+    </unit>
+    <unit id="perfil.ciudades">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:126,127</note>
+        <note category="description">Etiqueta de las ciudades para trabajo hibrido</note>
+      </notes>
+      <segment>
+        <source>Ciudades para híbrido</source>
+      </segment>
+    </unit>
+    <unit id="perfil.ciudades.pista">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:128,129</note>
+        <note category="description">Pista de las ciudades para hibrido</note>
+      </notes>
+      <segment>
+        <source>Nombre completo de la ciudad, por ejemplo Madrid o Barcelona.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.regiones">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:138,139</note>
+        <note category="description">Etiqueta de las regiones para trabajo remoto</note>
+      </notes>
+      <segment>
+        <source>Regiones para remoto</source>
+      </segment>
+    </unit>
+    <unit id="perfil.salario">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:146,147</note>
+        <note category="description">Etiqueta del salario minimo en el perfil</note>
+      </notes>
+      <segment>
+        <source>Salario mínimo anual</source>
+      </segment>
+    </unit>
+    <unit id="perfil.tarifa">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:160,161</note>
+        <note category="description">Etiqueta de la tarifa minima por dia</note>
+      </notes>
+      <segment>
+        <source>Tarifa mínima por día (opcional)</source>
+      </segment>
+    </unit>
+    <unit id="perfil.evitar">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:166,168</note>
+        <note category="description">Etiqueta de lo que no quiere hacer</note>
+      </notes>
+      <segment>
+        <source>Evitar</source>
+      </segment>
+    </unit>
+    <unit id="perfil.evitar.pista">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:177,179</note>
+        <note category="description">Pista de como se usa lo que quiere evitar</note>
+      </notes>
+      <segment>
+        <source> Lo que no quieres hacer. Baja la puntuación de las ofertas que son principalmente eso; no las oculta. </source>
+      </segment>
+    </unit>
+    <unit id="perfil.sinBusqueda">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:184,185</note>
+        <note category="description">No hay perfil de busqueda, antes del enlace</note>
+      </notes>
+      <segment>
+        <source>Todavía no tienes perfil de búsqueda.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.crearBusqueda">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:185,191</note>
+        <note category="description">Enlace para crear el perfil de busqueda</note>
+      </notes>
+      <segment>
+        <source>Crear mi perfil de búsqueda</source>
+      </segment>
+    </unit>
+    <unit id="perfil.guardar">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:202,206</note>
+        <note category="description">Boton que guarda los cambios del perfil</note>
+      </notes>
+      <segment>
+        <source>Guardar cambios</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.carga">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:208,210</note>
+        <note category="description">Error al leer el perfil</note>
+      </notes>
+      <segment>
+        <source>No hemos podido consultar tu perfil.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.nombreCv">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:40</note>
+        <note category="description">Etiqueta del nombre que sale en el CV</note>
+      </notes>
+      <segment>
+        <source>Nombre que sale en tu CV</source>
+      </segment>
+    </unit>
+    <unit id="perfil.emailCv">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:41</note>
+        <note category="description">Etiqueta del email que sale en el CV</note>
+      </notes>
+      <segment>
+        <source>Email que sale en tu CV</source>
+      </segment>
+    </unit>
+    <unit id="perfil.telefono">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:42</note>
+        <note category="description">Etiqueta del telefono</note>
+      </notes>
+      <segment>
+        <source>Teléfono</source>
+      </segment>
+    </unit>
+    <unit id="perfil.linkedin">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:43</note>
+        <note category="description">Etiqueta de la direccion de LinkedIn</note>
+      </notes>
+      <segment>
+        <source>Dirección de tu LinkedIn</source>
+      </segment>
+    </unit>
+    <unit id="perfil.cvMaestro">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:44</note>
+        <note category="description">Etiqueta del enlace al CV maestro</note>
+      </notes>
+      <segment>
+        <source>Enlace a tu CV maestro (inglés)</source>
+      </segment>
+    </unit>
+    <unit id="perfil.cvMaestroEs">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:45</note>
+        <note category="description">Etiqueta del enlace al CV maestro en espanol</note>
+      </notes>
+      <segment>
+        <source>Enlace a tu CV maestro (español)</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.numero">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:56</note>
+        <note category="description">Error de un numero mal escrito en el perfil</note>
+      </notes>
+      <segment>
+        <source>Escribe un número entero, sin puntos ni letras (los años, hasta 60).</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.email">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:60</note>
+        <note category="description">Error de email no valido</note>
+      </notes>
+      <segment>
+        <source>No parece un email.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.url">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:62</note>
+        <note category="description">Error de direccion no valida</note>
+      </notes>
+      <segment>
+        <source>Tiene que ser una dirección que empiece por http:// o https://.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.evitarSinPerfil">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:65</note>
+        <note category="description">Error al guardar evitar sin perfil de busqueda</note>
+      </notes>
+      <segment>
+        <source>Todavía no tienes perfil de búsqueda, así que esto no se puede guardar.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.rechazado">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:67</note>
+        <note category="description">Error de un valor que el servidor rechaza</note>
+      </notes>
+      <segment>
+        <source>El servidor no acepta este valor. Revísalo.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.datos">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:74</note>
+        <note category="description">Error al guardar por datos no validos</note>
+      </notes>
+      <segment>
+        <source>No hemos podido guardar: revisa los datos marcados. Lo que has escrito sigue aquí.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.sesion">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:76</note>
+        <note category="description">Error al guardar con la sesion caducada</note>
+      </notes>
+      <segment>
+        <source>Tu sesión ha caducado. Vuelve a entrar para guardar.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.noExiste">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:78</note>
+        <note category="description">Error al guardar algo que no existe</note>
+      </notes>
+      <segment>
+        <source>No hemos encontrado tu cuenta o tu perfil. Recarga la página.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.conflicto">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:80</note>
+        <note category="description">Error al guardar por un cambio simultaneo</note>
+      </notes>
+      <segment>
+        <source>Estos datos han cambiado mientras los editabas. Recarga la página y vuelve a intentarlo.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.noDisponible">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:82</note>
+        <note category="description">Error al guardar con el servicio caido</note>
+      </notes>
+      <segment>
+        <source>El servicio no está disponible ahora mismo. Lo que has escrito sigue aquí: prueba en unos minutos.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.otro">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:84</note>
+        <note category="description">Error al guardar sin causa conocida</note>
+      </notes>
+      <segment>
+        <source>No hemos podido guardar. Lo que has escrito sigue aquí: prueba de nuevo.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.sinCambios">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:199</note>
+        <note category="description">Aviso de que no habia nada que guardar</note>
+      </notes>
+      <segment>
+        <source>No hay cambios que guardar.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.guardado">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:222</note>
+        <note category="description">Resultado de guardar el perfil</note>
+      </notes>
+      <segment>
+        <source>Hemos guardado tus cambios.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.guardadoParcial">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:227</note>
+        <note category="description">Resultado de guardar solo una parte del perfil</note>
+      </notes>
+      <segment>
+        <source>Hemos guardado una parte de tus cambios; el resto no.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.releer">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:254</note>
+        <note category="description">Aviso de que se guardo pero no se pudo releer</note>
+      </notes>
+      <segment>
+        <source>Se ha guardado, pero no hemos podido volver a leerlo. Recarga la página para verlo.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.error.drive">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:267</note>
+        <note category="description">Error al enlazar un fichero de Drive sin permiso</note>
+      </notes>
+      <segment>
+        <source>Tu cuenta no puede enlazar ficheros de Drive. Hemos dejado los enlaces como estaban: vuelve a guardar para conservar el resto de cambios.</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

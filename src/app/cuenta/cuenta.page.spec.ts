@@ -806,4 +806,10 @@ describe('CuentaPage', () => {
       expect(raiz.querySelector('[data-consentimientos]')!.textContent).not.toMatch(/[—–→]/);
     });
   });
+
+  it('enlaza a Mi perfil', () => {
+    const fixture = TestBed.createComponent(CuentaPage);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-mi-perfil]').getAttribute('href')).toBe('/cuenta/perfil');
+  });
 });

@@ -18,6 +18,8 @@ import { FuenteDeEncaje } from './ofertas/encaje';
 import { elegirRepositorio } from './ofertas/elegir-repositorio';
 import { elegirFuenteDeAcciones, FuenteDeAcciones } from './ofertas/fuente-de-acciones';
 import { RepositorioDeCandidaturas } from './ofertas/repositorio-de-candidaturas';
+import { RepositorioDeMiPerfil } from './perfil/repositorio-de-mi-perfil';
+import { RepositorioDeMiPerfilHttp } from './perfil/repositorio-de-mi-perfil-http';
 import { ALTA_CON_BACKEND, ENCAJE_CON_BACKEND } from './configuracion';
 import { Sesion } from './sesion/sesion';
 import { soloConSesion } from './sesion/solo-con-sesion';
@@ -53,6 +55,13 @@ export function crearRutas({ alta, encaje }: InterruptoresDeRutas): Routes {
       title: $localize`:Titulo de la pestana en la cuenta@@ruta.cuenta:Tu cuenta`,
       providers: [{ provide: RepositorioDeCuenta, useClass: elegirRepositorioDeCuenta(alta) }],
       loadComponent: () => import('./cuenta/cuenta.page').then((m) => m.CuentaPage),
+    },
+    {
+      path: 'cuenta/perfil',
+      canActivate: [soloConSesion],
+      title: $localize`:Titulo de la pestana en mi perfil@@ruta.perfil:Mi perfil`,
+      providers: [{ provide: RepositorioDeMiPerfil, useClass: RepositorioDeMiPerfilHttp }],
+      loadComponent: () => import('./perfil/perfil.page').then((m) => m.PerfilPage),
     },
   ];
   return [

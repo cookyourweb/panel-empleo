@@ -11,7 +11,7 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { MotivoDeSubida, SubidaRechazada, TIPOS_DE_CONSENTIMIENTO, TipoDeConsentimiento, VERSION_DE_CONSENTIMIENTO } from '../alta/dominio';
 import { SubidaDeCv } from '../compartido/subida-de-cv';
@@ -50,7 +50,7 @@ const GUARDADO = $localize`:Resultado de subir un CV desde la cuenta@@cuenta.sub
  */
 @Component({
   selector: 'app-cuenta',
-  imports: [NgTemplateOutlet, SubidaDeCv, TextoDeConsentimiento],
+  imports: [NgTemplateOutlet, RouterLink, SubidaDeCv, TextoDeConsentimiento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../alta/alta.css', './cuenta.css'],
   templateUrl: './cuenta.page.html',

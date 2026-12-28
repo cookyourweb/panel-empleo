@@ -1,0 +1,27 @@
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.etiqueta {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  padding-left: 0.6rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.quitar {
+  min-width: 2rem;
+  padding: 0 0.5rem;
+}
+
+.alta {
+  display: flex;
+  gap: 0.5rem;
+}
