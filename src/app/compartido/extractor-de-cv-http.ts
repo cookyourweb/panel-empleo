@@ -59,7 +59,8 @@ function resultadoDe(cuerpo: unknown): ResultadoExtraccion {
     const motivo = (MOTIVOS_MANUAL as readonly unknown[]).includes(cuerpo['motivo'])
       ? (cuerpo['motivo'] as MotivoManual)
       : 'indisponible';
-    return { estado: 'manual', motivo };
+    const puedeConSuClave = cuerpo['puede_con_su_clave'] === true;
+    return { estado: 'manual', motivo, ...(puedeConSuClave && { puedeConSuClave }) };
   }
   return INDISPONIBLE;
 }

@@ -162,6 +162,19 @@ describe('AltaPage', () => {
       expect(texto).toContain('más tarde');
     });
 
+    it.each([
+      ['ya_usada', 'si guardas tu clave de IA en Tu cuenta, podrás repetirla'],
+      ['demasiadas_lecturas', 'prueba dentro de una hora'],
+      ['clave_invalida', 'revísala en Tu cuenta'],
+      ['limite_de_tu_clave', 'revísalo en tu proveedor'],
+    ] as const)('motivo %s: dice que hacer', async (motivo, texto) => {
+      const p = await hastaLaSubida();
+
+      await subir(p, { estado: 'manual', motivo });
+
+      expect(p.raiz.querySelector(`[data-motivo="${motivo}"]`)!.textContent).toContain(texto);
+    });
+
     describe('subir el CV y leerlo son dos hechos distintos', () => {
       it.each(MOTIVOS_MANUAL.map((motivo) => [motivo]))(
         'motivo %s: el mensaje empieza diciendo que el CV esta guardado y nunca sugiere que se perdio',

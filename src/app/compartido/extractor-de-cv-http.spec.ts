@@ -117,6 +117,27 @@ describe('ExtractorDeCvHttp', () => {
       expect(await resultado).toEqual({ estado: 'manual', motivo: 'tope' });
     });
 
+    it.each(['demasiadas_lecturas', 'clave_invalida', 'limite_de_tu_clave'])('traslada el motivo %s', async (motivo) => {
+      const resultado = extractor.extraer();
+      http.expectOne(`${URL_API}/extraccion`).flush({ estado: 'manual', motivo });
+
+      expect(await resultado).toStrictEqual({ estado: 'manual', motivo });
+    });
+
+    it.each(['ya_usada', 'tope'])('%s: traslada que con su propia clave podria repetir', async (motivo) => {
+      const resultado = extractor.extraer();
+      http.expectOne(`${URL_API}/extraccion`).flush({ estado: 'manual', motivo, puede_con_su_clave: true });
+
+      expect(await resultado).toStrictEqual({ estado: 'manual', motivo, puedeConSuClave: true });
+    });
+
+    it.each([false, 'true', 1])('puede_con_su_clave %j no cuenta: solo vale true', async (valor) => {
+      const resultado = extractor.extraer();
+      http.expectOne(`${URL_API}/extraccion`).flush({ estado: 'manual', motivo: 'tope', puede_con_su_clave: valor });
+
+      expect(await resultado).toStrictEqual({ estado: 'manual', motivo: 'tope' });
+    });
+
     it('un motivo desconocido se trata como indisponible', async () => {
       const resultado = extractor.extraer();
       http.expectOne(`${URL_API}/extraccion`).flush({ estado: 'manual', motivo: 'raro' });

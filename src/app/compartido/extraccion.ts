@@ -20,7 +20,17 @@ export interface Propuesta {
 }
 
 /** Por que la extraccion no se hizo y toca el formulario manual. */
-export const MOTIVOS_MANUAL = ['desactivada', 'ya_usada', 'tope', 'proveedor', 'indisponible', 'cv_no_disponible'] as const;
+export const MOTIVOS_MANUAL = [
+  'desactivada',
+  'ya_usada',
+  'tope',
+  'demasiadas_lecturas',
+  'clave_invalida',
+  'limite_de_tu_clave',
+  'proveedor',
+  'indisponible',
+  'cv_no_disponible',
+] as const;
 
 export type MotivoManual = (typeof MOTIVOS_MANUAL)[number];
 
@@ -36,4 +46,10 @@ export type EstadoConExplicacion = (typeof ESTADOS_CON_EXPLICACION)[number];
 
 export type ResultadoExtraccion =
   | { estado: 'propuesta'; propuestas: Propuesta[]; fuente?: FuenteDeCv }
-  | { estado: 'manual'; motivo: MotivoManual; estadoHttp?: EstadoConExplicacion };
+  | {
+      estado: 'manual';
+      motivo: MotivoManual;
+      estadoHttp?: EstadoConExplicacion;
+      /** No tiene clave guardada y con la suya podria repetir la lectura. */
+      puedeConSuClave?: boolean;
+    };

@@ -63,8 +63,11 @@ const FUENTES: Readonly<Record<FuenteDeCv, string>> = {
 
 const MOTIVOS: Readonly<Record<MotivoManual, string>> = {
   desactivada: $localize`:Por que no se lee el CV, lectura apagada@@perfil.cv.motivo.desactivada:La lectura automática está desactivada por ahora. Puedes editar tu perfil a mano.`,
-  ya_usada: $localize`:Por que no se lee el CV, lectura ya usada@@perfil.cv.motivo.yaUsada:Ya has usado tu lectura automática. Puedes editar tu perfil a mano.`,
-  tope: $localize`:Por que no se lee el CV, tope de gasto@@perfil.cv.motivo.tope:Se ha alcanzado el tope de gasto en IA. Prueba más adelante o edita tu perfil a mano.`,
+  ya_usada: $localize`:Por que no se lee el CV, lectura ya usada@@perfil.cv.motivo.yaUsada:Ya has usado tu lectura de bienvenida.`,
+  tope: $localize`:Por que no se lee el CV, tope de gasto@@perfil.cv.motivo.tope:Se ha alcanzado el tope de gasto común de este mes.`,
+  demasiadas_lecturas: $localize`:Por que no se lee el CV, demasiadas lecturas seguidas@@perfil.cv.motivo.demasiadasLecturas:Has hecho muchas lecturas seguidas. Prueba dentro de una hora.`,
+  clave_invalida: $localize`:Por que no se lee el CV, su clave no funciona@@perfil.cv.motivo.claveInvalida:Tu clave de IA no funciona. Revísala en Tu cuenta.`,
+  limite_de_tu_clave: $localize`:Por que no se lee el CV, limite de su clave@@perfil.cv.motivo.limiteDeTuClave:Tu clave ha llegado a su límite o no tiene saldo. Revísalo en tu proveedor.`,
   proveedor: $localize`:Por que no se lee el CV, fallo del proveedor@@perfil.cv.motivo.proveedor:El servicio que lee tu CV no ha respondido. Prueba de nuevo más tarde.`,
   cv_no_disponible: $localize`:Por que no se lee el CV, no se pudo abrir@@perfil.cv.motivo.noDisponible:No hemos podido abrir tu CV. Súbelo de nuevo en Tu cuenta o comprueba que tu CV maestro de Drive se pueda abrir.`,
   indisponible: $localize`:Por que no se lee el CV, servicio no disponible@@perfil.cv.motivo.indisponible:Ahora mismo no podemos leer tu CV. Prueba más tarde o edita tu perfil a mano.`,
@@ -89,7 +92,7 @@ const SIN_CV = $localize`:Aviso de que no hay ningun CV que leer@@perfil.cv.sinC
   template: `
     <section class="seccion-cv" aria-labelledby="rellenar-titulo">
       <h2 class="titulo-seccion" id="rellenar-titulo" tabindex="-1" data-titulo-cv i18n="Titulo de rellenar el perfil desde el CV@@perfil.cv.titulo">Desde tu CV</h2>
-      <p class="pista" id="rellenar-coste" i18n="Coste de leer el CV con IA@@perfil.cv.coste">Usa IA; tiene un tope de gasto por cuenta.</p>
+      <p class="pista" id="rellenar-coste" i18n="Coste de leer el CV con IA@@perfil.cv.coste">Usa IA. La primera lectura va por nuestra cuenta; con tu clave puedes repetirla.</p>
       <button
         type="button"
         class="boton boton--secundario"
@@ -110,7 +113,10 @@ const SIN_CV = $localize`:Aviso de que no hay ningun CV que leer@@perfil.cv.sinC
         } @else if (aviso()) {
           <p data-aviso-cv>
             {{ aviso() }}
-            @if (sinCv()) {
+            @if (puedeConSuClave()) {
+              <ng-container i18n="Invitacion a guardar su clave para repetir la lectura@@perfil.cv.guardaClave">Guarda tu clave de IA en Tu cuenta para repetirla.</ng-container>
+            }
+            @if (enlaceACuenta()) {
               <a routerLink="/cuenta" i18n="Enlace a la cuenta para subir el CV@@perfil.cv.irACuenta">Ir a Tu cuenta</a>
             }
           </p>
@@ -185,7 +191,8 @@ export class RellenarDesdeCv {
   protected readonly tarjetas = signal<readonly Tarjeta[]>([]);
   protected readonly fuente = signal<FuenteDeCv | null>(null);
   protected readonly aviso = signal('');
-  protected readonly sinCv = signal(false);
+  protected readonly enlaceACuenta = signal(false);
+  protected readonly puedeConSuClave = signal(false);
   protected readonly pideConsentimiento = signal(false);
   protected readonly consintiendo = signal(false);
   protected readonly errorDeConsentimiento = signal(false);
@@ -197,7 +204,8 @@ export class RellenarDesdeCv {
     this.tarjetas.set([]);
     this.fuente.set(null);
     this.aviso.set('');
-    this.sinCv.set(false);
+    this.enlaceACuenta.set(false);
+    this.puedeConSuClave.set(false);
     const resultado = await this.extractor.extraer();
     this.leyendo.set(false);
     this.mostrar(resultado);
@@ -219,10 +227,12 @@ export class RellenarDesdeCv {
       this.enfocar('[data-titulo-de-paso]');
       return;
     } else if (resultado.estadoHttp === 404) {
-      this.sinCv.set(true);
+      this.enlaceACuenta.set(true);
       this.aviso.set(SIN_CV);
     } else {
       this.aviso.set(resultado.estadoHttp === 503 ? NO_DISPONIBLE : MOTIVOS[resultado.motivo]);
+      this.puedeConSuClave.set(resultado.puedeConSuClave === true);
+      this.enlaceACuenta.set(resultado.puedeConSuClave === true || resultado.motivo === 'clave_invalida');
     }
     // El boton estuvo deshabilitado y perdio el foco: se deja donde aparece la respuesta.
     this.enfocar('[data-titulo-cv]');

@@ -3088,8 +3088,8 @@
         <note category="description">Motivo manual, lectura ya usada</note>
       </notes>
       <segment>
-        <source>Tu CV está guardado (cifrado). Ya has usado tu lectura automática, así que rellena tu perfil a mano; solo te llevará unos minutos.</source>
-        <target>Your CV is saved (encrypted). You have already used your automatic reading, so please fill in your profile by hand; it will only take a few minutes.</target>
+        <source>Tu CV está guardado (cifrado). Ya has usado tu lectura de bienvenida: si guardas tu clave de IA en Tu cuenta, podrás repetirla. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved (encrypted). You have already used your welcome reading: if you save your AI key in Your account, you can repeat it. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
       </segment>
     </unit>
     <unit id="alta.manual.motivo.tope">
@@ -3100,6 +3100,36 @@
       <segment>
         <source>Tu CV está guardado (cifrado). Hemos llegado al límite de lecturas automáticas de este mes, así que rellena tu perfil a mano; solo te llevará unos minutos.</source>
         <target>Your CV is saved (encrypted). We have reached this month's limit of automatic readings, so please fill in your profile by hand; it will only take a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.demasiadasLecturas">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:18</note>
+        <note category="description">Motivo manual, demasiadas lecturas seguidas</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Has hecho muchas lecturas seguidas: prueba dentro de una hora. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved. You have made many readings in a row: try again in an hour. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.claveInvalida">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:19</note>
+        <note category="description">Motivo manual, su clave no funciona</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Tu clave de IA no funciona: revísala en Tu cuenta. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved. Your AI key does not work: check it in Your account. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.limiteDeTuClave">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:20</note>
+        <note category="description">Motivo manual, limite de su clave</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Tu clave ha llegado a su límite o no tiene saldo: revísalo en tu proveedor. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved. Your key has reached its limit or has no credit: check it with your provider. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
       </segment>
     </unit>
     <unit id="alta.manual.motivo.proveedor">
@@ -5151,8 +5181,8 @@
         <note category="description">Por que no se lee el CV, lectura ya usada</note>
       </notes>
       <segment>
-        <source>Ya has usado tu lectura automática. Puedes editar tu perfil a mano.</source>
-        <target>You have already used your automatic reading. You can edit your profile by hand.</target>
+        <source>Ya has usado tu lectura de bienvenida.</source>
+        <target>You have already used your welcome reading.</target>
       </segment>
     </unit>
     <unit id="perfil.cv.motivo.tope">
@@ -5161,8 +5191,48 @@
         <note category="description">Por que no se lee el CV, tope de gasto</note>
       </notes>
       <segment>
-        <source>Se ha alcanzado el tope de gasto en IA. Prueba más adelante o edita tu perfil a mano.</source>
-        <target>The AI spending limit has been reached. Try again later or edit your profile by hand.</target>
+        <source>Se ha alcanzado el tope de gasto común de este mes.</source>
+        <target>The shared spending limit for this month has been reached.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.demasiadasLecturas">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:68</note>
+        <note category="description">Por que no se lee el CV, demasiadas lecturas seguidas</note>
+      </notes>
+      <segment>
+        <source>Has hecho muchas lecturas seguidas. Prueba dentro de una hora.</source>
+        <target>You have made many readings in a row. Try again in an hour.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.claveInvalida">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:69</note>
+        <note category="description">Por que no se lee el CV, su clave no funciona</note>
+      </notes>
+      <segment>
+        <source>Tu clave de IA no funciona. Revísala en Tu cuenta.</source>
+        <target>Your AI key does not work. Check it in Your account.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.limiteDeTuClave">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:70</note>
+        <note category="description">Por que no se lee el CV, limite de su clave</note>
+      </notes>
+      <segment>
+        <source>Tu clave ha llegado a su límite o no tiene saldo. Revísalo en tu proveedor.</source>
+        <target>Your key has reached its limit or has no credit. Check it with your provider.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.guardaClave">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:117</note>
+        <note category="description">Invitacion a guardar su clave para repetir la lectura</note>
+      </notes>
+      <segment>
+        <source>Guarda tu clave de IA en Tu cuenta para repetirla.</source>
+        <target>Save your AI key in Your account to repeat it.</target>
       </segment>
     </unit>
     <unit id="perfil.cv.motivo.proveedor">
@@ -5241,8 +5311,8 @@
         <note category="description">Coste de leer el CV con IA</note>
       </notes>
       <segment>
-        <source>Usa IA; tiene un tope de gasto por cuenta.</source>
-        <target>It uses AI; there is a spending limit per account.</target>
+        <source>Usa IA. La primera lectura va por nuestra cuenta; con tu clave puedes repetirla.</source>
+        <target>Uses AI. The first reading is on us; with your own key you can repeat it.</target>
       </segment>
     </unit>
     <unit id="perfil.cv.rellenar">

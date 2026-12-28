@@ -2784,7 +2784,7 @@
         <note category="description">Motivo manual, lectura ya usada</note>
       </notes>
       <segment>
-        <source>Tu CV está guardado (cifrado). Ya has usado tu lectura automática, así que rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <source>Tu CV está guardado (cifrado). Ya has usado tu lectura de bienvenida: si guardas tu clave de IA en Tu cuenta, podrás repetirla. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
       </segment>
     </unit>
     <unit id="alta.manual.motivo.tope">
@@ -2794,6 +2794,33 @@
       </notes>
       <segment>
         <source>Tu CV está guardado (cifrado). Hemos llegado al límite de lecturas automáticas de este mes, así que rellena tu perfil a mano; solo te llevará unos minutos.</source>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.demasiadasLecturas">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:18</note>
+        <note category="description">Motivo manual, demasiadas lecturas seguidas</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Has hecho muchas lecturas seguidas: prueba dentro de una hora. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.claveInvalida">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:19</note>
+        <note category="description">Motivo manual, su clave no funciona</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Tu clave de IA no funciona: revísala en Tu cuenta. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.limiteDeTuClave">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:20</note>
+        <note category="description">Motivo manual, limite de su clave</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Tu clave ha llegado a su límite o no tiene saldo: revísalo en tu proveedor. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
       </segment>
     </unit>
     <unit id="alta.manual.motivo.proveedor">
@@ -4641,7 +4668,7 @@
         <note category="description">Por que no se lee el CV, lectura ya usada</note>
       </notes>
       <segment>
-        <source>Ya has usado tu lectura automática. Puedes editar tu perfil a mano.</source>
+        <source>Ya has usado tu lectura de bienvenida.</source>
       </segment>
     </unit>
     <unit id="perfil.cv.motivo.tope">
@@ -4650,7 +4677,43 @@
         <note category="description">Por que no se lee el CV, tope de gasto</note>
       </notes>
       <segment>
-        <source>Se ha alcanzado el tope de gasto en IA. Prueba más adelante o edita tu perfil a mano.</source>
+        <source>Se ha alcanzado el tope de gasto común de este mes.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.demasiadasLecturas">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:68</note>
+        <note category="description">Por que no se lee el CV, demasiadas lecturas seguidas</note>
+      </notes>
+      <segment>
+        <source>Has hecho muchas lecturas seguidas. Prueba dentro de una hora.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.claveInvalida">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:69</note>
+        <note category="description">Por que no se lee el CV, su clave no funciona</note>
+      </notes>
+      <segment>
+        <source>Tu clave de IA no funciona. Revísala en Tu cuenta.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.limiteDeTuClave">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:70</note>
+        <note category="description">Por que no se lee el CV, limite de su clave</note>
+      </notes>
+      <segment>
+        <source>Tu clave ha llegado a su límite o no tiene saldo. Revísalo en tu proveedor.</source>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.guardaClave">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:117</note>
+        <note category="description">Invitacion a guardar su clave para repetir la lectura</note>
+      </notes>
+      <segment>
+        <source>Guarda tu clave de IA en Tu cuenta para repetirla.</source>
       </segment>
     </unit>
     <unit id="perfil.cv.motivo.proveedor">
@@ -4722,7 +4785,7 @@
         <note category="description">Coste de leer el CV con IA</note>
       </notes>
       <segment>
-        <source>Usa IA; tiene un tope de gasto por cuenta.</source>
+        <source>Usa IA. La primera lectura va por nuestra cuenta; con tu clave puedes repetirla.</source>
       </segment>
     </unit>
     <unit id="perfil.cv.rellenar">

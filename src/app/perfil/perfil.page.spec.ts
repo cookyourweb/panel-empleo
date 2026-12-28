@@ -447,13 +447,13 @@ describe('PerfilPage', () => {
       repositorio.consentir.mockResolvedValue(undefined);
     });
 
-    it('no lee el CV hasta que se pulsa, y avisa de que usa IA con un tope', async () => {
+    it('no lee el CV hasta que se pulsa, y avisa de que usa IA y quien paga', async () => {
       await montar();
 
       expect(extractor.extraer).not.toHaveBeenCalled();
       expect(boton().textContent!.trim()).toBe('Rellenar desde mi CV');
       expect(boton().type).toBe('button');
-      expect(raiz.textContent).toContain('Usa IA; tiene un tope de gasto por cuenta');
+      expect(raiz.textContent).toContain('Usa IA. La primera lectura va por nuestra cuenta; con tu clave puedes repetirla.');
     });
 
     it('sin perfil de busqueda no se ofrece: no habria donde guardar lo propuesto', async () => {
@@ -671,8 +671,11 @@ describe('PerfilPage', () => {
 
     it.each([
       ['desactivada', 'desactivada'],
-      ['ya_usada', 'Ya has usado'],
-      ['tope', 'tope de gasto'],
+      ['ya_usada', 'Ya has usado tu lectura de bienvenida.'],
+      ['tope', 'Se ha alcanzado el tope de gasto común de este mes.'],
+      ['demasiadas_lecturas', 'Has hecho muchas lecturas seguidas. Prueba dentro de una hora.'],
+      ['clave_invalida', 'Tu clave de IA no funciona. Revísala en Tu cuenta.'],
+      ['limite_de_tu_clave', 'Tu clave ha llegado a su límite o no tiene saldo. Revísalo en tu proveedor.'],
       ['proveedor', 'no ha respondido'],
       ['cv_no_disponible', 'No hemos podido abrir tu CV'],
       ['indisponible', 'no podemos leer tu CV'],
@@ -681,6 +684,26 @@ describe('PerfilPage', () => {
 
       expect(el('[data-aviso-cv]').textContent).toContain(texto);
       expect(raiz.querySelectorAll('[data-propuesta]')).toHaveLength(0);
+    });
+
+    it.each(['ya_usada', 'tope'] as const)('%s sin clave guardada: invita a guardarla, con enlace a Tu cuenta', async (motivo) => {
+      await rellenar({ estado: 'manual', motivo, puedeConSuClave: true });
+
+      expect(el('[data-aviso-cv]').textContent).toContain('Guarda tu clave de IA en Tu cuenta para repetirla.');
+      expect(el('[data-aviso-cv] a[href="/cuenta"]')).not.toBeNull();
+    });
+
+    it.each(['ya_usada', 'tope'] as const)('%s sin la marca del servidor: no invita a guardar clave', async (motivo) => {
+      await rellenar({ estado: 'manual', motivo });
+
+      expect(el('[data-aviso-cv]').textContent).not.toContain('Guarda tu clave');
+      expect(el('[data-aviso-cv] a')).toBeNull();
+    });
+
+    it('clave_invalida: enlaza a Tu cuenta para revisarla', async () => {
+      await rellenar({ estado: 'manual', motivo: 'clave_invalida' });
+
+      expect(el('[data-aviso-cv] a[href="/cuenta"]')).not.toBeNull();
     });
 
     it('volver a leer quita el aviso y las propuestas anteriores', async () => {
