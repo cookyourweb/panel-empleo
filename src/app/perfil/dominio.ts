@@ -1,6 +1,6 @@
 /**
  * El perfil que se edita a mano. Los campos se llaman como en la API (snake_case) a proposito:
- * PUT /perfil es un reemplazo completo y el servidor nombra el campo que rechaza, asi que
+ * El servidor nombra el campo que rechaza y PUT /perfil exige casi todos, asi que
  * traducirlos solo abriria la puerta a perder uno por el camino.
  */
 import { ModalidadDePerfil, MODALIDADES_DE_PERFIL } from '../alta/dominio';
@@ -17,7 +17,14 @@ export interface Ficha {
   /** Texto libre: las comas son suyas, no separan nada. */
   evitar: string | null;
   activo: boolean;
+  /** Solo lectura: lo decide el servidor y un PATCH que lo lleve responde 400. */
+  readonly puede_enlazar_drive: boolean;
 }
+
+export type CambiosDeFicha = Partial<Omit<Ficha, 'puede_enlazar_drive'>>;
+
+/** Lectura con la base de datos caida (503): se dice en claro, no como un fallo cualquiera. */
+export class ServicioNoDisponible extends Error {}
 
 /** GET/PUT /perfil sin `evitar`, que se edita por la ficha. */
 export interface Busqueda {
@@ -74,8 +81,8 @@ export function borradorDeBusqueda(busqueda: Busqueda | null): Omit<Borrador, Te
 }
 
 /** Solo lo que cambio; un texto vaciado viaja como null. */
-export function cambiosDeFicha(borrador: Borrador, base: Borrador): Partial<Ficha> {
-  const cambios: Partial<Ficha> = {};
+export function cambiosDeFicha(borrador: Borrador, base: Borrador): CambiosDeFicha {
+  const cambios: CambiosDeFicha = {};
   for (const campo of TEXTOS_DE_FICHA) {
     const valor = borrador[campo].trim();
     if (valor !== base[campo].trim()) cambios[campo] = valor || null;

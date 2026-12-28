@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { CONFIGURACION_DE_SESION } from '../sesion/configuracion';
-import { Busqueda, ErrorDeGuardado, Ficha } from './dominio';
+import { Busqueda, CambiosDeFicha, ErrorDeGuardado, Ficha, ServicioNoDisponible } from './dominio';
 import { RepositorioDeMiPerfil } from './repositorio-de-mi-perfil';
 
 type BusquedaDeApi = Busqueda & { evitar?: string | null };
@@ -14,8 +14,12 @@ export class RepositorioDeMiPerfilHttp implements RepositorioDeMiPerfil {
   private readonly http = inject(HttpClient);
   private readonly configuracion = inject(CONFIGURACION_DE_SESION);
 
-  leerFicha(): Promise<Ficha> {
-    return firstValueFrom(this.http.get<Ficha>(`${this.configuracion.urlApi}/cuenta/ficha`));
+  async leerFicha(): Promise<Ficha> {
+    try {
+      return await firstValueFrom(this.http.get<Ficha>(`${this.configuracion.urlApi}/cuenta/ficha`));
+    } catch (error) {
+      throw errorDeLectura(error);
+    }
   }
 
   async leerBusqueda(): Promise<Busqueda | null> {
@@ -23,11 +27,11 @@ export class RepositorioDeMiPerfilHttp implements RepositorioDeMiPerfil {
       return await this.pedirBusqueda();
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 404) return null;
-      throw error;
+      throw errorDeLectura(error);
     }
   }
 
-  async guardarFicha(cambios: Partial<Ficha>): Promise<void> {
+  async guardarFicha(cambios: CambiosDeFicha): Promise<void> {
     try {
       await firstValueFrom(this.http.patch(`${this.configuracion.urlApi}/cuenta/ficha`, cambios));
     } catch (error) {
@@ -36,9 +40,10 @@ export class RepositorioDeMiPerfilHttp implements RepositorioDeMiPerfil {
   }
 
   /**
-   * PUT /perfil reemplaza el perfil entero (lo que no viaja se borra), asi que se relee
-   * justo antes y se ponen los cambios encima. `evitar` no viaja: el servidor solo lo
-   * toca si se le manda, y lo edita la ficha.
+   * PUT /perfil conserva `regiones_remoto`, `ciudades_hibrido`, `tarifa_dia_min` y `evitar`
+   * si no viajan (null o [] los borran); el resto de campos es obligatorio. Se manda el
+   * perfil entero, releido justo antes, con los cambios encima. `evitar` no viaja: lo
+   * edita la ficha.
    */
   async guardarBusqueda(cambios: Partial<Busqueda>): Promise<void> {
     try {
@@ -55,6 +60,10 @@ export class RepositorioDeMiPerfilHttp implements RepositorioDeMiPerfil {
     );
     return busqueda;
   }
+}
+
+function errorDeLectura(error: unknown): unknown {
+  return error instanceof HttpErrorResponse && error.status === 503 ? new ServicioNoDisponible() : error;
 }
 
 /**

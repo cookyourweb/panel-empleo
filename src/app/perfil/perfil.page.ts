@@ -2,7 +2,6 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  computed,
   ElementRef,
   inject,
   Injector,
@@ -11,7 +10,6 @@ import {
 import { RouterLink } from '@angular/router';
 
 import { ModalidadDePerfil, MODALIDADES_DE_PERFIL } from '../alta/dominio';
-import { Sesion } from '../sesion/sesion';
 import {
   Borrador,
   borradorDeBusqueda,
@@ -25,15 +23,18 @@ import {
   ErrorDeGuardado,
   Ficha,
   Invalido,
+  ServicioNoDisponible,
 } from './dominio';
 import { ListaDeEtiquetas } from './lista-de-etiquetas';
 import { RepositorioDeMiPerfil } from './repositorio-de-mi-perfil';
+
+type CampoDeDrive = 'cv_master_url' | 'cv_master_url_es';
 
 interface CampoSimple {
   readonly nombre: CampoDeTexto;
   readonly etiqueta: string;
   readonly tipo: 'text' | 'email' | 'tel' | 'url';
-  readonly drive?: boolean;
+  readonly drive?: CampoDeDrive;
 }
 
 const CONTACTO: readonly CampoSimple[] = [
@@ -41,8 +42,8 @@ const CONTACTO: readonly CampoSimple[] = [
   { nombre: 'email_cv', tipo: 'email', etiqueta: $localize`:Etiqueta del email que sale en el CV@@perfil.emailCv:Email que sale en tu CV` },
   { nombre: 'telefono', tipo: 'tel', etiqueta: $localize`:Etiqueta del telefono@@perfil.telefono:Teléfono` },
   { nombre: 'linkedin', tipo: 'url', etiqueta: $localize`:Etiqueta de la direccion de LinkedIn@@perfil.linkedin:Dirección de tu LinkedIn` },
-  { nombre: 'cv_master_url', tipo: 'url', drive: true, etiqueta: $localize`:Etiqueta del enlace al CV maestro@@perfil.cvMaestro:Enlace a tu CV maestro (inglés)` },
-  { nombre: 'cv_master_url_es', tipo: 'url', drive: true, etiqueta: $localize`:Etiqueta del enlace al CV maestro en espanol@@perfil.cvMaestroEs:Enlace a tu CV maestro (español)` },
+  { nombre: 'cv_master_url', tipo: 'url', drive: 'cv_master_url', etiqueta: $localize`:Etiqueta del enlace al CV maestro@@perfil.cvMaestro:Enlace a tu CV maestro (inglés)` },
+  { nombre: 'cv_master_url_es', tipo: 'url', drive: 'cv_master_url_es', etiqueta: $localize`:Etiqueta del enlace al CV maestro en espanol@@perfil.cvMaestroEs:Enlace a tu CV maestro (español)` },
 ];
 
 const ETIQUETAS_DE_MODALIDAD: Readonly<Record<ModalidadDePerfil, string>> = {
@@ -101,7 +102,6 @@ function mensajeGeneral(estado: number): string {
 })
 export class PerfilPage {
   private readonly repositorio = inject(RepositorioDeMiPerfil);
-  private readonly sesion = inject(Sesion);
   private readonly injector = inject(Injector);
   private readonly anfitrion = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -119,23 +119,27 @@ export class PerfilPage {
   protected readonly errorGeneral = signal('');
   protected readonly resultado = signal('');
 
-  private readonly driveRechazado = signal(false);
-  /** Con cuota la cuenta no es exenta, seguro. Sin ella puede serlo: decide el servidor al guardar. */
-  protected readonly puedeEnlazarDrive = computed(() => !this.driveRechazado() && this.sesion.cuota() === null);
+  /** Lo dice la ficha. Sin permiso no se pone un enlace, pero el que haya se puede quitar. */
+  protected readonly puedeEnlazarDrive = signal(false);
+  /** El enlace cuya retirada espera confirmacion. */
+  protected readonly quitando = signal<CampoDeDrive | null>(null);
+  protected readonly servicioCaido = signal(false);
 
   constructor() {
     void this.cargar();
-    this.sesion.refrescar().catch(() => undefined);
   }
 
   protected async cargar(): Promise<void> {
     this.cargando.set(true);
+    this.servicioCaido.set(false);
     try {
       const [ficha, busqueda] = await Promise.all([this.repositorio.leerFicha(), this.repositorio.leerBusqueda()]);
       this.base = { ...borradorDeBusqueda(busqueda), ...borradorDeFicha(ficha) };
       this.conBusqueda.set(busqueda !== null);
+      this.puedeEnlazarDrive.set(ficha.puede_enlazar_drive);
       this.borrador.set(this.base);
-    } catch {
+    } catch (error) {
+      this.servicioCaido.set(error instanceof ServicioNoDisponible);
       this.borrador.set(null);
     } finally {
       this.cargando.set(false);
@@ -161,6 +165,40 @@ export class PerfilPage {
       },
       'modalidad',
     );
+  }
+
+  protected pedirQuitar(campo: CampoDeDrive): void {
+    this.quitando.set(campo);
+    this.enfocar('[data-confirmar-quitar]');
+  }
+
+  protected cancelarQuitar(): void {
+    const campo = this.quitando();
+    this.quitando.set(null);
+    this.enfocar(`[data-quitar-enlace="${campo}"]`);
+  }
+
+  /** Solo ese enlace, al momento: lo demas que se este escribiendo no se envia ni se toca. */
+  protected async quitarEnlace(campo: CampoDeDrive): Promise<void> {
+    if (this.guardando()) return;
+    this.errores.set({});
+    this.errorGeneral.set('');
+    this.resultado.set('');
+    this.guardando.set(true);
+    try {
+      await this.repositorio.guardarFicha({ [campo]: null });
+    } catch (error) {
+      this.explicar(error);
+      this.enfocarError();
+      return;
+    } finally {
+      this.guardando.set(false);
+    }
+    this.quitando.set(null);
+    this.base = { ...this.base!, [campo]: '' };
+    this.borrador.update((actual) => actual && { ...actual, [campo]: '' });
+    this.resultado.set($localize`:Resultado de quitar un enlace al CV@@perfil.enlaceQuitado:Hemos quitado el enlace.`);
+    this.enfocar('[data-drive-bloqueado]');
   }
 
   protected alternarActivo(): void {
@@ -260,7 +298,7 @@ export class PerfilPage {
   private explicar(error: unknown): void {
     const fallo = error instanceof ErrorDeGuardado ? error : new ErrorDeGuardado(0, []);
     if (fallo.sinPermisoDeDrive) {
-      this.driveRechazado.set(true);
+      this.puedeEnlazarDrive.set(false);
       const { cv_master_url, cv_master_url_es } = this.base!;
       this.borrador.update((actual) => ({ ...actual!, cv_master_url, cv_master_url_es }));
       this.errorGeneral.set(
@@ -277,10 +315,15 @@ export class PerfilPage {
 
   /** Al primer campo marcado; si el servidor no nombro ninguno, al aviso. */
   private enfocarError(): void {
+    this.enfocar('[aria-invalid="true"]', '[data-error-general]');
+  }
+
+  /** Tras pintar, el primero de esos selectores que exista. */
+  private enfocar(...selectores: readonly string[]): void {
     afterNextRender(
       () => {
         const raiz = this.anfitrion.nativeElement;
-        (raiz.querySelector<HTMLElement>('[aria-invalid="true"]') ?? raiz.querySelector<HTMLElement>('[data-error-general]'))?.focus();
+        selectores.map((s) => raiz.querySelector<HTMLElement>(s)).find(Boolean)?.focus();
       },
       { injector: this.injector },
     );

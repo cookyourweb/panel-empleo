@@ -3874,7 +3874,10 @@
     </unit>
     <unit id="cuenta.cancelar">
       <notes>
-        <note category="location">src/app/cuenta/cuenta.page.ts:56</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:204,207</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:297,300</note>
+        <note category="location">src/app/cuenta/cuenta.page.html:350,355</note>
+        <note category="location">src/app/perfil/perfil.page.html:42,44</note>
         <note category="description">Boton que cancela el borrado</note>
       </notes>
       <segment>
@@ -4625,16 +4628,16 @@
     <unit id="perfil.driveBloqueado">
       <notes>
         <note category="location">src/app/perfil/perfil.page.html:17,20</note>
-        <note category="description">Por que no se pueden editar los enlaces al CV</note>
+        <note category="description">Por que no se puede poner un enlace al CV</note>
       </notes>
       <segment>
-        <source> Los enlaces al CV maestro no se pueden editar en tu cuenta. Para cambiar tu CV, súbelo desde «Tu cuenta». </source>
-        <target>The master CV links cannot be edited on your account. To change your CV, upload it from “Your account”.</target>
+        <source> Las cuentas invitadas suben su CV desde Tu cuenta, así que aquí no se puede poner un enlace nuevo. </source>
+        <target>Invited accounts upload their CV from Your account, so you cannot add a new link here.</target>
       </segment>
     </unit>
     <unit id="perfil.texto">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:36,38</note>
+        <note category="location">src/app/perfil/perfil.page.html:51,53</note>
         <note category="description">Etiqueta del texto del perfil</note>
       </notes>
       <segment>
@@ -4644,7 +4647,7 @@
     </unit>
     <unit id="perfil.busqueda">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:52,56</note>
+        <note category="location">src/app/perfil/perfil.page.html:67,71</note>
         <note category="description">Titulo de la seccion de busqueda del perfil</note>
       </notes>
       <segment>
@@ -4654,7 +4657,7 @@
     </unit>
     <unit id="perfil.activo">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:62,65</note>
+        <note category="location">src/app/perfil/perfil.page.html:77,80</note>
         <note category="description">Casilla de buscar ofertas cada dia</note>
       </notes>
       <segment>
@@ -4664,7 +4667,7 @@
     </unit>
     <unit id="perfil.avisoInactiva">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:66,70</note>
+        <note category="location">src/app/perfil/perfil.page.html:81,85</note>
         <note category="description">Aviso al desactivar la busqueda diaria</note>
       </notes>
       <segment>
@@ -4674,7 +4677,7 @@
     </unit>
     <unit id="perfil.stack">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:85,86</note>
+        <note category="location">src/app/perfil/perfil.page.html:100,101</note>
         <note category="description">Etiqueta de la lista de tecnologias</note>
       </notes>
       <segment>
@@ -4684,17 +4687,17 @@
     </unit>
     <unit id="perfil.stack.pista">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:87,88</note>
+        <note category="location">src/app/perfil/perfil.page.html:102,103</note>
         <note category="description">Pista de como se guardan las tecnologias</note>
       </notes>
       <segment>
-        <source>Se guardan en minúsculas y palabra por palabra.</source>
-        <target>They are stored in lower case, one word at a time.</target>
+        <source>Una tecnología por etiqueta, por ejemplo React Native. Separa varias con comas.</source>
+        <target>One technology per tag, for example React Native. Separate several with commas.</target>
       </segment>
     </unit>
     <unit id="perfil.idiomas">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:96</note>
+        <note category="location">src/app/perfil/perfil.page.html:111</note>
         <note category="description">Etiqueta de la lista de idiomas</note>
       </notes>
       <segment>
@@ -4704,7 +4707,7 @@
     </unit>
     <unit id="perfil.ciudades">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:126,127</note>
+        <note category="location">src/app/perfil/perfil.page.html:141,142</note>
         <note category="description">Etiqueta de las ciudades para trabajo hibrido</note>
       </notes>
       <segment>
@@ -4714,7 +4717,7 @@
     </unit>
     <unit id="perfil.ciudades.pista">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:128,129</note>
+        <note category="location">src/app/perfil/perfil.page.html:143,144</note>
         <note category="description">Pista de las ciudades para hibrido</note>
       </notes>
       <segment>
@@ -4724,7 +4727,7 @@
     </unit>
     <unit id="perfil.regiones">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:138,139</note>
+        <note category="location">src/app/perfil/perfil.page.html:153,154</note>
         <note category="description">Etiqueta de las regiones para trabajo remoto</note>
       </notes>
       <segment>
@@ -4734,7 +4737,7 @@
     </unit>
     <unit id="perfil.salario">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:146,147</note>
+        <note category="location">src/app/perfil/perfil.page.html:161,162</note>
         <note category="description">Etiqueta del salario minimo en el perfil</note>
       </notes>
       <segment>
@@ -4744,7 +4747,7 @@
     </unit>
     <unit id="perfil.tarifa">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:160,161</note>
+        <note category="location">src/app/perfil/perfil.page.html:175,176</note>
         <note category="description">Etiqueta de la tarifa minima por dia</note>
       </notes>
       <segment>
@@ -4754,7 +4757,7 @@
     </unit>
     <unit id="perfil.evitar">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:166,168</note>
+        <note category="location">src/app/perfil/perfil.page.html:181,183</note>
         <note category="description">Etiqueta de lo que no quiere hacer</note>
       </notes>
       <segment>
@@ -4764,7 +4767,7 @@
     </unit>
     <unit id="perfil.evitar.pista">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:177,179</note>
+        <note category="location">src/app/perfil/perfil.page.html:192,194</note>
         <note category="description">Pista de como se usa lo que quiere evitar</note>
       </notes>
       <segment>
@@ -4774,7 +4777,7 @@
     </unit>
     <unit id="perfil.sinBusqueda">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:184,185</note>
+        <note category="location">src/app/perfil/perfil.page.html:199,200</note>
         <note category="description">No hay perfil de busqueda, antes del enlace</note>
       </notes>
       <segment>
@@ -4784,7 +4787,7 @@
     </unit>
     <unit id="perfil.crearBusqueda">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:185,191</note>
+        <note category="location">src/app/perfil/perfil.page.html:200,206</note>
         <note category="description">Enlace para crear el perfil de busqueda</note>
       </notes>
       <segment>
@@ -4794,7 +4797,7 @@
     </unit>
     <unit id="perfil.guardar">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:202,206</note>
+        <note category="location">src/app/perfil/perfil.page.html:217,221</note>
         <note category="description">Boton que guarda los cambios del perfil</note>
       </notes>
       <segment>
@@ -4804,7 +4807,7 @@
     </unit>
     <unit id="perfil.error.carga">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.html:208,210</note>
+        <note category="location">src/app/perfil/perfil.page.html:227,230</note>
         <note category="description">Error al leer el perfil</note>
       </notes>
       <segment>
@@ -4814,7 +4817,7 @@
     </unit>
     <unit id="perfil.nombreCv">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:40</note>
+        <note category="location">src/app/perfil/perfil.page.ts:41</note>
         <note category="description">Etiqueta del nombre que sale en el CV</note>
       </notes>
       <segment>
@@ -4824,7 +4827,7 @@
     </unit>
     <unit id="perfil.emailCv">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:41</note>
+        <note category="location">src/app/perfil/perfil.page.ts:42</note>
         <note category="description">Etiqueta del email que sale en el CV</note>
       </notes>
       <segment>
@@ -4834,7 +4837,7 @@
     </unit>
     <unit id="perfil.telefono">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:42</note>
+        <note category="location">src/app/perfil/perfil.page.ts:43</note>
         <note category="description">Etiqueta del telefono</note>
       </notes>
       <segment>
@@ -4844,7 +4847,7 @@
     </unit>
     <unit id="perfil.linkedin">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:43</note>
+        <note category="location">src/app/perfil/perfil.page.ts:44</note>
         <note category="description">Etiqueta de la direccion de LinkedIn</note>
       </notes>
       <segment>
@@ -4854,7 +4857,7 @@
     </unit>
     <unit id="perfil.cvMaestro">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:44</note>
+        <note category="location">src/app/perfil/perfil.page.ts:45</note>
         <note category="description">Etiqueta del enlace al CV maestro</note>
       </notes>
       <segment>
@@ -4864,7 +4867,7 @@
     </unit>
     <unit id="perfil.cvMaestroEs">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:45</note>
+        <note category="location">src/app/perfil/perfil.page.ts:46</note>
         <note category="description">Etiqueta del enlace al CV maestro en espanol</note>
       </notes>
       <segment>
@@ -4874,7 +4877,7 @@
     </unit>
     <unit id="perfil.error.numero">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:56</note>
+        <note category="location">src/app/perfil/perfil.page.ts:57</note>
         <note category="description">Error de un numero mal escrito en el perfil</note>
       </notes>
       <segment>
@@ -4884,7 +4887,7 @@
     </unit>
     <unit id="perfil.error.email">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:60</note>
+        <note category="location">src/app/perfil/perfil.page.ts:61</note>
         <note category="description">Error de email no valido</note>
       </notes>
       <segment>
@@ -4894,7 +4897,7 @@
     </unit>
     <unit id="perfil.error.url">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:62</note>
+        <note category="location">src/app/perfil/perfil.page.ts:63</note>
         <note category="description">Error de direccion no valida</note>
       </notes>
       <segment>
@@ -4904,7 +4907,7 @@
     </unit>
     <unit id="perfil.error.evitarSinPerfil">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:65</note>
+        <note category="location">src/app/perfil/perfil.page.ts:66</note>
         <note category="description">Error al guardar evitar sin perfil de busqueda</note>
       </notes>
       <segment>
@@ -4914,7 +4917,7 @@
     </unit>
     <unit id="perfil.error.rechazado">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:67</note>
+        <note category="location">src/app/perfil/perfil.page.ts:68</note>
         <note category="description">Error de un valor que el servidor rechaza</note>
       </notes>
       <segment>
@@ -4924,7 +4927,7 @@
     </unit>
     <unit id="perfil.error.datos">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:74</note>
+        <note category="location">src/app/perfil/perfil.page.ts:75</note>
         <note category="description">Error al guardar por datos no validos</note>
       </notes>
       <segment>
@@ -4934,7 +4937,7 @@
     </unit>
     <unit id="perfil.error.sesion">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:76</note>
+        <note category="location">src/app/perfil/perfil.page.ts:77</note>
         <note category="description">Error al guardar con la sesion caducada</note>
       </notes>
       <segment>
@@ -4944,7 +4947,7 @@
     </unit>
     <unit id="perfil.error.noExiste">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:78</note>
+        <note category="location">src/app/perfil/perfil.page.ts:79</note>
         <note category="description">Error al guardar algo que no existe</note>
       </notes>
       <segment>
@@ -4954,7 +4957,7 @@
     </unit>
     <unit id="perfil.error.conflicto">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:80</note>
+        <note category="location">src/app/perfil/perfil.page.ts:81</note>
         <note category="description">Error al guardar por un cambio simultaneo</note>
       </notes>
       <segment>
@@ -4964,7 +4967,7 @@
     </unit>
     <unit id="perfil.error.noDisponible">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:82</note>
+        <note category="location">src/app/perfil/perfil.page.ts:83</note>
         <note category="description">Error al guardar con el servicio caido</note>
       </notes>
       <segment>
@@ -4974,7 +4977,7 @@
     </unit>
     <unit id="perfil.error.otro">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:84</note>
+        <note category="location">src/app/perfil/perfil.page.ts:85</note>
         <note category="description">Error al guardar sin causa conocida</note>
       </notes>
       <segment>
@@ -4984,7 +4987,7 @@
     </unit>
     <unit id="perfil.sinCambios">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:199</note>
+        <note category="location">src/app/perfil/perfil.page.ts:237</note>
         <note category="description">Aviso de que no habia nada que guardar</note>
       </notes>
       <segment>
@@ -4994,7 +4997,7 @@
     </unit>
     <unit id="perfil.guardado">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:222</note>
+        <note category="location">src/app/perfil/perfil.page.ts:260</note>
         <note category="description">Resultado de guardar el perfil</note>
       </notes>
       <segment>
@@ -5004,7 +5007,7 @@
     </unit>
     <unit id="perfil.guardadoParcial">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:227</note>
+        <note category="location">src/app/perfil/perfil.page.ts:265</note>
         <note category="description">Resultado de guardar solo una parte del perfil</note>
       </notes>
       <segment>
@@ -5014,7 +5017,7 @@
     </unit>
     <unit id="perfil.error.releer">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:254</note>
+        <note category="location">src/app/perfil/perfil.page.ts:292</note>
         <note category="description">Aviso de que se guardo pero no se pudo releer</note>
       </notes>
       <segment>
@@ -5024,12 +5027,62 @@
     </unit>
     <unit id="perfil.error.drive">
       <notes>
-        <note category="location">src/app/perfil/perfil.page.ts:267</note>
+        <note category="location">src/app/perfil/perfil.page.ts:305</note>
         <note category="description">Error al enlazar un fichero de Drive sin permiso</note>
       </notes>
       <segment>
         <source>Tu cuenta no puede enlazar ficheros de Drive. Hemos dejado los enlaces como estaban: vuelve a guardar para conservar el resto de cambios.</source>
         <target>Your account cannot link Drive files. We have left the links as they were: save again to keep your other changes.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.quitarEnlace.aviso">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:39,41</note>
+        <note category="description">Aviso antes de quitar un enlace al CV</note>
+      </notes>
+      <segment>
+        <source> ¿Quitar este enlace? Con tu cuenta no podrás volver a ponerlo. </source>
+        <target>Remove this link? Your account will not be able to add it again.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.quitarEnlace.si">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:41,42</note>
+        <note category="description">Boton que confirma quitar un enlace al CV</note>
+      </notes>
+      <segment>
+        <source>Sí, quitar</source>
+        <target>Yes, remove</target>
+      </segment>
+    </unit>
+    <unit id="perfil.quitarEnlace">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:45,51</note>
+        <note category="description">Boton que pide quitar un enlace al CV</note>
+      </notes>
+      <segment>
+        <source>Quitar</source>
+        <target>Remove</target>
+      </segment>
+    </unit>
+    <unit id="perfil.error.cargaNoDisponible">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.html:225,227</note>
+        <note category="description">Error al leer el perfil con el servicio caido</note>
+      </notes>
+      <segment>
+        <source>El servicio no está disponible ahora mismo. Prueba en unos minutos.</source>
+        <target>The service is unavailable right now. Try again in a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.enlaceQuitado">
+      <notes>
+        <note category="location">src/app/perfil/perfil.page.ts:200</note>
+        <note category="description">Resultado de quitar un enlace al CV</note>
+      </notes>
+      <segment>
+        <source>Hemos quitado el enlace.</source>
+        <target>We have removed the link.</target>
       </segment>
     </unit>
   </file>

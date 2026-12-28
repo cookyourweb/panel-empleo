@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 
 import { CONFIGURACION_DE_SESION } from '../sesion/configuracion';
-import { ErrorDeGuardado } from './dominio';
+import { ErrorDeGuardado, ServicioNoDisponible } from './dominio';
 import { RepositorioDeMiPerfilHttp } from './repositorio-de-mi-perfil-http';
 
 const API = 'http://api.prueba';
@@ -48,6 +48,17 @@ describe('RepositorioDeMiPerfilHttp', () => {
     const caido = repositorio.leerBusqueda();
     http.expectOne(`${API}/perfil`).flush({}, { status: 503, statusText: 'x' });
     await expect(caido).rejects.toBeDefined();
+  });
+
+  it('un 503 al leer la ficha o el perfil es ServicioNoDisponible', async () => {
+    const cuerpo = { ok: false, error: 'servicio no disponible' };
+    const ficha = repositorio.leerFicha().catch((e) => e);
+    http.expectOne(`${API}/cuenta/ficha`).flush(cuerpo, { status: 503, statusText: 'x' });
+    await expect(ficha).resolves.toBeInstanceOf(ServicioNoDisponible);
+
+    const perfil = repositorio.leerBusqueda().catch((e) => e);
+    http.expectOne(`${API}/perfil`).flush(cuerpo, { status: 503, statusText: 'x' });
+    await expect(perfil).resolves.toBeInstanceOf(ServicioNoDisponible);
   });
 
   it('PUT /perfil manda el perfil COMPLETO y recien leido con solo los cambios encima, sin evitar', async () => {

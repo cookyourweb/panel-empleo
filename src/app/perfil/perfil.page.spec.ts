@@ -1,16 +1,14 @@
-import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { Sesion } from '../sesion/sesion';
-import { Busqueda, ErrorDeGuardado, Ficha } from './dominio';
+import { Busqueda, ErrorDeGuardado, Ficha, ServicioNoDisponible } from './dominio';
 import { PerfilPage } from './perfil.page';
 import { RepositorioDeMiPerfil } from './repositorio-de-mi-perfil';
 
 const FICHA: Ficha = {
   nombre_cv: 'Vero Serna', email_cv: 'vero@example.com', telefono: '600', linkedin: 'https://linkedin.com/in/v',
   perfil: 'Hago frontend.', cv_master_url: 'https://docs.google.com/en', cv_master_url_es: null,
-  evitar: 'soporte, guardias, PHP', activo: true,
+  evitar: 'soporte, guardias, PHP', activo: true, puede_enlazar_drive: true,
 };
 
 const BUSQUEDA: Busqueda = {
@@ -21,8 +19,6 @@ const BUSQUEDA: Busqueda = {
 
 describe('PerfilPage', () => {
   const repositorio = { leerFicha: vi.fn(), leerBusqueda: vi.fn(), guardarFicha: vi.fn(), guardarBusqueda: vi.fn() };
-  const cuota = signal<object | null>(null);
-  const sesion = { cuota, refrescar: vi.fn() };
   let fixture: ComponentFixture<PerfilPage>;
   let raiz: HTMLElement;
 
@@ -42,8 +38,6 @@ describe('PerfilPage', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    cuota.set(null);
-    sesion.refrescar.mockResolvedValue(undefined);
     repositorio.leerFicha.mockResolvedValue(FICHA);
     repositorio.leerBusqueda.mockResolvedValue(BUSQUEDA);
     repositorio.guardarFicha.mockResolvedValue(undefined);
@@ -52,7 +46,6 @@ describe('PerfilPage', () => {
       providers: [
         provideRouter([]),
         { provide: RepositorioDeMiPerfil, useValue: repositorio },
-        { provide: Sesion, useValue: sesion },
       ],
     });
   });
@@ -219,13 +212,27 @@ describe('PerfilPage', () => {
 
   it('tras guardar vuelve a leer y pinta lo que dice el servidor', async () => {
     await montar();
-    repositorio.leerBusqueda.mockResolvedValue({ ...BUSQUEDA, stack: ['react', 'native'] });
-    await escribir('stack', 'React Native');
+    repositorio.leerBusqueda.mockResolvedValue({ ...BUSQUEDA, stack: ['Vue'] });
+    await escribir('stack', 'Svelte');
     campo('stack').dispatchEvent(new Event('blur'));
     await estable();
     await guardar();
-    expect(chips('stack')).toEqual(['react', 'native']);
+    expect(chips('stack')).toEqual(['Vue']);
     expect(raiz.querySelector('[data-resultado][role="status"]')?.textContent).toContain('guardado');
+  });
+
+  it('«React Native» es un solo chip, al anadirlo y al volver del servidor, con sus mayusculas', async () => {
+    const stack = ['angular', 'react', 'React Native'];
+    await montar();
+    repositorio.leerBusqueda.mockResolvedValue({ ...BUSQUEDA, stack });
+    await escribir('stack', 'React Native');
+    campo('stack').dispatchEvent(new Event('blur'));
+    await estable();
+    expect(chips('stack')).toEqual(stack);
+    await guardar();
+    expect(repositorio.guardarBusqueda).toHaveBeenCalledWith({ stack });
+    expect(chips('stack')).toEqual(stack);
+    expect(raiz.querySelector('#pista-stack')?.textContent).not.toContain('minúsculas');
   });
 
   it.each([
@@ -277,18 +284,77 @@ describe('PerfilPage', () => {
     expect(repositorio.guardarFicha).toHaveBeenCalledTimes(1);
   });
 
-  it('cuenta con cuota (no exenta): los enlaces de Drive se ven pero no se editan', async () => {
-    cuota.set({ usadas: 1 });
-    await montar();
-    expect(campo('cv_master_url').readOnly).toBe(true);
-    expect(campo('cv_master_url_es').readOnly).toBe(true);
-    expect(raiz.querySelector('[data-drive-bloqueado]')).not.toBeNull();
-  });
+  const INVITADA: Ficha = { ...FICHA, puede_enlazar_drive: false };
+  const avisoDeDrive = () => raiz.querySelector('[data-drive-bloqueado]');
 
-  it('sin cuota se editan; si el servidor lo rechaza pasan a solo lectura y vuelven a su valor', async () => {
-    repositorio.guardarFicha.mockRejectedValueOnce(new ErrorDeGuardado(400, ['cv_master_url'], true));
+  it('con puede_enlazar_drive los enlaces se editan, sin aviso ni boton de quitar', async () => {
     await montar();
     expect(campo('cv_master_url').readOnly).toBe(false);
+    expect(campo('cv_master_url_es').readOnly).toBe(false);
+    expect(avisoDeDrive()).toBeNull();
+    expect(raiz.querySelector('[data-quitar-enlace]')).toBeNull();
+  });
+
+  it('sin puede_enlazar_drive: el enlace que hay se ve sin editar, con Quitar; el que no hay no se ofrece', async () => {
+    repositorio.leerFicha.mockResolvedValue(INVITADA);
+    await montar();
+    expect(campo('cv_master_url').readOnly).toBe(true);
+    expect(campo('cv_master_url').value).toBe(FICHA.cv_master_url);
+    expect(campo('cv_master_url_es')).toBeNull();
+    expect(avisoDeDrive()?.textContent).toContain('Las cuentas invitadas suben su CV desde Tu cuenta');
+    expect(raiz.querySelector('[data-quitar-enlace="cv_master_url"]')).not.toBeNull();
+    expect(raiz.querySelector('[data-quitar-enlace="cv_master_url_es"]')).toBeNull();
+  });
+
+  it('Quitar pide confirmacion en la pagina; Cancelar no escribe y devuelve el foco', async () => {
+    repositorio.leerFicha.mockResolvedValue(INVITADA);
+    await montar();
+    await pulsar('[data-quitar-enlace="cv_master_url"]');
+    expect(document.activeElement).toBe(raiz.querySelector('[data-confirmar-quitar]'));
+    expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+    await pulsar('[data-cancelar-quitar]');
+    expect(raiz.querySelector('[data-confirmar-quitar]')).toBeNull();
+    expect(document.activeElement).toBe(raiz.querySelector('[data-quitar-enlace="cv_master_url"]'));
+    expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+  });
+
+  it('confirmar manda solo {cv_master_url: null} y conserva lo que se estaba escribiendo', async () => {
+    repositorio.leerFicha.mockResolvedValue(INVITADA);
+    await montar();
+    await escribir('telefono', '611');
+    await pulsar('[data-quitar-enlace="cv_master_url"]');
+    await pulsar('[data-confirmar-quitar]');
+    expect(repositorio.guardarFicha.mock.calls).toEqual([[{ cv_master_url: null }]]);
+    expect(campo('cv_master_url')).toBeNull();
+    expect(campo('telefono').value).toBe('611');
+    expect(raiz.querySelector('[data-resultado]')?.textContent).toContain('quitado');
+    expect(document.activeElement).toBe(avisoDeDrive());
+    await guardar();
+    expect(repositorio.guardarFicha).toHaveBeenLastCalledWith({ telefono: '611' });
+  });
+
+  it('si no se puede quitar lo explica y el enlace sigue ahi', async () => {
+    repositorio.leerFicha.mockResolvedValue(INVITADA);
+    repositorio.guardarFicha.mockRejectedValue(new ErrorDeGuardado(503, []));
+    await montar();
+    await pulsar('[data-quitar-enlace="cv_master_url"]');
+    await pulsar('[data-confirmar-quitar]');
+    expect(campo('cv_master_url').value).toBe(FICHA.cv_master_url);
+    expect(raiz.querySelector('[data-error-general]')?.textContent).toContain('El servicio no está disponible');
+  });
+
+  it('puede_enlazar_drive nunca viaja en el PATCH', async () => {
+    await montar();
+    for (const nombre of ['nombre_cv', 'telefono', 'cv_master_url', 'cv_master_url_es']) await escribir(nombre, 'x');
+    await pulsar('#perfil-activo');
+    await guardar();
+    const enviado = repositorio.guardarFicha.mock.calls[0][0];
+    expect(Object.keys(enviado).sort()).toEqual(['activo', 'cv_master_url', 'cv_master_url_es', 'nombre_cv', 'telefono']);
+  });
+
+  it('si el servidor rechaza un enlace, pasan a solo lectura y vuelven a su valor', async () => {
+    repositorio.guardarFicha.mockRejectedValueOnce(new ErrorDeGuardado(400, ['cv_master_url'], true));
+    await montar();
     await escribir('cv_master_url', 'https://docs.google.com/otro');
     await escribir('telefono', '611');
     await guardar();
@@ -296,6 +362,14 @@ describe('PerfilPage', () => {
     expect(campo('cv_master_url').value).toBe(FICHA.cv_master_url);
     await guardar();
     expect(repositorio.guardarFicha).toHaveBeenLastCalledWith({ telefono: '611' });
+  });
+
+  it('al leer con el servicio caido (503) lo dice en claro', async () => {
+    repositorio.leerFicha.mockRejectedValueOnce(new ServicioNoDisponible());
+    await montar();
+    expect(raiz.querySelector('[data-error-de-carga]')?.textContent).toContain('El servicio no está disponible');
+    await pulsar('[data-reintentar]');
+    expect(campo('nombre_cv').value).toBe('Vero Serna');
   });
 
   it('desactivar la busqueda avisa y manda activo false', async () => {

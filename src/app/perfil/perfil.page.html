@@ -13,23 +13,38 @@
         <section class="seccion" aria-labelledby="perfil-contacto">
           <h2 class="titulo-seccion" id="perfil-contacto" i18n="Titulo de la seccion de contacto del perfil@@perfil.contacto">Contacto y CV</h2>
           @if (!puedeEnlazarDrive()) {
-            <p class="pista" id="drive-bloqueado" data-drive-bloqueado i18n="Por que no se pueden editar los enlaces al CV@@perfil.driveBloqueado">
-              Los enlaces al CV maestro no se pueden editar en tu cuenta. Para cambiar tu CV, súbelo desde «Tu cuenta».
+            <p class="pista" id="drive-bloqueado" tabindex="-1" data-drive-bloqueado i18n="Por que no se puede poner un enlace al CV@@perfil.driveBloqueado">
+              Las cuentas invitadas suben su CV desde Tu cuenta, así que aquí no se puede poner un enlace nuevo.
             </p>
           }
           @for (campo of contacto; track campo.nombre) {
-            <label class="campo" [for]="'perfil-' + campo.nombre">{{ campo.etiqueta }}</label>
-            <input
-              [type]="campo.tipo"
-              [id]="'perfil-' + campo.nombre"
-              [value]="datos[campo.nombre]"
-              [readOnly]="campo.drive && !puedeEnlazarDrive()"
-              [attr.aria-invalid]="errores()[campo.nombre] ? 'true' : null"
-              [attr.aria-describedby]="errores()[campo.nombre] ? 'error-' + campo.nombre : campo.drive && !puedeEnlazarDrive() ? 'drive-bloqueado' : null"
-              (input)="poner(campo.nombre, $event)"
-            />
-            @if (errores()[campo.nombre]; as error) {
-              <p class="error" role="alert" [id]="'error-' + campo.nombre">{{ error }}</p>
+            @if (!campo.drive || puedeEnlazarDrive() || datos[campo.nombre]) {
+              <label class="campo" [for]="'perfil-' + campo.nombre">{{ campo.etiqueta }}</label>
+              <input
+                [type]="campo.tipo"
+                [id]="'perfil-' + campo.nombre"
+                [value]="datos[campo.nombre]"
+                [readOnly]="campo.drive && !puedeEnlazarDrive()"
+                [attr.aria-invalid]="errores()[campo.nombre] ? 'true' : null"
+                [attr.aria-describedby]="errores()[campo.nombre] ? 'error-' + campo.nombre : campo.drive && !puedeEnlazarDrive() ? 'drive-bloqueado' : null"
+                (input)="poner(campo.nombre, $event)"
+              />
+              @if (errores()[campo.nombre]; as error) {
+                <p class="error" role="alert" [id]="'error-' + campo.nombre">{{ error }}</p>
+              }
+              @if (campo.drive && !puedeEnlazarDrive()) {
+                @if (quitando() === campo.drive) {
+                  <div class="confirmacion" role="group" [attr.aria-labelledby]="'confirmar-' + campo.nombre" (keydown.escape)="cancelarQuitar()">
+                    <p [id]="'confirmar-' + campo.nombre" i18n="Aviso antes de quitar un enlace al CV@@perfil.quitarEnlace.aviso">
+                      ¿Quitar este enlace? Con tu cuenta no podrás volver a ponerlo.
+                    </p>
+                    <button type="button" class="boton boton--peligro boton--compacto" data-confirmar-quitar [attr.aria-describedby]="'confirmar-' + campo.nombre" (click)="quitarEnlace(campo.drive)" i18n="Boton que confirma quitar un enlace al CV@@perfil.quitarEnlace.si">Sí, quitar</button>
+                    <button type="button" class="boton boton--neutro boton--compacto" data-cancelar-quitar (click)="cancelarQuitar()" i18n="Boton que cancela el borrado@@cuenta.cancelar">Cancelar</button>
+                  </div>
+                } @else {
+                  <button type="button" class="boton boton--neutro boton--compacto" [attr.data-quitar-enlace]="campo.nombre" [attr.aria-describedby]="'perfil-' + campo.nombre" (click)="pedirQuitar(campo.drive)" i18n="Boton que pide quitar un enlace al CV@@perfil.quitarEnlace">Quitar</button>
+                }
+              }
             }
           }
 
@@ -84,7 +99,7 @@
               campo="stack"
               etiqueta="Tecnologías"
               i18n-etiqueta="Etiqueta de la lista de tecnologias@@perfil.stack"
-              pista="Se guardan en minúsculas y palabra por palabra."
+              pista="Una tecnología por etiqueta, por ejemplo React Native. Separa varias con comas."
               i18n-pista="Pista de como se guardan las tecnologias@@perfil.stack.pista"
               [valores]="datos.stack"
               [error]="errores()['stack']"
@@ -205,7 +220,13 @@
       </div>
     </form>
   } @else {
-    <p class="error" role="alert" data-error-de-carga i18n="Error al leer el perfil@@perfil.error.carga">No hemos podido consultar tu perfil.</p>
+    <p class="error" role="alert" data-error-de-carga>
+      @if (servicioCaido()) {
+        <ng-container i18n="Error al leer el perfil con el servicio caido@@perfil.error.cargaNoDisponible">El servicio no está disponible ahora mismo. Prueba en unos minutos.</ng-container>
+      } @else {
+        <ng-container i18n="Error al leer el perfil@@perfil.error.carga">No hemos podido consultar tu perfil.</ng-container>
+      }
+    </p>
     <div class="acciones">
       <button type="button" class="boton boton--secundario" data-reintentar (click)="cargar()" i18n="Boton para volver a consultar los CV@@cuenta.cv.reintentar">
         Probar de nuevo
