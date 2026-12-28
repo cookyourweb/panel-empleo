@@ -30,7 +30,7 @@ describe('dominio del alta', () => {
   });
 
   it('los motivos para ir al formulario manual cubren el servidor y la caida', () => {
-    expect([...MOTIVOS_MANUAL]).toEqual(['desactivada', 'ya_usada', 'tope', 'proveedor', 'indisponible']);
+    expect([...MOTIVOS_MANUAL]).toEqual(['desactivada', 'ya_usada', 'tope', 'proveedor', 'indisponible', 'cv_no_disponible']);
   });
 
   it('SubidaRechazada lleva el motivo y es un Error', () => {

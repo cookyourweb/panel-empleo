@@ -1,13 +1,21 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { enviarCv } from '../compartido/enviar-cv';
+import { enviarCv } from './enviar-cv';
 import { CONFIGURACION_DE_SESION } from '../sesion/configuracion';
-import { Campo, MOTIVOS_MANUAL, MotivoManual, Propuesta, ResultadoExtraccion } from './dominio';
+import {
+  Campo,
+  ESTADOS_CON_EXPLICACION,
+  FUENTES_DE_CV,
+  MOTIVOS_MANUAL,
+  MotivoManual,
+  Propuesta,
+  ResultadoExtraccion,
+} from './extraccion';
 import { ExtractorDeCv } from './extractor-de-cv';
 
-const INDISPONIBLE: ResultadoExtraccion = { estado: 'manual', motivo: 'indisponible' };
+const INDISPONIBLE = { estado: 'manual', motivo: 'indisponible' } as const satisfies ResultadoExtraccion;
 
 /** Los nombres de campo del servidor (snake_case) y el campo del dominio. */
 const CAMPOS_DE_API: ReadonlyMap<string, Campo> = new Map<string, Campo>([
@@ -44,7 +52,8 @@ function resultadoDe(cuerpo: unknown): ResultadoExtraccion {
   if (!esRegistro(cuerpo)) return INDISPONIBLE;
   if (cuerpo['estado'] === 'propuesta' && Array.isArray(cuerpo['propuestas'])) {
     const propuestas = cuerpo['propuestas'].flatMap((p: unknown) => propuestaValida(p) ?? []);
-    return { estado: 'propuesta', propuestas };
+    const fuente = FUENTES_DE_CV.find((f) => f === cuerpo['fuente']);
+    return { estado: 'propuesta', propuestas, ...(fuente && { fuente }) };
   }
   if (cuerpo['estado'] === 'manual') {
     const motivo = (MOTIVOS_MANUAL as readonly unknown[]).includes(cuerpo['motivo'])
@@ -68,8 +77,9 @@ export class ExtractorDeCvHttp implements ExtractorDeCv {
   async extraer(): Promise<ResultadoExtraccion> {
     try {
       return resultadoDe(await firstValueFrom(this.http.post<unknown>(`${this.configuracion.urlApi}/extraccion`, {})));
-    } catch {
-      return INDISPONIBLE;
+    } catch (error) {
+      const estadoHttp = ESTADOS_CON_EXPLICACION.find((e) => error instanceof HttpErrorResponse && e === error.status);
+      return estadoHttp ? { ...INDISPONIBLE, estadoHttp } : INDISPONIBLE;
     }
   }
 }

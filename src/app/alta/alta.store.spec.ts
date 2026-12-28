@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { AltaStore } from './alta.store';
 import { Perfil, ResultadoExtraccion, SubidaRechazada, TIPOS_DE_CONSENTIMIENTO, VERSION_DE_CONSENTIMIENTO } from './dominio';
-import { ExtractorDeCv } from './extractor-de-cv';
+import { ExtractorDeCv } from '../compartido/extractor-de-cv';
 import { Sesion } from '../sesion/sesion';
 import { RepositorioDePerfil } from './repositorio-de-perfil';
 

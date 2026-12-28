@@ -113,6 +113,15 @@ export function cambiosDeBusqueda(borrador: Borrador, base: Borrador): Partial<B
   return cambios;
 }
 
+/** Añade a la lista lo que falte de un texto separado por comas; nunca quita ni repite. */
+export function anadirSinRepetir(lista: readonly string[], texto: string): string[] {
+  const todas = [...lista];
+  for (const nuevo of texto.split(',').map((valor) => valor.trim()).filter((valor) => valor !== '')) {
+    if (!todas.some((valor) => valor.toLowerCase() === nuevo.toLowerCase())) todas.push(nuevo);
+  }
+  return todas;
+}
+
 export type Invalido = 'obligatorio' | 'numero';
 
 /** Lo que PUT /perfil rechazaria seguro, dicho antes de enviar. */

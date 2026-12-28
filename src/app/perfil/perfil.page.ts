@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 
 import { ModalidadDePerfil, MODALIDADES_DE_PERFIL } from '../alta/dominio';
 import {
+  anadirSinRepetir,
   Borrador,
   borradorDeBusqueda,
   borradorDeFicha,
@@ -26,6 +27,7 @@ import {
   ServicioNoDisponible,
 } from './dominio';
 import { ListaDeEtiquetas } from './lista-de-etiquetas';
+import { RellenarDesdeCv, ValorAceptado } from './rellenar-desde-cv';
 import { RepositorioDeMiPerfil } from './repositorio-de-mi-perfil';
 
 type CampoDeDrive = 'cv_master_url' | 'cv_master_url_es';
@@ -95,7 +97,7 @@ function mensajeGeneral(estado: number): string {
  */
 @Component({
   selector: 'app-perfil',
-  imports: [RouterLink, ListaDeEtiquetas],
+  imports: [RouterLink, ListaDeEtiquetas, RellenarDesdeCv],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../alta/alta.css', './perfil.page.css'],
   templateUrl: './perfil.page.html',
@@ -153,6 +155,15 @@ export class PerfilPage {
 
   protected ponerLista(campo: CampoDeLista, valores: readonly string[]): void {
     this.cambiar({ [campo]: valores }, campo);
+  }
+
+  /** Lo aceptado del CV va al formulario como si se hubiera escrito: se guarda con «Guardar cambios». */
+  protected aceptarDelCv({ campo, valor }: ValorAceptado): void {
+    if (campo === 'stack' || campo === 'idiomas') {
+      this.ponerLista(campo, anadirSinRepetir(this.borrador()![campo], valor));
+    } else {
+      this.cambiar({ [campo]: valor.trim() }, campo);
+    }
   }
 
   protected alternarModalidad(modalidad: ModalidadDePerfil): void {

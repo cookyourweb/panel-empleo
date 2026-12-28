@@ -1,6 +1,7 @@
 import { AltaPage } from './alta/alta.page';
 import { conPerfil, sinPerfil } from './alta/con-perfil';
-import { ExtractorDeCv } from './alta/extractor-de-cv';
+import { ExtractorDeCv } from './compartido/extractor-de-cv';
+import { ExtractorDeCvHttp } from './compartido/extractor-de-cv-http';
 import { RepositorioDePerfil } from './alta/repositorio-de-perfil';
 import { crearRutas } from './app.routes';
 import { BienvenidaPage } from './bienvenida/bienvenida.page';
@@ -95,6 +96,8 @@ describe('routes', () => {
     expect(perfil?.canActivate).toEqual([soloConSesion]);
     expect(await (perfil?.loadComponent as () => Promise<unknown>)()).toBe(PerfilPage);
     expect((perfil?.providers as { provide: unknown }[]).map((p) => p.provide)).toContain(RepositorioDeMiPerfil);
+    // Siempre el extractor real: la pantalla lee el perfil de verdad, nunca el de la demo.
+    expect(perfil?.providers).toContainEqual({ provide: ExtractorDeCv, useClass: ExtractorDeCvHttp });
     expect(crearRutas({ alta: false, encaje: false }).map((r) => r.path)).not.toContain('cuenta/perfil');
   });
 

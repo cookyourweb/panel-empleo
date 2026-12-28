@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ResumenDeArchivo } from '../compartido/resumen-de-archivo';
 import { SubidaDeCv } from '../compartido/subida-de-cv';
 import { AltaStore, Paso, PASOS } from './alta.store';
-import { Consentimiento } from './consentimiento';
+import { Consentimiento } from '../compartido/consentimiento';
 import { MotivoManual } from './dominio';
 import { FormularioManual } from './formulario-manual';
 import { IndicadorDePasos } from './indicador-de-pasos';
@@ -16,6 +16,7 @@ const MENSAJES_DE_MOTIVO: Readonly<Record<MotivoManual, string>> = {
   ya_usada: $localize`:Motivo manual, lectura ya usada@@alta.manual.motivo.yaUsada:Tu CV está guardado (cifrado). Ya has usado tu lectura automática, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
   tope: $localize`:Motivo manual, tope mensual@@alta.manual.motivo.tope:Tu CV está guardado (cifrado). Hemos llegado al límite de lecturas automáticas de este mes, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
   proveedor: $localize`:Motivo manual, fallo del proveedor@@alta.manual.motivo.proveedor:Tu CV está guardado y no has perdido tu intento: el servicio que lo lee no ha respondido y puedes volver a probar más tarde. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.`,
+  cv_no_disponible: $localize`:Motivo manual, no se pudo abrir el CV@@alta.manual.motivo.cvNoDisponible:Tu CV está guardado, pero no hemos podido abrirlo para leerlo, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
   indisponible: $localize`:Motivo manual, servicio no disponible@@alta.manual.motivo.indisponible:Tu CV está guardado. Ahora mismo no podemos leerlo automáticamente, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
 };
 

@@ -1,3 +1,4 @@
+import { TipoDeConsentimiento } from '../compartido/consentimientos';
 import { Busqueda, CambiosDeFicha, Ficha } from './dominio';
 
 /**
@@ -12,4 +13,6 @@ export abstract class RepositorioDeMiPerfil {
   abstract guardarFicha(cambios: CambiosDeFicha): Promise<void>;
   /** Solo los campos que cambian: el adaptador se ocupa de no borrar los demas. */
   abstract guardarBusqueda(cambios: Partial<Busqueda>): Promise<void>;
+  /** El que hace falta para leer el CV. Rechaza si el servidor no lo registro. */
+  abstract consentir(tipo: TipoDeConsentimiento, version: string): Promise<void>;
 }

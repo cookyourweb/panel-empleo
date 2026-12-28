@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
 
+import { anadirSinRepetir } from './dominio';
+
 /**
  * Una lista corta editable (tecnologias, ciudades...). Enter o «Añadir» la agregan, las
  * comas separan y salir del campo tambien agrega: lo escrito no se pierde al guardar.
@@ -61,15 +63,8 @@ export class ListaDeEtiquetas {
   }
 
   protected anadir(): void {
-    const nuevos = this.pendiente()
-      .split(',')
-      .map((valor) => valor.trim())
-      .filter((valor) => valor !== '');
+    const lista = anadirSinRepetir(this.valores(), this.pendiente());
     this.pendiente.set('');
-    const lista = [...this.valores()];
-    for (const nuevo of nuevos) {
-      if (!lista.some((valor) => valor.toLowerCase() === nuevo.toLowerCase())) lista.push(nuevo);
-    }
     if (lista.length !== this.valores().length) this.cambia.emit(lista);
   }
 

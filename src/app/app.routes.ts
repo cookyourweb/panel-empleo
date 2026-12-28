@@ -3,8 +3,9 @@ import { Routes } from '@angular/router';
 
 import { conPerfil, sinPerfil } from './alta/con-perfil';
 import { elegirAdaptadoresDeAlta } from './alta/elegir-adaptadores';
-import { ExtractorDeCv } from './alta/extractor-de-cv';
+import { ExtractorDeCv } from './compartido/extractor-de-cv';
 import { RepositorioDePerfil } from './alta/repositorio-de-perfil';
+import { ExtractorDeCvHttp } from './compartido/extractor-de-cv-http';
 import { elegirRepositorioDeCuenta } from './cuenta/elegir-repositorio-de-cuenta';
 import { RepositorioDeCuenta } from './cuenta/repositorio-de-cuenta';
 import { elegirFuenteDeCuota } from './cuota/elegir-fuente-de-cuota';
@@ -60,7 +61,10 @@ export function crearRutas({ alta, encaje }: InterruptoresDeRutas): Routes {
       path: 'cuenta/perfil',
       canActivate: [soloConSesion],
       title: $localize`:Titulo de la pestana en mi perfil@@ruta.perfil:Mi perfil`,
-      providers: [{ provide: RepositorioDeMiPerfil, useClass: RepositorioDeMiPerfilHttp }],
+      providers: [
+        { provide: RepositorioDeMiPerfil, useClass: RepositorioDeMiPerfilHttp },
+        { provide: ExtractorDeCv, useClass: ExtractorDeCvHttp },
+      ],
       loadComponent: () => import('./perfil/perfil.page').then((m) => m.PerfilPage),
     },
   ];

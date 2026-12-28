@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
 
-import { TextoDeConsentimiento } from '../compartido/texto-de-consentimiento';
+import { TextoDeConsentimiento } from './texto-de-consentimiento';
 
 /**
  * El consentimiento antes de subir nada, mas la confirmacion de ser mayor de
  * 18 años (sin ella no se continua). El texto debe nombrar a todos los
  * proveedores a los que puede llegar el CV y todos los usos; si cambia el
- * fondo, se sube VERSION_DE_CONSENTIMIENTO (dominio.ts).
+ * fondo, se sube VERSION_DE_CONSENTIMIENTO (consentimientos.ts).
  */
 @Component({
   selector: 'app-consentimiento',
   imports: [TextoDeConsentimiento],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: './alta.css',
+  styleUrl: '../alta/alta.css',
   template: `
     <section class="paso columna-formulario" aria-labelledby="consentimiento-titulo">
       <h2 class="titulo-seccion" id="consentimiento-titulo" tabindex="-1" data-titulo-de-paso i18n="Titulo del paso de consentimiento@@alta.consentimiento.titulo">

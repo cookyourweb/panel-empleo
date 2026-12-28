@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { AltaPage } from './alta.page';
 import { MotivoManual, MOTIVOS_MANUAL, ResultadoExtraccion, SubidaRechazada } from './dominio';
-import { ExtractorDeCv } from './extractor-de-cv';
+import { ExtractorDeCv } from '../compartido/extractor-de-cv';
 import { Sesion } from '../sesion/sesion';
 import { RepositorioDePerfil } from './repositorio-de-perfil';
 
