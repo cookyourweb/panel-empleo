@@ -526,7 +526,7 @@ describe('CuentaPage', () => {
       return { ...p, marcar, elegir, marcarObligatorias };
     }
 
-    it('sin ningun CV ofrece subirlo y enseña el texto del consentimiento v2 con la casilla de 18 años', async () => {
+    it('sin ningun CV ofrece subirlo y enseña el texto del consentimiento v3 con la casilla de 18 años', async () => {
       const { raiz } = await conSubida();
 
       const bloque = raiz.querySelector('[data-subir-cv]')!;
@@ -569,7 +569,7 @@ describe('CuentaPage', () => {
       expect(raiz.querySelector('[data-subir-cv] input[type="file"]')).toBeNull();
     });
 
-    it('registra solo almacenar_cv (v2) y luego sube, sin pedir IA si no la marcó, y recarga la lista', async () => {
+    it('registra solo almacenar_cv (v3) y luego sube, sin pedir IA si no la marcó, y recarga la lista', async () => {
       const { raiz, marcarObligatorias, elegir } = await conSubida();
       repositorio.listarCvs.mockResolvedValue([CV_ES]);
       await marcarObligatorias();
@@ -578,7 +578,7 @@ describe('CuentaPage', () => {
       await elegir(archivo);
 
       expect(repositorio.consentir).toHaveBeenCalledTimes(1);
-      expect(repositorio.consentir).toHaveBeenCalledWith('almacenar_cv', 'v2');
+      expect(repositorio.consentir).toHaveBeenCalledWith('almacenar_cv', 'v3');
       expect(repositorio.subirCv).toHaveBeenCalledWith(archivo);
       expect(repositorio.consentir.mock.invocationCallOrder[0]).toBeLessThan(repositorio.subirCv.mock.invocationCallOrder[0]);
       expect(raiz.querySelector('[data-resultado]')!.textContent).toContain('Hemos guardado tu CV');
@@ -594,8 +594,8 @@ describe('CuentaPage', () => {
       await elegir();
 
       expect(repositorio.consentir.mock.calls).toEqual([
-        ['almacenar_cv', 'v2'],
-        ['enviar_cv_a_ia', 'v2'],
+        ['almacenar_cv', 'v3'],
+        ['enviar_cv_a_ia', 'v3'],
       ]);
     });
 
@@ -743,14 +743,14 @@ describe('CuentaPage', () => {
       expect(raiz.querySelector('[data-consentir]')).toBeNull();
     });
 
-    it('dar de nuevo solo el de la IA con un CV guardado: registra v2 y refresca /yo', async () => {
+    it('dar de nuevo solo el de la IA con un CV guardado: registra v3 y refresca /yo', async () => {
       repositorio.listarCvs.mockResolvedValue([{ idioma: 'es', formato: 'pdf', subidoEn: '2026-10-01T10:00:00+00:00' }]);
       consentimientos.set({ almacenarCv: true, enviarCvAIa: false });
       const { raiz, pulsar } = await pintar();
 
       await pulsar('[data-consentir="enviar_cv_a_ia"]');
 
-      expect(repositorio.consentir.mock.calls).toEqual([['enviar_cv_a_ia', 'v2']]);
+      expect(repositorio.consentir.mock.calls).toEqual([['enviar_cv_a_ia', 'v3']]);
       expect(sesion.refrescar).toHaveBeenCalledTimes(1);
       expect(raiz.querySelector('[data-resultado]')!.textContent).toContain('consentimiento');
     });
@@ -795,7 +795,7 @@ describe('CuentaPage', () => {
 
       expect(raiz.querySelector('[data-consentimiento-subida]')).not.toBeNull();
       await pulsar('[data-consentir="almacenar_cv"]');
-      expect(repositorio.consentir.mock.calls).toEqual([['almacenar_cv', 'v2']]);
+      expect(repositorio.consentir.mock.calls).toEqual([['almacenar_cv', 'v3']]);
       expect(repositorio.subirCv).not.toHaveBeenCalled();
     });
 

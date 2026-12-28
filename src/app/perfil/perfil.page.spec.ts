@@ -627,7 +627,7 @@ describe('PerfilPage', () => {
 
       await consentir();
 
-      expect(repositorio.consentir.mock.calls).toEqual([['almacenar_cv', 'v2'], ['enviar_cv_a_ia', 'v2']]);
+      expect(repositorio.consentir.mock.calls).toEqual([['almacenar_cv', 'v3'], ['enviar_cv_a_ia', 'v3']]);
       expect(sesion.consentimientosDados).toHaveBeenCalled();
       expect(extractor.extraer).toHaveBeenCalledTimes(2);
       expect(el('app-consentimiento')).toBeNull();

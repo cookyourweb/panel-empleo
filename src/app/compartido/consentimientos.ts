@@ -16,8 +16,12 @@ export type TipoDeConsentimiento = (typeof TIPOS_DE_CONSENTIMIENTO)[keyof typeof
  * v2: el texto cubre tambien la generacion de CV y cartas, el envio a EE. UU.,
  * como borrar el CV y retirar el consentimiento, y la mayoria de edad. Los
  * consentimientos v1 ya no cuentan: hay que aceptar de nuevo.
+ *
+ * v3: el CV se envia cada vez que ella pide leerlo (no una sola vez) y, con su
+ * propia clave guardada, se procesa en su cuenta del proveedor. Los
+ * consentimientos v2 ya no cuentan.
  */
-export const VERSION_DE_CONSENTIMIENTO = 'v2';
+export const VERSION_DE_CONSENTIMIENTO = 'v3';
 
 /** POST /consentimientos. El token lo pone el interceptor conToken. */
 export async function enviarConsentimiento(

@@ -120,10 +120,10 @@ describe('RepositorioDeMiPerfilHttp', () => {
   });
 
   it('registra el consentimiento con POST /consentimientos', async () => {
-    const hecho = repositorio.consentir('enviar_cv_a_ia', 'v2');
+    const hecho = repositorio.consentir('enviar_cv_a_ia', 'v3');
     const peticion = http.expectOne(`${API}/consentimientos`);
     expect(peticion.request.method).toBe('POST');
-    expect(peticion.request.body).toEqual({ tipo: 'enviar_cv_a_ia', version: 'v2' });
+    expect(peticion.request.body).toEqual({ tipo: 'enviar_cv_a_ia', version: 'v3' });
     peticion.flush(null);
     await hecho;
   });

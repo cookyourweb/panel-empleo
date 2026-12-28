@@ -139,18 +139,18 @@ describe('RepositorioDeCuentaHttp, CV y consentimientos', () => {
   });
 
   it('registra un consentimiento con POST /consentimientos {tipo, version}', async () => {
-    const hecho = repositorio.consentir('almacenar_cv', 'v2');
+    const hecho = repositorio.consentir('almacenar_cv', 'v3');
 
     const peticion = http.expectOne(`${URL_API}/consentimientos`);
     expect(peticion.request.method).toBe('POST');
-    expect(peticion.request.body).toEqual({ tipo: 'almacenar_cv', version: 'v2' });
-    peticion.flush({ tipo: 'almacenar_cv', version: 'v2' }, { status: 201, statusText: 'Created' });
+    expect(peticion.request.body).toEqual({ tipo: 'almacenar_cv', version: 'v3' });
+    peticion.flush({ tipo: 'almacenar_cv', version: 'v3' }, { status: 201, statusText: 'Created' });
 
     await expect(hecho).resolves.toBeUndefined();
   });
 
   it('si el servidor falla al registrar un consentimiento, se propaga', async () => {
-    const hecho = repositorio.consentir('enviar_cv_a_ia', 'v2');
+    const hecho = repositorio.consentir('enviar_cv_a_ia', 'v3');
 
     http.expectOne(`${URL_API}/consentimientos`).flush({}, { status: 500, statusText: 'Server Error' });
 
@@ -199,7 +199,7 @@ describe('RepositorioDeCuentaDemo', () => {
 describe('RepositorioDeCuentaDemo, subir un CV', () => {
   it('un CV subido aparece en la lista y borrarlo o retirar almacenar_cv lo quita', async () => {
     const demo = new RepositorioDeCuentaDemo();
-    await demo.consentir('almacenar_cv', 'v2');
+    await demo.consentir('almacenar_cv', 'v3');
 
     await demo.subirCv(new File(['x'], 'cv.pdf'));
     expect((await demo.listarCvs()).map((cv) => cv.formato)).toEqual(['pdf']);
