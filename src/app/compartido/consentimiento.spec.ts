@@ -37,7 +37,7 @@ describe('Consentimiento', () => {
     expect([...aMano.classList]).toEqual(expect.arrayContaining(['boton', 'boton--neutro']));
   });
 
-  it('dice que el CV se guarda cifrado y que puede ir a Anthropic y Groq', async () => {
+  it('dice que el CV se guarda cifrado y que puede ir a Anthropic o a Groq', async () => {
     const { raiz } = await pintar();
     const texto = raiz.textContent ?? '';
 
@@ -81,6 +81,7 @@ describe('Consentimiento', () => {
     expect(etiqueta).toContain('Anthropic');
     expect(etiqueta).toContain('Groq');
     expect(etiqueta).toContain('generar');
+    expect(etiqueta.replace(/\s+/g, ' ')).toContain('se envíe a Anthropic o a Groq');
   });
 
   it('el texto no usa guiones largos ni flechas', async () => {

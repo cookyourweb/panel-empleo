@@ -32,7 +32,7 @@ const CONSENTIMIENTOS: readonly { readonly tipo: TipoDeConsentimiento; readonly 
   },
   {
     tipo: TIPOS_DE_CONSENTIMIENTO.enviarCvAIa,
-    descripcion: $localize`:Descripcion del consentimiento de enviar el CV a la IA@@cuenta.consentimientos.ia:Enviar mi CV a Anthropic y Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida`,
+    descripcion: $localize`:Descripcion del consentimiento de enviar el CV a la IA@@cuenta.consentimientos.ia:Enviar mi CV a Anthropic o a Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida`,
   },
 ];
 
@@ -332,7 +332,7 @@ export class CuentaPage {
         }
       : {
           titulo: $localize`:Titulo de la confirmacion de retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.titulo:¿Retirar el consentimiento para usar IA con tu CV?`,
-          efecto: $localize`:Efecto de retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.texto:Si lo retiras, dejamos de enviar tu CV a Anthropic y Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.`,
+          efecto: $localize`:Efecto de retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.texto:Si lo retiras, dejamos de enviar tu CV a Anthropic o a Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.`,
           confirmar: $localize`:Boton que confirma retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.si:Sí, retirar consentimiento`,
         };
   }

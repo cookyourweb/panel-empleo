@@ -500,6 +500,20 @@ describe('CuentaPage', () => {
     });
   });
 
+  describe('a donde se envia el CV', () => {
+    it('la lista de consentimientos y la retirada dicen Anthropic o Groq, como el texto del consentimiento', async () => {
+      const { raiz, pulsar } = await pintar();
+
+      const lista = raiz.querySelector('#consentimiento-enviar_cv_a_ia')!.textContent!;
+      expect(lista).toContain('a Anthropic o a Groq (Estados Unidos)');
+
+      await pulsar('[data-retirar="enviar_cv_a_ia"]');
+
+      const confirmacion = raiz.querySelector('[data-confirmacion-consentimiento="enviar_cv_a_ia"]')!.textContent!;
+      expect(confirmacion).toContain('dejamos de enviar tu CV a Anthropic o a Groq');
+    });
+  });
+
   describe('clave de IA propia (Anthropic o Groq)', () => {
     it('explica que sirve una clave de Anthropic o de Groq, que Groq tiene capa gratuita y que no cuenta en la cuota', async () => {
       const { raiz } = await pintar();
@@ -509,6 +523,13 @@ describe('CuentaPage', () => {
       expect(ayuda).toContain('Groq tiene un nivel gratuito');
       expect(ayuda).toContain('no cuentan en tu cuota');
       expect(ayuda.toLowerCase()).not.toMatch(/suscripci|precio|plan /);
+    });
+
+    it('dice que la clave tambien se usa para leer su CV y rellenar su perfil', async () => {
+      const { raiz } = await pintar();
+
+      const ayuda = raiz.querySelector('[data-ayuda-ia]')!.textContent!.replace(/\s+/g, ' ');
+      expect(ayuda).toContain('para generar CV y cartas, y para leer tu CV y rellenar tu perfil.');
     });
 
     it('una clave de Groq (gsk_) se guarda como proveedor groq', async () => {
@@ -576,7 +597,7 @@ describe('CuentaPage', () => {
       expect(texto).toContain('Estados Unidos');
       expect(bloque.querySelector('label[for="subida-casilla-mayor"]')?.textContent).toContain('18 años o más');
       expect(bloque.querySelector('label[for="subida-casilla-guardar"]')?.textContent).toContain('cifrado');
-      expect(bloque.querySelector('label[for="subida-casilla-ia"]')?.textContent).toContain('Anthropic y Groq');
+      expect(bloque.querySelector('label[for="subida-casilla-ia"]')?.textContent).toContain('a Anthropic o a Groq');
     });
 
     it('sin URL de privacidad en la marca no se pinta ningun enlace', async () => {

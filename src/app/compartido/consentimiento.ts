@@ -32,7 +32,7 @@ import { TextoDeConsentimiento } from './texto-de-consentimiento';
           for="consentimiento-casilla"
           i18n="Casilla de consentimiento@@alta.consentimiento.casilla"
         >
-          Entiendo y acepto que mi CV se guarde cifrado y que se envíe a Anthropic y Groq, en Estados Unidos, para
+          Entiendo y acepto que mi CV se guarde cifrado y que se envíe a Anthropic o a Groq, en Estados Unidos, para
           extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.
         </label>
       </div>

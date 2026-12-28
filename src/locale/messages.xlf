@@ -2350,7 +2350,7 @@
         <note category="description">Casilla de consentimiento</note>
       </notes>
       <segment>
-        <source>Entiendo y acepto que mi CV se guarde cifrado y que se envíe a Anthropic y Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
+        <source>Entiendo y acepto que mi CV se guarde cifrado y que se envíe a Anthropic o a Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
       </segment>
     </unit>
     <unit id="alta.consentimiento.mayor">
@@ -3234,7 +3234,7 @@
         <note category="description">Descripcion del consentimiento de enviar el CV a la IA</note>
       </notes>
       <segment>
-        <source>Enviar mi CV a Anthropic y Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida</source>
+        <source>Enviar mi CV a Anthropic o a Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida</source>
       </segment>
     </unit>
     <unit id="cuenta.consentimientos.retirado">
@@ -3297,7 +3297,7 @@
         <note category="description">Efecto de retirar el consentimiento de usar la IA</note>
       </notes>
       <segment>
-        <source>Si lo retiras, dejamos de enviar tu CV a Anthropic y Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.</source>
+        <source>Si lo retiras, dejamos de enviar tu CV a Anthropic o a Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.</source>
       </segment>
     </unit>
     <unit id="cuenta.consentimientos.ia.confirmar.si">
@@ -3396,7 +3396,7 @@
         <note category="description">Casilla opcional de usar la IA al subir el CV desde la cuenta</note>
       </notes>
       <segment>
-        <source>Opcional: acepto que mi CV se envíe a Anthropic y Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
+        <source>Opcional: acepto que mi CV se envíe a Anthropic o a Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
       </segment>
     </unit>
     <unit id="cuenta.subir.explicacionCon">
@@ -3888,7 +3888,7 @@
     <unit id="cuenta.ia.ayuda">
       <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Ayuda del bloque BYOK</note></notes>
       <segment>
-        <source>Guarda tu propia clave de Anthropic o Groq para generar CV y cartas. Groq tiene un nivel gratuito, así que
+        <source>Guarda tu propia clave de Anthropic o Groq para generar CV y cartas, y para leer tu CV y rellenar tu perfil. Groq tiene un nivel gratuito, así que
       puedes seguir generando sin pagar cuando se acabe tu cuota del mes: las generaciones con tu clave no cuentan en tu cuota.
       Se guarda cifrada y nunca se muestra completa. Si no tienes clave, puedes usar las 3 generaciones de prueba.</source>
       </segment>
