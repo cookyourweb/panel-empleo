@@ -4,6 +4,21 @@ The rules of the panel. They apply equally to a person and to an agent.
 The Angular conventions, the tests and internationalization are
 explained in the [README](README.md).
 
+## Proposing a collaboration
+
+This project is created and maintained by Verónica Serna Pérez
+([cookyourwebai.es](https://cookyourwebai.es)). Ideas and help are welcome, in English or Spanish.
+
+1. **Open an issue first** and describe the idea: the problem, what you would change and why.
+   Wait for a reply before writing code.
+2. **Keep pull requests small**, one change each, against `develop`.
+3. **Tests first:** the failing test travels with the code that makes it pass.
+4. **Conventional commits** (`fix:`, `feat:`, `docs:`...), explaining why.
+5. **Never include** secrets, tokens, webhook paths or anyone's personal data.
+
+The code is under [PolyForm Noncommercial 1.0.0](LICENSE): you can use, study and change it for
+noncommercial purposes. Commercial use needs permission.
+
 ## Language: commits and comments in English
 
 Since 8 October 2026. The repository is public and read by companies from

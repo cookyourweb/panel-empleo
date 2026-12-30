@@ -5,6 +5,39 @@
 **Un sistema de búsqueda de empleo que automatiza el trabajo repetitivo sin automatizar
 las decisiones que son de quien busca.**
 
+**Estado: en marcha · beta por invitación** en [empleo.cookyourwebai.es](https://empleo.cookyourwebai.es) ·
+Creado por [Verónica Serna Pérez](#creadora)
+
+[![tests](https://github.com/cookyourweb/panel-empleo/actions/workflows/tests.yml/badge.svg)](https://github.com/cookyourweb/panel-empleo/actions/workflows/tests.yml)
+![Angular 22](https://img.shields.io/badge/Angular-22-dd0031)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
+
+![Tabla de candidaturas con datos de demo](docs/img/panel-demo.png)
+
+| Una candidatura | Tu cuenta |
+|---|---|
+| ![Ficha de una candidatura con datos de demo](docs/img/panel-ficha.png) | ![Página de la cuenta con datos de demo](docs/img/panel-cuenta.png) |
+
+*Capturas de la interfaz real (en inglés) con empresas inventadas. Ningún dato real.*
+
+## Cómo encaja
+
+```mermaid
+flowchart LR
+    U([Quien busca]) --> P["Panel<br/>Angular on Vercel"]
+    P -- "Google ID token" --> S["cv-server<br/>Python API on Render"]
+    S --> DB[("Postgres<br/>Neon")]
+    N["n8n"] -- "daily search" --> J["Portales de empleo"]
+    N -- "machine key" --> S
+    S --> L["Modelos de lenguaje:<br/>CV y carta"]
+    N -- "correo: aprobar o descartar" --> U
+```
+
+Este repositorio es el panel. La API, los datos y la generación de documentos viven en
+[`cv-server`](https://github.com/cookyourweb/cv-server); los workflows en
+[`buscartrabajo`](https://github.com/cookyourweb/buscartrabajo). n8n se está sustituyendo por
+`cv-server`; hoy todavía ejecuta la búsqueda diaria y los correos.
+
 Este repositorio es su parte visible: un panel en Angular 22 donde cada candidatura vive
 en un solo sitio, con su currículum, su carta y su seguimiento. Las ofertas, los
 documentos adaptados y la búsqueda diaria ya corren en producción. El panel es donde
@@ -16,7 +49,7 @@ quien busca revisa y decide.
 |---|---|
 | Estado en signals, componentes standalone, `OnPush`, sin `zone.js` | [Decisiones de ingeniería](#decisiones-de-ingeniería) |
 | Puertos hexagonales: las pantallas no saben de dónde salen los datos | [Por dentro](#por-dentro) |
-| TDD con Vitest: 305 pruebas de componentes y 53 de tokens de diseño | [Desarrollo](#desarrollo) |
+| TDD con Vitest: 1.098 pruebas de componentes y 251 de herramientas (tokens de diseño, traducciones, rutas) | [Desarrollo](#desarrollo) |
 | Entrada por invitación: el token solo vive en memoria y un interceptor acotado lo envía a un único origen | [Inicio de sesión](#inicio-de-sesión) |
 | Solo la bienvenida es pública; el panel va tras el inicio de sesión en todos los entornos | [Rutas y acceso](#rutas-y-acceso) |
 | Pruebas de contraste que leen la hoja de estilos del disco | [Las pruebas de contraste](#las-pruebas-de-contraste) |
@@ -25,11 +58,12 @@ quien busca revisa y decide.
 
 | Modo | Comando | Datos | Inicio de sesión |
 |---|---|---|---|
-| Datos de demo | `npx ng serve --configuration production` | Datos de ejemplo incluidos en el proyecto | Sí |
+| Build de producción | `npx ng serve --configuration production` | Tus candidaturas, leídas del `cv-server` desplegado | Sí, solo cuentas invitadas |
 | Desarrollo con datos reales | `npm start` | Ficheros locales y un puente local que no están en este repositorio | Sí |
 
-Los datos de demo funcionan nada más clonar (el panel sigue pidiendo una cuenta de Google invitada). El modo de desarrollo necesita ficheros y un puente que
-viven fuera de este repositorio público (mira [Desarrollo](#desarrollo)).
+La build de producción pide una cuenta de Google invitada y solo enseña las filas de esa cuenta.
+El modo de desarrollo necesita ficheros y un puente que viven fuera de este repositorio público
+(mira [Desarrollo](#desarrollo)).
 
 Buscar trabajo es, casi siempre, una colección de herramientas desconectadas. Las
 ofertas aparecen en varias plataformas. Las candidaturas se apuntan en otro sitio. El
@@ -133,7 +167,7 @@ verifican con ocho reglas que salieron de averías reales.
 
 ## Qué construye este repositorio
 
-Hoy una sola candidatura vive repartida en cuatro sitios sin ningún enlace entre ellos:
+Una sola candidatura vivía repartida en cuatro sitios sin ningún enlace entre ellos:
 la oferta y su estado en Notion, el currículum en Google Drive, la preparación de la
 entrevista en una carpeta dentro de un repositorio git, y el seguimiento en la cabeza de
 quien busca.
@@ -154,26 +188,26 @@ el criterio que decide qué se construye a continuación.
 
 El panel ya tiene las pantallas que se usan cada día. La tabla, el panel lateral y la
 ficha leen en producción las candidaturas de quien ha entrado desde `cv-server`, y por él se
-edita, se elimina y se restaura. Las acciones (aprobar, descartar, enviar) solo funcionan en desarrollo.
+edita, se elimina y se restaura, con los datos en Postgres. Los botones de acción (aprobar, descartar, enviar)
+solo funcionan en desarrollo; en producción se aprueba o descarta desde el correo diario, y el estado se puede
+cambiar a mano, lo que solo lo registra.
 
 | Pantalla | Qué se puede hacer |
 |---|---|
 | Tabla de candidaturas | Ordenar, buscar, elegir columnas (31 disponibles, la elección se guarda en `localStorage`), lo más reciente arriba |
 | Panel lateral | Abrir una candidatura sin salir de la tabla y pasar a la anterior o a la siguiente |
-| Ficha | Leer la oferta entera, el currículum y la carta incrustados, y el contenido de la página de Notion |
-| Acciones | Aprobar, descartar y enviar, con los mismos enlaces que usa el correo diario |
+| Ficha | Leer la oferta entera, el currículum y la carta, las notas y el historial |
+| Acciones (solo desarrollo) | Aprobar, descartar y enviar, con los mismos enlaces que usa el correo diario |
 | Edición | Cambiar los campos de una candidatura: por `cv-server` o, en desarrollo, a través de un puente local a Notion |
-| Selección | Elegir filas, mandarlas a la papelera de Notion, cambiar su estado y deshacer |
+| Selección | Elegir filas, eliminarlas y restaurarlas, cambiar su estado y deshacer |
+| Perfil y cuenta | Editar tu perfil, subir o borrar tu CV (se guarda cifrado), guardar tu propia clave de IA, borrar la cuenta |
 | Inicio de sesión | Entrar con una cuenta de Google invitada (mira [Inicio de sesión](#inicio-de-sesión)) |
 
 Todavía sin construir:
 
 - La vista de preparación de entrevista.
-- Almacenamiento propio del panel. Postgres (Neon) está **planificado** (ADR-002 del
-  [repositorio del sistema](https://github.com/cookyourweb/buscartrabajo)), no
-  implementado.
-- Datos por usuaria en producción. El sitio público muestra datos de demo solo a cuentas
-  invitadas hasta que cada una tenga los suyos.
+- El análisis de encaje («Tu encaje») está en el código pero apagado (mira la [lista del go-live](#lista-de-comprobación-para-el-go-live)).
+- Los botones de acción en producción.
 
 ## Inicio de sesión
 
@@ -198,8 +232,8 @@ consola.
 La guarda protege todo el panel, en desarrollo y en producción. Solo son públicas la
 bienvenida y la página de entrada. El sitio público muestra una bienvenida que dice que el
 producto llega próximamente y que se accede por invitación, con un enlace a la lista de
-espera de CookYourWebAI (un formulario propio que se envía al flujo de contactos de CookYourWeb AI en n8n y se guarda en Notion; el panel no guarda ningún dato). Mientras no existan datos por usuaria, una
-cuenta invitada ve en producción los datos de demo.
+espera de CookYourWebAI (un formulario propio que se envía al flujo de contactos de CookYourWeb AI en n8n y se guarda en Notion; el panel no guarda ningún dato). En producción una cuenta invitada ve
+sus propias candidaturas, leídas de `cv-server`.
 
 | Ruta | Acceso | Qué muestra |
 |---|---|---|
@@ -297,16 +331,15 @@ datos medidos.
 
 | Pieza | Papel | Estado |
 |---|---|---|
-| n8n | Busca, filtra, avisa y dispara la generación | En producción |
-| Notion | Donde hoy se guardan las ofertas y su estado | En producción |
-| `cv-server` | Escribe currículum y carta, valida la entrada | En producción |
-| Este panel | Revisa y decide | Pantallas construidas, mira arriba |
-| Postgres | Futuro almacén de datos del panel | Planificado (ADR-002) |
+| Este panel | Revisa, edita y decide | En marcha, por invitación |
+| `cv-server` | API del panel, entrada, currículum y carta | En producción |
+| Postgres (Neon) | Guarda ofertas, candidaturas y perfiles | En producción desde el 30-dic-2026 |
+| n8n | Búsqueda diaria, correos y enlaces de aprobación | En producción, se está sustituyendo por `cv-server` |
+| Notion | El almacén anterior | Congelado, solo lectura ([ADR-005](https://github.com/cookyourweb/buscartrabajo/blob/develop/docs/adr/ADR-005-notion-is-frozen.md)) |
 
-n8n escribe en Notion y llama a `cv-server`. El panel habla con `cv-server` para la
-entrada. En desarrollo, además, lee ficheros locales y usa un puente local a Notion. El
-panel no llega a Notion, ni a Drive, ni a un modelo de lenguaje desde el navegador: el
-navegador no ve jamás una credencial de terceros.
+El panel solo habla con `cv-server`. En desarrollo, además, lee ficheros locales y usa un
+puente local. Desde el navegador no llega nunca a la base de datos ni a un modelo de lenguaje:
+el navegador no ve jamás una credencial de terceros.
 
 ### Por dentro
 
@@ -316,7 +349,7 @@ src/app/ofertas/
   repositorio-de-candidaturas.ts  de dónde salen, como clase abstracta
   candidaturas.store.ts           el estado en signals y el recuento por estado
   ofertas.page.ts, detalle.page.ts  la tabla y la ficha
-  editor-de-candidaturas.ts       edición a través del puente local
+  editor-de-candidaturas.ts       edición por cv-server, o por el puente local en desarrollo
   fuente-de-acciones.ts           enlaces de aprobar, descartar y enviar
 src/app/sesion/                   entrada: puerto, adaptador de Google, sesión en
                                   memoria, guarda e interceptor
@@ -329,9 +362,9 @@ oferta puede existir sin que nadie se presente, y dos personas pueden presentars
 misma y estar en puntos distintos.
 
 `RepositorioDeCandidaturas` es la costura de la que cuelga todo. La aplicación depende
-de esa clase abstracta y nunca de una fuente concreta. Eso es lo que permite que la demo
-pública funcione con datos de ejemplo incluidos en el propio front, sin backend vivo
-detrás, y que los tests corran sin red.
+de esa clase abstracta y nunca de una fuente concreta. Eso es lo que permite que las mismas
+pantallas funcionen con datos de ejemplo incluidos en el front, contra la API o en tests
+sin red.
 
 Es una clase abstracta y no una interfaz de TypeScript a propósito: las interfaces
 desaparecen al compilar, y la inyección de dependencias necesita algo que exista en
@@ -356,14 +389,14 @@ en español, el idioma en que se pensó el razonamiento.
 
 ## Lista de comprobación para el go-live
 
-El alta, la cuenta y el encaje se publican apagados. Dos constantes en
-`src/app/configuracion.ts` los mantienen fuera de producción, porque sus adaptadores de
-demostración funcionan en memoria y nunca deben presentar datos inventados como reales:
+Cada función que necesita backend tiene una constante en `src/app/configuracion.ts`, para que
+los adaptadores de demostración en memoria nunca presenten datos inventados como reales. El alta
+y la cuenta están encendidos; el encaje sigue apagado.
 
-| Interruptor | Con `false` | Backend que necesita |
+| Interruptor | Hoy | Backend que necesita |
 | --- | --- | --- |
-| `ALTA_CON_BACKEND` | `/alta` y `/cuenta` no se registran, la cabecera no muestra "Tu cuenta" y `/panel` no comprueba el perfil | `GET /yo` devolviendo `tiene_perfil`, `/perfil`, `/consentimientos`, `/cv`, `/extraccion`, `DELETE /cuenta` |
-| `ENCAJE_CON_BACKEND` | No se pinta la sección "Tu encaje" ni el filtro "Solo alcanzables", y no se hace ninguna petición de encaje | `GET /ofertas/{id}/encaje`, `POST /encajes` |
+| `ALTA_CON_BACKEND` | `true` | `GET /yo` devolviendo `tiene_perfil`, `/perfil`, `/consentimientos`, `/cv`, `/extraccion`, `DELETE /cuenta` |
+| `ENCAJE_CON_BACKEND` | `false`: sin sección «Tu encaje», sin filtro «Solo alcanzables» y sin peticiones de encaje | `GET /ofertas/{id}/encaje`, `POST /encajes` |
 
 Antes de activarlos:
 
@@ -379,10 +412,10 @@ Requiere Node 22, fijado en `.nvmrc`.
 ```bash
 nvm use
 npm ci
-npx ng serve --configuration production   # datos de demo, requiere inicio de sesión
+npx ng serve --configuration production   # tus datos desde cv-server, requiere inicio de sesión
 npm start                                 # desarrollo: datos reales, con inicio de sesión
-npx ng test --watch=false                 # 305 pruebas de componentes
-npm test                                  # esas 305 más 53 de tokens de diseño
+npx ng test --watch=false                 # 1.098 pruebas de componentes
+npm test                                  # esas más 251 de herramientas
 ```
 
 ### Datos reales en desarrollo
@@ -390,7 +423,7 @@ npm test                                  # esas 305 más 53 de tokens de diseñ
 `npm start` lee las candidaturas reales de `public/local/candidaturas.json`, que está en
 `.gitignore`, y redirige `/api` a un puente local en `127.0.0.1:4300`. El script que crea
 ese fichero y el puente viven en un repositorio **privado**, así que quien clone este no
-los tiene. Sin ellos, usa la demo.
+los tiene.
 
 ### Inicio de sesión en desarrollo
 
@@ -422,6 +455,14 @@ proveedor:
   Las cuatro rampas de marca, su contraste medido y la regla de uso.
 - [Plan de arranque](https://github.com/cookyourweb/buscartrabajo/blob/develop/docs/design/2026-09-06-angular-panel-kickoff-plan.md).
   Cómo encajan las piezas y las reglas que las mantienen separadas.
+
+## Creadora
+
+Creado y mantenido por **Verónica Serna Pérez**, AI product engineer:
+[cookyourwebai.es](https://cookyourwebai.es) ·
+[LinkedIn](https://www.linkedin.com/in/veronica4web)
+
+¿Quieres colaborar? Abre antes una issue con tu idea: mira [CONTRIBUTING](CONTRIBUTING.md#proposing-a-collaboration) (en inglés).
 
 ## Licencia
 
