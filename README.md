@@ -5,6 +5,39 @@
 **A job search system that automates the repetitive work without automating the
 decisions that belong to the candidate.**
 
+**Status: Live · invitation-only beta** at [empleo.cookyourwebai.es](https://empleo.cookyourwebai.es) ·
+Built by [Verónica Serna Pérez](#creator)
+
+[![tests](https://github.com/cookyourweb/panel-empleo/actions/workflows/tests.yml/badge.svg)](https://github.com/cookyourweb/panel-empleo/actions/workflows/tests.yml)
+![Angular 22](https://img.shields.io/badge/Angular-22-dd0031)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
+
+![Applications table with demo data](docs/img/panel-demo.png)
+
+| One application | Your account |
+|---|---|
+| ![Application detail with demo data](docs/img/panel-ficha.png) | ![Account page with demo data](docs/img/panel-cuenta.png) |
+
+*Screenshots of the real interface with invented companies. No real user data.*
+
+## How it fits
+
+```mermaid
+flowchart LR
+    U([Candidate]) --> P["Panel<br/>Angular on Vercel"]
+    P -- "Google ID token" --> S["cv-server<br/>Python API on Render"]
+    S --> DB[("Postgres<br/>Neon")]
+    N["n8n"] -- "daily search" --> J["Job boards"]
+    N -- "machine key" --> S
+    S --> L["Language models:<br/>CV and cover letter"]
+    N -- "email: approve or discard" --> U
+```
+
+This repository is the panel. The API, the data and the document generation live in
+[`cv-server`](https://github.com/cookyourweb/cv-server); the workflows in
+[`buscartrabajo`](https://github.com/cookyourweb/buscartrabajo). n8n is being replaced by
+`cv-server`; today it still runs the daily search and the emails.
+
 This repository is its front end: an Angular 22 panel where every application lives in
 one place, with its CV, its cover letter and its tracking. The jobs, the tailored
 documents and the daily search already run in production. The panel is where the
@@ -16,7 +49,7 @@ candidate reviews and decides.
 |---|---|
 | State in signals, standalone components, `OnPush`, no `zone.js` | [Engineering decisions](#engineering-decisions) |
 | Hexagonal ports: the screens never know where data comes from | [Inside the app](#inside-the-app) |
-| TDD with Vitest: 305 component tests and 53 design token tests | [Development](#development) |
+| TDD with Vitest: 1,098 component tests and 251 tool tests (design tokens, translations, routing) | [Development](#development) |
 | Sign-in by invitation: the token lives in memory only and a scoped interceptor sends it to one origin | [Sign-in](#sign-in) |
 | Public welcome page only; the panel sits behind sign-in in every environment | [Routes and access](#routes-and-access) |
 | Contrast tests that read the stylesheet from disk | [The contrast tests](#the-contrast-tests) |
@@ -25,7 +58,7 @@ candidate reviews and decides.
 
 | Mode | Command | Data | Sign-in |
 |---|---|---|---|
-| Production build | `npx ng serve --configuration production` | Your own applications, read from `cv-server` | Yes |
+| Production build | `npx ng serve --configuration production` | Your own applications, read from the hosted `cv-server` | Yes, invited accounts only |
 | Development with real data | `npm start` | Local files and a local bridge that are not in this repository | Yes |
 
 The production build asks for an invited Google account and shows only that account's rows. The development mode needs files and a bridge
@@ -131,7 +164,7 @@ against eight rules that came out of real breakages.
 
 ## What this repository is building
 
-Today one application lives in four places with no link between them: the job and its
+One application used to live in four places with no link between them: the job and its
 status in Notion, the CV in Google Drive, interview preparation in a folder inside a git
 repository, and the follow-up in the candidate's head.
 
@@ -151,24 +184,25 @@ That is the criterion that decides what gets built next.
 
 The panel already has the screens a candidate uses every day. The table, the side panel
 and the detail page read your applications from `cv-server` in the production build, and editing, deleting and restoring
-go through it too. Actions (approve, discard, send) only work in development.
+go through it too, stored in Postgres. The action buttons (approve, discard, send) only work in development;
+in production you approve or discard from the daily email, and can change the status by hand, which only records it.
 
 | Screen | What you can do |
 |---|---|
 | Applications table | Sort, search, choose columns (31 available, your choice is stored in `localStorage`), newest first |
 | Side panel | Open an application without leaving the table and move to the previous or next one |
-| Detail page | Read the full job, the embedded CV and cover letter, and the content of the Notion page |
-| Actions | Approve, discard and send, using the same links the daily email uses |
+| Detail page | Read the full job, the CV and cover letter, notes and history |
+| Actions (development only) | Approve, discard and send, using the same links the daily email uses |
 | Editing | Change the fields of an application: through `cv-server`, or in development through a local bridge to Notion |
-| Selection | Select rows, move them to the Notion trash, change their status and undo |
+| Selection | Select rows, delete and restore them, change their status and undo |
+| Profile and account | Edit your profile, upload or delete your CV (stored encrypted), save your own AI key, delete the account |
 | Sign-in | Enter with a Google account that has been invited (see [Sign-in](#sign-in)) |
 
 Not built yet:
 
 - Interview preparation view.
-- Panel-owned storage. Postgres (Neon) is **planned** (ADR-002 in the
-  [system repository](https://github.com/cookyourweb/buscartrabajo)), not implemented.
-- Actions in production, and manual status changes beyond approving and discarding.
+- The fit analysis ("Your fit") is in the code but switched off (see the [go-live checklist](#go-live-checklist)).
+- Action buttons in production.
 
 ## Sign-in
 
@@ -294,16 +328,15 @@ measured data.
 
 | Piece | Role | Status |
 |---|---|---|
-| n8n | Searches, filters, notifies and triggers generation | In production |
-| Notion | Where jobs and their status are stored today | In production |
-| `cv-server` | Writes CV and cover letter, validates sign-in | In production |
-| This panel | Reviews and decides | Screens built, see above |
-| Postgres | Future data store for the panel | Planned (ADR-002) |
+| This panel | Reviews, edits and decides | Live, invitation only |
+| `cv-server` | API of the panel, sign-in, CV and cover letter | In production |
+| Postgres (Neon) | Stores jobs, applications and profiles | In production since 30 Dec 2026 |
+| n8n | Daily search, emails and approval links | In production, being replaced by `cv-server` |
+| Notion | Previous data store | Frozen, read only ([ADR-005](https://github.com/cookyourweb/buscartrabajo/blob/develop/docs/adr/ADR-005-notion-is-frozen.md)) |
 
-n8n writes to Notion and calls `cv-server`. The panel talks to `cv-server` for sign-in.
-In development it also reads local files and uses a local bridge to Notion. The panel
-does not reach Notion, Drive or a language model from the browser: the browser never
-sees a third party credential.
+The panel talks only to `cv-server`. In development it also reads local files and uses a
+local bridge. It never reaches the database or a language model from the browser: the
+browser never sees a third party credential.
 
 ### Inside the app
 
@@ -313,7 +346,7 @@ src/app/ofertas/
   repositorio-de-candidaturas.ts  where they come from, as an abstract class
   candidaturas.store.ts           state in signals, plus the count per state
   ofertas.page.ts, detalle.page.ts  the table and the detail page
-  editor-de-candidaturas.ts       editing through the local bridge
+  editor-de-candidaturas.ts       editing through cv-server, or the local bridge in development
   fuente-de-acciones.ts           approve, discard and send links
 src/app/sesion/                   sign-in: port, Google adapter, in-memory session,
                                   guard and interceptor
@@ -326,9 +359,8 @@ job can exist with nobody applying to it, and two people can apply to the same o
 be at different points.
 
 `RepositorioDeCandidaturas` is the seam the whole thing hangs from. The app depends on
-that abstract class, never on a concrete source. That is what lets the public demo run
-on sample data bundled with the front end, with no live backend behind it, and what lets
-the tests run without a network.
+that abstract class, never on a concrete source. That is what lets the same screens run
+on sample data bundled with the front end, on the API or in tests without a network.
 
 It is an abstract class rather than a TypeScript interface on purpose: interfaces vanish
 at compile time, and dependency injection needs something that exists at runtime.
@@ -352,14 +384,14 @@ the language the reasoning was done in.
 
 ## Go-live checklist
 
-Sign-up, account and fit analysis ship dark. Two constants in
-`src/app/configuracion.ts` keep them off in production, because their demo adapters
-run in memory and must never present invented data as real:
+Each feature that needs a backend has a constant in `src/app/configuracion.ts`, so the
+in-memory demo adapters can never present invented data as real. Sign-up and account are
+on; fit analysis is still off.
 
-| Flag | When `false` | Backend it needs |
+| Flag | Today | Backend it needs |
 | --- | --- | --- |
-| `ALTA_CON_BACKEND` | `/alta` and `/cuenta` are not registered, the header has no "Your account" link, and `/panel` skips the profile check | `GET /yo` returning `tiene_perfil`, `/perfil`, `/consentimientos`, `/cv` (including `GET /cv` and `DELETE /cv/{idioma}`), `DELETE /consentimientos/{tipo}`, `/extraccion`, `DELETE /cuenta`, consent version `v2` |
-| `ENCAJE_CON_BACKEND` | The "Your fit" section and the "Reachable only" filter are not rendered, and no fit request is made | `GET /ofertas/{id}/encaje`, `POST /encajes` |
+| `ALTA_CON_BACKEND` | `true` | `GET /yo` returning `tiene_perfil`, `/perfil`, `/consentimientos`, `/cv`, `/extraccion`, `DELETE /cuenta` |
+| `ENCAJE_CON_BACKEND` | `false`: no "Your fit" section, no "Reachable only" filter, no fit request | `GET /ofertas/{id}/encaje`, `POST /encajes` |
 
 Before flipping them:
 
@@ -377,8 +409,8 @@ nvm use
 npm ci
 npx ng serve --configuration production   # your data from cv-server, sign-in required
 npm start                                 # development: real data, sign-in
-npx ng test --watch=false                 # 305 component tests
-npm test                                  # those 305 plus 53 design token tests
+npx ng test --watch=false                 # 1,098 component tests
+npm test                                  # those plus 251 tool tests
 ```
 
 ### Real data in development
@@ -386,7 +418,7 @@ npm test                                  # those 305 plus 53 design token tests
 `npm start` reads real applications from `public/local/candidaturas.json`, which is
 gitignored, and proxies `/api` to a local bridge on `127.0.0.1:4300`. The script that
 creates that file and the bridge live in a **private** repository, so whoever clones this
-one does not have them. Without them, run the demo.
+one does not have them.
 
 ### Sign-in in development
 
@@ -416,6 +448,14 @@ They are written in Spanish:
   The four brand ramps, their measured contrast, and the usage rule.
 - [Startup plan](https://github.com/cookyourweb/buscartrabajo/blob/develop/docs/design/2026-09-06-angular-panel-kickoff-plan.md).
   How the pieces fit together and the rules that keep them apart.
+
+## Creator
+
+Created and maintained by **Verónica Serna Pérez**, AI product engineer:
+[cookyourwebai.es](https://cookyourwebai.es) ·
+[LinkedIn](https://www.linkedin.com/in/veronica4web)
+
+Want to collaborate? Open an issue with your idea first: see [CONTRIBUTING](CONTRIBUTING.md#proposing-a-collaboration).
 
 ## License
 
