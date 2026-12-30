@@ -222,15 +222,35 @@ export class CandidaturasStore {
       cambiadas.push(una);
       this.todas.update((todas) => todas.map((t) => (t.id === una.id ? { ...t, estado } : t)));
     }
+    await this.releer(cambiadas.map((una) => una.id));
     return cambiadas;
   }
 
   /** Para deshacer un cambio de estado en bloque: cada una vuelve al suyo. */
   async devolverEstados(antes: { id: string; estado: EstadoDeCandidatura }[]): Promise<void> {
     for (const una of antes) {
-      await this.editorObligatorio().guardar(una.id, { estado: una.estado });
-      this.todas.update((todas) => todas.map((t) => (t.id === una.id ? { ...t, estado: una.estado } : t)));
+      const estado = await this.editorObligatorio().deshacerEstado(una.id, una.estado);
+      this.todas.update((todas) => todas.map((t) => (t.id === una.id ? { ...t, estado } : t)));
     }
+    await this.releer(antes.map((una) => una.id));
+  }
+
+  /**
+   * Trae del servidor las que cambiaron: las fechas y puntuaciones que pone el
+   * sistema no se pueden adivinar aqui. Si falla, lo guardado ya esta a la vista.
+   */
+  private async releer(ids: string[]): Promise<void> {
+    if (!this.repositorio.alDia || !ids.length) return;
+    const duena = this.duena;
+    let frescas: Candidatura[];
+    try {
+      frescas = await this.repositorio.listar();
+    } catch {
+      return;
+    }
+    if ((this.repositorio.duena?.() ?? null) !== duena) return;
+    const porId = new Map(frescas.filter((una) => ids.includes(una.id)).map((una) => [una.id, una]));
+    this.todas.update((todas) => todas.map((una) => porId.get(una.id) ?? una));
   }
 
   private editorObligatorio(): EditorDeCandidaturas {
@@ -318,6 +338,7 @@ export class CandidaturasStore {
     }
     await this.editor.guardar(id, cambios);
     this.todas.update((todas) => todas.map((una) => (una.id === id ? aplicarCambios(una, cambios) : una)));
+    await this.releer([id]);
   }
 
   /**

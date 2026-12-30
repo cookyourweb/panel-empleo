@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { AltaPage } from './alta.page';
 import { MotivoManual, MOTIVOS_MANUAL, ResultadoExtraccion, SubidaRechazada } from './dominio';
-import { ExtractorDeCv } from './extractor-de-cv';
+import { ExtractorDeCv } from '../compartido/extractor-de-cv';
 import { Sesion } from '../sesion/sesion';
 import { RepositorioDePerfil } from './repositorio-de-perfil';
 
@@ -160,6 +160,19 @@ describe('AltaPage', () => {
       const texto = p.raiz.querySelector('[data-motivo="proveedor"]')!.textContent!;
       expect(texto).toContain('no has perdido tu intento');
       expect(texto).toContain('más tarde');
+    });
+
+    it.each([
+      ['ya_usada', 'si guardas tu clave de IA en Tu cuenta, podrás repetirla'],
+      ['demasiadas_lecturas', 'prueba dentro de una hora'],
+      ['clave_invalida', 'revísala en Tu cuenta'],
+      ['limite_de_tu_clave', 'revísalo en tu proveedor'],
+    ] as const)('motivo %s: dice que hacer', async (motivo, texto) => {
+      const p = await hastaLaSubida();
+
+      await subir(p, { estado: 'manual', motivo });
+
+      expect(p.raiz.querySelector(`[data-motivo="${motivo}"]`)!.textContent).toContain(texto);
     });
 
     describe('subir el CV y leerlo son dos hechos distintos', () => {

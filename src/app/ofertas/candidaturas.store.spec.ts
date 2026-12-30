@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { CandidaturasStore } from './candidaturas.store';
 import { Candidatura, MODALIDADES } from './dominio';
-import { CambiosDeCandidatura } from './edicion';
+import { CambiosDeCandidatura, OPCIONES_FIJAS } from './edicion';
 import { EditorDeCandidaturas } from './editor-de-candidaturas';
 import { RepositorioDeCandidaturas } from './repositorio-de-candidaturas';
 
@@ -399,7 +399,8 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
       const s = conEditor(async () => undefined);
       await s.cargar();
 
-      expect(s.opcionesDeEdicion()).toEqual({ fase: ['CV enviado'], modalidad: [...MODALIDADES] });
+      expect(s.opcionesDeEdicion()).toEqual({ fase: ['CV enviado'], ...OPCIONES_FIJAS });
+      expect(s.opcionesDeEdicion()?.['modalidad']).toEqual([...MODALIDADES]);
     });
 
     it('cuando Notion lo acepta, el cambio se ve ya en la tabla', async () => {
@@ -435,8 +436,8 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
       { id: 'c4', estado: 'En proceso', oferta: { id: 'o4', empresa: 'Delta', puesto: 'Tech Lead', idioma: 'es' } },
     ];
 
-    function conPapelera(): { s: CandidaturasStore; papelera: { eliminar: string[][]; restaurar: string[][]; estados: [string, CambiosDeCandidatura][] } } {
-      const papelera = { eliminar: [] as string[][], restaurar: [] as string[][], estados: [] as [string, CambiosDeCandidatura][] };
+    function conPapelera(): { s: CandidaturasStore; papelera: { eliminar: string[][]; restaurar: string[][]; estados: [string, CambiosDeCandidatura][]; deshacer: [string, string][] } } {
+      const papelera = { eliminar: [] as string[][], restaurar: [] as string[][], estados: [] as [string, CambiosDeCandidatura][], deshacer: [] as [string, string][] };
       TestBed.configureTestingModule({
         providers: [
           CandidaturasStore,
@@ -447,6 +448,10 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
               opciones: async () => ({}),
               guardar: async (id: string, cambios: CambiosDeCandidatura) => {
                 papelera.estados.push([id, cambios]);
+              },
+              deshacerEstado: async (id: string, anterior: string) => {
+                papelera.deshacer.push([id, anterior]);
+                return anterior;
               },
               eliminar: async (ids: string[]) => {
                 papelera.eliminar.push(ids);
@@ -531,6 +536,18 @@ describe('CandidaturasStore · ordenar por seguimiento', () => {
       expect(s.buscarPorId('c1')?.estado).toBe('Caducada');
       expect(papelera.estados).toEqual([['c1', { estado: 'Caducada' }]]);
     });
+    it('deshacer pide al editor que deshaga, no manda otro cambio de estado', async () => {
+      const { s, papelera } = conPapelera();
+      await s.cargar();
+      const antes = await s.cambiarEstado(['c1'], 'Caducada');
+
+      await s.devolverEstados(antes);
+
+      expect(papelera.deshacer).toEqual([['c1', 'Pendiente']]);
+      expect(papelera.estados).toHaveLength(1);
+      expect(s.buscarPorId('c1')?.estado).toBe('Pendiente');
+    });
+
   });
 
   describe('orden por defecto', () => {
@@ -606,5 +623,95 @@ describe('CandidaturasStore · restringir a ofertas', () => {
     s.filtrarPor('Pendiente');
 
     expect(s.idsDeOfertasFiltradas().sort()).toEqual(['o1', 'o2']);
+  });
+});
+
+/** Lo automatico lo pone el servidor: tras un cambio hay que volver a leerlo para enseñarlo. */
+describe('CandidaturasStore · releer tras un cambio', () => {
+  function montar({ alDia = true, falla = false } = {}) {
+    const servidor = {
+      alDia,
+      lecturas: 0,
+      lista: [UNA, TRES[1]] as Candidatura[],
+      async listar() {
+        this.lecturas++;
+        if (falla && this.lecturas > 1) throw new Error('sin red');
+        return this.lista;
+      },
+    };
+    const editor = {
+      opciones: async () => null,
+      eliminadas: async () => [],
+      guardar: async () => undefined,
+      deshacerEstado: async () => 'Pendiente' as const,
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        CandidaturasStore,
+        { provide: RepositorioDeCandidaturas, useValue: servidor },
+        { provide: EditorDeCandidaturas, useValue: editor },
+      ],
+    });
+    return { s: TestBed.inject(CandidaturasStore), servidor };
+  }
+
+  it('al vaciar la fecha de envio enseña la automatica que devuelve el servidor', async () => {
+    const { s, servidor } = montar();
+    await s.cargar();
+    servidor.lista = [{ ...UNA, fechaEnvio: '2026-09-01' }, TRES[1]];
+
+    await s.guardarCambios('c1', { fechaEnvio: '' });
+
+    expect(s.buscarPorId('c1')?.fechaEnvio).toBe('2026-09-01');
+  });
+
+  it('solo sustituye las que cambiaron: el resto de la tabla se queda como estaba', async () => {
+    const { s, servidor } = montar();
+    await s.cargar();
+    servidor.lista = [UNA, { ...TRES[1], notas: 'de otra pestaña' }];
+
+    await s.guardarCambios('c1', { notas: 'x' });
+
+    expect(s.buscarPorId('c2')?.notas).toBeUndefined();
+  });
+
+  it('si releer falla, lo guardado sigue a la vista y no se da por fallido', async () => {
+    const { s } = montar({ falla: true });
+    await s.cargar();
+
+    await expect(s.guardarCambios('c1', { notas: 'x' })).resolves.toBeUndefined();
+    expect(s.buscarPorId('c1')?.notas).toBe('x');
+  });
+
+  it('una fuente que no se entera de los cambios (el fichero local) no se relee', async () => {
+    const { s, servidor } = montar({ alDia: false });
+    await s.cargar();
+
+    await s.guardarCambios('c1', { notas: 'x' });
+
+    expect(servidor.lecturas).toBe(1);
+    expect(s.buscarPorId('c1')?.notas).toBe('x');
+  });
+
+  it('deshacer un estado trae las fechas como han quedado', async () => {
+    const { s, servidor } = montar();
+    servidor.lista = [{ ...UNA, estado: 'Enviado', fechaEnvio: '2026-09-01' }];
+    await s.cargar();
+    servidor.lista = [UNA];
+
+    await s.devolverEstados([{ id: 'c1', estado: 'Pendiente' }]);
+
+    expect(s.buscarPorId('c1')?.estado).toBe('Pendiente');
+    expect(s.buscarPorId('c1')?.fechaEnvio).toBeUndefined();
+  });
+
+  it('cambiar el estado en bloque trae la fecha que pone el sistema', async () => {
+    const { s, servidor } = montar();
+    await s.cargar();
+    servidor.lista = [{ ...UNA, estado: 'Enviado', fechaEnvio: '2026-09-01' }, TRES[1]];
+
+    await s.cambiarEstado(['c1'], 'Enviado');
+
+    expect(s.buscarPorId('c1')?.fechaEnvio).toBe('2026-09-01');
   });
 });

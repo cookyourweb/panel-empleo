@@ -1,7 +1,9 @@
 import { Injectable, Type } from '@angular/core';
 
 import { RegistroLocal } from './desde-notion';
+import { EstadoDeCandidatura } from './dominio';
 import { CambiosDeCandidatura, OpcionesDeEdicion } from './edicion';
+import { EditorApi } from './editor-api';
 
 /** Una ficha eliminada desde el panel: cuando, y como estaba para poder devolverla. */
 export interface EliminadaGuardada {
@@ -11,13 +13,15 @@ export interface EliminadaGuardada {
 
 /**
  * Donde se guardan los cambios hechos desde la ficha. Mismo patron que el
- * repositorio: hoy es el puente local a Notion; con el backend de verdad sera
- * otro adaptador, y la ficha no se entera.
+ * repositorio: cv-server para quien ha entrado, el puente local a Notion en
+ * desarrollo, y la ficha no se entera.
  */
 export abstract class EditorDeCandidaturas {
   /** null si no se puede editar: la ficha entonces no ofrece el boton. */
   abstract opciones(): Promise<OpcionesDeEdicion | null>;
   abstract guardar(id: string, cambios: CambiosDeCandidatura): Promise<void>;
+  /** Vuelve al estado de antes del ultimo cambio. Devuelve en cual quedo. */
+  abstract deshacerEstado(id: string, anterior: EstadoDeCandidatura): Promise<EstadoDeCandidatura>;
   /** A la papelera de Notion, nunca un borrado del todo. Devuelve las que fueron. */
   abstract eliminar(ids: string[]): Promise<string[]>;
   /** De vuelta desde la papelera. Devuelve las que volvieron. */
@@ -51,6 +55,12 @@ export class EditorLocal implements EditorDeCandidaturas {
       const cuerpo = (await respuesta.json().catch(() => null)) as { error?: string } | null;
       throw new Error(cuerpo?.error ?? $localize`:Error del servicio intermedio con su codigo HTTP@@editor.puente.respuesta:El puente respondió ${respuesta.status}:estado:`);
     }
+  }
+
+  /** El puente no guarda historial: deshacer es mandar el estado anterior. */
+  async deshacerEstado(id: string, anterior: EstadoDeCandidatura): Promise<EstadoDeCandidatura> {
+    await this.guardar(id, { estado: anterior });
+    return anterior;
   }
 
   eliminar(ids: string[]): Promise<string[]> {
@@ -98,6 +108,10 @@ export class EditorDemo implements EditorDeCandidaturas {
     throw new Error($localize`:Error al guardar en la demo@@editor.demo.noGuarda:La demo no guarda cambios`);
   }
 
+  async deshacerEstado(): Promise<EstadoDeCandidatura> {
+    throw new Error($localize`:Error al guardar en la demo@@editor.demo.noGuarda:La demo no guarda cambios`);
+  }
+
   async eliminar(): Promise<string[]> {
     throw new Error(DEMO_NO_ELIMINA);
   }
@@ -111,6 +125,8 @@ export class EditorDemo implements EditorDeCandidaturas {
   }
 }
 
-export function elegirEditor(esDesarrollo: boolean): Type<EditorDeCandidaturas> {
-  return esDesarrollo ? EditorLocal : EditorDemo;
+/** La misma regla que elegirRepositorio: cada quien edita lo que lee. */
+export function elegirEditor(esDesarrollo: boolean, conSesion: boolean): Type<EditorDeCandidaturas> {
+  if (esDesarrollo) return EditorLocal;
+  return conSesion ? EditorApi : EditorDemo;
 }

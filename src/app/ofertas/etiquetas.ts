@@ -48,6 +48,9 @@ export const ETIQUETAS = {
   preparacionEnlace: $localize`:Campo del formulario@@campo.preparacionEnlace:Preparación (enlace)`,
   avisoAutonoma: $localize`:Columna@@campo.avisoAutonoma:Aviso autónoma`,
   avisoAutonomaEnCarta: $localize`:Nombre de campo@@campo.avisoAutonomaEnCarta:Aviso autónoma en carta`,
+  fuente: $localize`:Nombre de campo@@campo.fuente:Fuente`,
+  encaje: $localize`:Nombre de campo@@campo.encaje:Puntuación de encaje`,
+  avisos: $localize`:Nombre de campo@@campo.avisos:Avisos`,
 } as const;
 
 /** Lo que se lee en una celda de enlace, en vez de la direccion. */
@@ -63,6 +66,32 @@ export const TEXTOS_DE_ENLACE = {
 export const IDIOMAS_DE_OFERTA = {
   es: $localize`:Idioma de una oferta@@idiomaDeOferta.es:Español`,
   en: $localize`:Idioma de una oferta@@idiomaDeOferta.en:Inglés`,
+} as const;
+
+/** Los avisos que pone el sistema llegan como codigo; los escritos a mano, tal cual. */
+const AVISOS_DEL_SISTEMA: Record<string, string> = {
+  salario_bajo: $localize`:Aviso de una oferta@@aviso.salarioBajo:Salario bajo`,
+  ubicacion: $localize`:Aviso de una oferta@@aviso.ubicacion:Ubicación lejana`,
+  posible_duplicada: $localize`:Aviso de una oferta@@aviso.duplicada:Posible duplicada`,
+};
+
+export const nombreDeAviso = (aviso: string): string => AVISOS_DEL_SISTEMA[aviso] ?? aviso;
+
+/** Lo que el sistema rellena solo: que se sepa que se puede corregir. */
+export const AYUDAS = {
+  oferta: $localize`:Ayuda del grupo de datos de la oferta@@ayuda.oferta:Los datos de la oferta se rellenan solos al captarla; puedes corregirlos y el cambio solo lo ves tú.`,
+  estado: $localize`:Ayuda de un campo@@ayuda.estado:Cambia solo cuando el sistema genera el CV o envía la candidatura; puedes cambiarlo a mano.`,
+  fechaEnvio: $localize`:Ayuda de un campo@@ayuda.fechaEnvio:Se rellena sola al marcar Enviado; puedes cambiarla. Si la borras, vuelve la fecha automática.`,
+  fechaEntrevista: $localize`:Ayuda de un campo@@ayuda.fechaEntrevista:Se rellena sola al marcar Entrevista si está vacía; puedes cambiarla.`,
+  encaje: $localize`:Ayuda de un campo@@ayuda.encaje:La calcula el sistema; puedes cambiarla. Si la borras en una Pendiente, se vuelve a calcular.`,
+  avisos: $localize`:Ayuda de un campo@@ayuda.avisos:Los añade el sistema al revisar la oferta; puedes quitarlos o escribir los tuyos.`,
+  idioma: $localize`:Ayuda de un campo@@ayuda.idioma:Se detecta al captar la oferta y decide el idioma del CV; puedes corregirlo.`,
+  fuente: $localize`:Ayuda de un campo@@ayuda.fuente:Se anota sola al captar la oferta; puedes corregirla.`,
+  emailEnviado: $localize`:Ayuda de un campo@@ayuda.emailEnviado:Puede anotarlo el sistema al enviar; puedes corregirlo.`,
+  cv: $localize`:Ayuda de un campo@@ayuda.cv:Se rellena solo al generar el CV; puedes cambiar el enlace.`,
+  carta: $localize`:Ayuda de un campo@@ayuda.carta:Se escribe sola al generar el CV; puedes editarla.`,
+  cvUsado: $localize`:Ayuda de un campo@@ayuda.cvUsado:Se anota solo al generar el CV; puedes cambiarlo.`,
+  avisoAutonoma: $localize`:Ayuda de un campo@@ayuda.avisoAutonoma:Puede marcarlo el sistema al escribir la carta; puedes cambiarlo.`,
 } as const;
 
 /** Una casilla marcada, tal como se lee en la tabla y en la ficha. */

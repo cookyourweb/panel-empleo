@@ -1,14 +1,13 @@
-import { Component, ElementRef, input, output, signal, viewChild, afterRenderEffect } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 
-import { EstadoDeCandidatura, ESTADOS } from './dominio';
-import { EtiquetaEstado } from './etiqueta-estado';
-import { nombreDeEstado } from './nombre-de-estado';
+import { EstadoDeCandidatura, ESTADOS_MANUALES } from './dominio';
+import { OpcionesDeEstado } from './opciones-de-estado';
 import { plural } from './plural';
 
 /** La barra que aparece al marcar filas, con las acciones en bloque de la maqueta. */
 @Component({
   selector: 'app-barra-de-seleccion',
-  imports: [EtiquetaEstado],
+  imports: [OpcionesDeEstado],
   template: `
     <div class="barra" data-bloque role="region" aria-label="Acciones en bloque" i18n-aria-label="Nombre de la barra de acciones sobre varias filas@@barra.etiqueta">
       <span class="cuantas" aria-live="polite">{{ texto() }}</span>
@@ -27,11 +26,7 @@ import { plural } from './plural';
           Cambiar estado
         </button>
         @if (menuAbierto()) {
-          <div #menu id="menu-estados" class="menu" role="menu" aria-label="Nuevo estado" i18n-aria-label="Nombre del menu de estados@@barra.menuEstados" (keydown)="teclaEnMenu($event)">
-            @for (estado of estados; track estado) {
-              <button type="button" role="menuitem" (click)="elegir(estado)"><app-estado [estado]="estado" /></button>
-            }
-          </div>
+          <app-opciones-de-estado idMenu="menu-estados" [estados]="estados" (elegido)="elegir($event)" (escapado)="menuAbierto.set(false)" />
         }
       </span>
       <button type="button" class="boton boton--neutro boton--compacto" data-caducada (click)="caducar.emit()" i18n="Boton que pasa las filas marcadas a Caducada@@barra.marcarCaducada">Marcar caducada</button>
@@ -48,14 +43,8 @@ export class BarraDeSeleccion {
   readonly caducar = output<void>();
   readonly limpiar = output<void>();
 
-  protected readonly estados = ESTADOS;
+  protected readonly estados = ESTADOS_MANUALES;
   protected readonly menuAbierto = signal(false);
-  private readonly menu = viewChild<ElementRef<HTMLElement>>('menu');
-
-  constructor() {
-    afterRenderEffect(() => this.menu()?.nativeElement.querySelector('button')?.focus());
-  }
-
   protected texto(): string {
     return plural(
       this.cuantas(),
@@ -67,19 +56,5 @@ export class BarraDeSeleccion {
   protected elegir(estado: EstadoDeCandidatura): void {
     this.menuAbierto.set(false);
     this.cambiarEstado.emit(estado);
-  }
-
-  /** Flechas para moverse por el menu y Escape para cerrarlo, como cualquier menu. */
-  protected teclaEnMenu(evento: KeyboardEvent): void {
-    const botones = [...(this.menu()?.nativeElement.querySelectorAll('button') ?? [])];
-    const actual = botones.indexOf(document.activeElement as HTMLButtonElement);
-    if (evento.key === 'Escape') {
-      evento.stopPropagation();
-      this.menuAbierto.set(false);
-    } else if (evento.key === 'ArrowDown' || evento.key === 'ArrowUp') {
-      evento.preventDefault();
-      const paso = evento.key === 'ArrowDown' ? 1 : -1;
-      botones[(actual + paso + botones.length) % botones.length]?.focus();
-    }
   }
 }

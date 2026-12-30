@@ -1,18 +1,25 @@
-import { Component, computed, effect, inject, input, LOCALE_ID, signal } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, input, LOCALE_ID, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 import { Accion } from './acciones';
-import { Bloque, Candidatura } from './dominio';
+import { Bloque, Candidatura, EstadoDeCandidatura } from './dominio';
 import {
   CAMPOS_EDITABLES,
   CambiosDeCandidatura,
   cambiosEntre,
   CampoEditable,
+  errorDeBorrador,
+  MAXIMO_AVISO,
+  MAXIMO_AVISOS,
+  nombreDeAviso,
+  nombreDeOpcion,
   OpcionesDeEdicion,
+  OPCIONES_FIJAS,
   valoresEditables,
 } from './edicion';
 import { EtiquetaEstado } from './etiqueta-estado';
-import { TITULOS_DE_GRUPO } from './etiquetas';
+import { MenuDeEstado } from './menu-de-estado';
+import { AYUDAS, TITULOS_DE_GRUPO } from './etiquetas';
 import { agruparBloques, GrupoDeBloques, seccionesDeFicha } from './ficha-campos';
 
 /**
@@ -25,7 +32,7 @@ import { agruparBloques, GrupoDeBloques, seccionesDeFicha } from './ficha-campos
  */
 @Component({
   selector: 'app-ficha-candidatura',
-  imports: [EtiquetaEstado],
+  imports: [EtiquetaEstado, MenuDeEstado],
   templateUrl: './ficha-candidatura.html',
   styleUrl: './ficha-candidatura.css',
 })
@@ -46,6 +53,9 @@ export class FichaCandidatura {
   /** Quien la contiene decide donde se guarda: la ficha solo entrega los cambios. */
   readonly alGuardar = input<((id: string, cambios: CambiosDeCandidatura) => Promise<void>) | null>(null);
 
+  /** Cambiar el estado desde la cabecera, sin abrir el formulario. */
+  readonly alCambiarEstado = input<((id: string, estado: EstadoDeCandidatura) => Promise<void>) | null>(null);
+
   protected readonly editable = computed(
     () => !!this.opciones() && !!this.alGuardar() && !this.candidatura().id.startsWith('local-'),
   );
@@ -57,6 +67,17 @@ export class FichaCandidatura {
   protected readonly guardando = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly borrador = signal<CambiosDeCandidatura>({});
+  /** Como estaba al empezar a editar: contra esto se sabe que ha tocado la persona. */
+  private base: CambiosDeCandidatura = {};
+  /** El aviso que se esta escribiendo, aun sin añadir. */
+  protected readonly nuevoAviso = signal('');
+
+  protected readonly ayudaDeOferta = AYUDAS.oferta;
+  protected readonly maximoDeAvisos = MAXIMO_AVISOS;
+  protected readonly maximoDeAviso = MAXIMO_AVISO;
+  protected readonly nombreDeAviso = nombreDeAviso;
+  protected readonly nombreDeOpcion = nombreDeOpcion;
+  private readonly raiz = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Los campos editables por secciones, en el mismo orden que la lectura. */
   protected readonly gruposEditables = (['Cabecera', 'Oferta', 'Candidatura', 'Documentos'] as const).map((seccion) => ({
@@ -100,6 +121,11 @@ export class FichaCandidatura {
     return $localize`:Nombre accesible del formulario de edicion@@ficha.formulario.etiqueta:Editar ${empresa}:empresa:`;
   }
 
+  protected descripcionDeQuitar(aviso: string): string {
+    const nombre = nombreDeAviso(aviso);
+    return $localize`:Nombre accesible del boton que quita un aviso@@ficha.aviso.quitarEtiqueta:Quitar aviso: ${nombre}:aviso:`;
+  }
+
   protected tituloDelVisor(empresa: string): string {
     return $localize`:Titulo del visor incrustado con el CV@@ficha.visor.titulo:CV generado para ${empresa}:empresa:`;
   }
@@ -109,7 +135,9 @@ export class FichaCandidatura {
   }
 
   protected editar(): void {
-    this.borrador.set(valoresEditables(this.candidatura()));
+    this.base = valoresEditables(this.candidatura());
+    this.borrador.set(this.base);
+    this.nuevoAviso.set('');
     this.error.set(null);
     this.editando.set(true);
   }
@@ -127,7 +155,7 @@ export class FichaCandidatura {
 
   /** Las opciones del desplegable, con el valor actual aunque Notion ya no lo tenga. */
   protected opcionesDe(campo: CampoEditable): string[] {
-    const lista = this.opciones()?.[campo.clave] ?? [];
+    const lista = OPCIONES_FIJAS[campo.clave] ?? this.opciones()?.[campo.clave] ?? [];
     const actual = this.borrador()[campo.clave];
     return typeof actual === 'string' && actual && !lista.includes(actual) ? [actual, ...lista] : lista;
   }
@@ -137,9 +165,52 @@ export class FichaCandidatura {
     return typeof valor === 'string' ? valor : '';
   }
 
+  protected avisos(): string[] {
+    const valor = this.borrador()['avisos'];
+    return Array.isArray(valor) ? valor : [];
+  }
+
+  protected escribirAviso(evento: Event): void {
+    this.nuevoAviso.set((evento.target as HTMLInputElement).value);
+  }
+
+  protected anadirAviso(): void {
+    const aviso = this.nuevoAviso().trim();
+    const actuales = this.avisos();
+    if (aviso && !actuales.includes(aviso) && actuales.length < MAXIMO_AVISOS) {
+      this.borrador.update((b) => ({ ...b, avisos: [...actuales, aviso] }));
+    }
+    this.nuevoAviso.set('');
+  }
+
+  /** El foco vuelve al campo: el boton pulsado deja de existir. */
+  protected quitarAviso(aviso: string): void {
+    this.borrador.update((b) => ({ ...b, avisos: this.avisos().filter((a) => a !== aviso) }));
+    this.raiz.nativeElement.querySelector<HTMLInputElement>('#editar-avisos')?.focus();
+  }
+
+  /**
+   * Una fecha o un numero a medias llegan como texto vacio: sin mirar esto se
+   * tomarian por un campo borrado.
+   */
+  private campoAMedias(): string | null {
+    const roto = [...this.raiz.nativeElement.querySelectorAll('input')].find((i) => i.validity?.badInput);
+    const etiqueta = CAMPOS_EDITABLES.find((c) => `editar-${c.clave}` === roto?.id)?.etiqueta;
+    return etiqueta
+      ? $localize`:Campo escrito a medias@@ficha.campoIncompleto:${etiqueta}:campo: está a medias o no es válido.`
+      : null;
+  }
+
   protected async guardar(): Promise<void> {
+    if (this.guardando()) return;
     const guardar = this.alGuardar();
-    const cambios = cambiosEntre(valoresEditables(this.candidatura()), this.borrador());
+    this.anadirAviso();
+    const problema = this.campoAMedias() ?? errorDeBorrador(this.borrador());
+    if (problema) {
+      this.error.set(problema);
+      return;
+    }
+    const cambios = cambiosEntre(this.base, this.borrador());
     if (!guardar || !Object.keys(cambios).length) {
       this.editando.set(false);
       return;
@@ -157,7 +228,7 @@ export class FichaCandidatura {
   }
 
   protected tipoDeEntrada(campo: CampoEditable): string {
-    return { fecha: 'date', email: 'email', tel: 'tel', enlace: 'url' }[campo.tipo as string] ?? 'text';
+    return { fecha: 'date', email: 'email', tel: 'tel', enlace: 'url', numero: 'number' }[campo.tipo as string] ?? 'text';
   }
 
   protected sinEspacios(telefono: string): string {

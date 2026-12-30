@@ -3,8 +3,9 @@ import { Routes } from '@angular/router';
 
 import { conPerfil, sinPerfil } from './alta/con-perfil';
 import { elegirAdaptadoresDeAlta } from './alta/elegir-adaptadores';
-import { ExtractorDeCv } from './alta/extractor-de-cv';
+import { ExtractorDeCv } from './compartido/extractor-de-cv';
 import { RepositorioDePerfil } from './alta/repositorio-de-perfil';
+import { ExtractorDeCvHttp } from './compartido/extractor-de-cv-http';
 import { elegirRepositorioDeCuenta } from './cuenta/elegir-repositorio-de-cuenta';
 import { RepositorioDeCuenta } from './cuenta/repositorio-de-cuenta';
 import { elegirFuenteDeCuota } from './cuota/elegir-fuente-de-cuota';
@@ -18,6 +19,8 @@ import { FuenteDeEncaje } from './ofertas/encaje';
 import { elegirRepositorio } from './ofertas/elegir-repositorio';
 import { elegirFuenteDeAcciones, FuenteDeAcciones } from './ofertas/fuente-de-acciones';
 import { RepositorioDeCandidaturas } from './ofertas/repositorio-de-candidaturas';
+import { RepositorioDeMiPerfil } from './perfil/repositorio-de-mi-perfil';
+import { RepositorioDeMiPerfilHttp } from './perfil/repositorio-de-mi-perfil-http';
 import { ALTA_CON_BACKEND, ENCAJE_CON_BACKEND } from './configuracion';
 import { Sesion } from './sesion/sesion';
 import { soloConSesion } from './sesion/solo-con-sesion';
@@ -54,6 +57,16 @@ export function crearRutas({ alta, encaje }: InterruptoresDeRutas): Routes {
       providers: [{ provide: RepositorioDeCuenta, useClass: elegirRepositorioDeCuenta(alta) }],
       loadComponent: () => import('./cuenta/cuenta.page').then((m) => m.CuentaPage),
     },
+    {
+      path: 'cuenta/perfil',
+      canActivate: [soloConSesion],
+      title: $localize`:Titulo de la pestana en mi perfil@@ruta.perfil:Mi perfil`,
+      providers: [
+        { provide: RepositorioDeMiPerfil, useClass: RepositorioDeMiPerfilHttp },
+        { provide: ExtractorDeCv, useClass: ExtractorDeCvHttp },
+      ],
+      loadComponent: () => import('./perfil/perfil.page').then((m) => m.PerfilPage),
+    },
   ];
   return [
     {
@@ -85,7 +98,10 @@ export function crearRutas({ alta, encaje }: InterruptoresDeRutas): Routes {
           useFactory: () => new (elegirRepositorio(isDevMode(), inject(Sesion).activa()))(),
         },
         { provide: FuenteDeAcciones, useClass: elegirFuenteDeAcciones(isDevMode()) },
-        { provide: EditorDeCandidaturas, useClass: elegirEditor(isDevMode()) },
+        {
+          provide: EditorDeCandidaturas,
+          useFactory: () => new (elegirEditor(isDevMode(), inject(Sesion).activa()))(),
+        },
         { provide: FuenteDeEncaje, useClass: elegirFuenteDeEncaje(encaje) },
         // /yo con cuota y /interes son del mismo backend que el alta.
         { provide: FuenteDeCuota, useClass: elegirFuenteDeCuota(alta) },

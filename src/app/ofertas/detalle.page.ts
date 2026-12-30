@@ -2,9 +2,12 @@ import { Component, computed, inject, input, OnInit, resource, signal } from '@a
 import { RouterLink } from '@angular/router';
 
 import { accionesPara, EnlacesDeAccion } from './acciones';
+import { AvisoGeneral } from './aviso-general';
+import { AvisosDeCambios } from './avisos-de-cambios';
 import { CandidaturasStore } from './candidaturas.store';
 import { CambiosDeCandidatura } from './edicion';
 import { ENCAJE_ACTIVO } from '../configuracion';
+import { EstadoDeCandidatura } from './dominio';
 import { ESTADO_DE_ENCAJE, FuenteDeEncaje } from './encaje';
 import { FichaCandidatura } from './ficha-candidatura';
 import { FuenteDeAcciones } from './fuente-de-acciones';
@@ -12,7 +15,8 @@ import { TuEncaje, VISTA_DE_ENCAJE, VistaDeEncaje } from './tu-encaje';
 
 @Component({
   selector: 'app-detalle',
-  imports: [RouterLink, FichaCandidatura, TuEncaje],
+  imports: [RouterLink, FichaCandidatura, TuEncaje, AvisoGeneral],
+  providers: [AvisosDeCambios],
   templateUrl: './detalle.page.html',
   styleUrl: './detalle.page.css',
 })
@@ -59,6 +63,9 @@ export class DetallePage implements OnInit {
   });
 
   protected readonly guardar = (id: string, cambios: CambiosDeCandidatura) => this.store.guardarCambios(id, cambios);
+
+  private readonly avisos = inject(AvisosDeCambios);
+  protected readonly cambiarEstadoDe = (id: string, estado: EstadoDeCandidatura) => this.avisos.cambiarEstado([id], estado);
 
   ngOnInit(): void {
     // El store se comparte con la lista: si ya cargo, esto no vuelve a pedir nada.

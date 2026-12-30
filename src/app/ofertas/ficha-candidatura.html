@@ -13,7 +13,11 @@
   </div>
   <p class="puesto">{{ una.oferta.puesto }}</p>
   <div class="botones">
-    <app-estado [estado]="una.estado" />
+    @if (editable() && alCambiarEstado() && !editando()) {
+      <app-menu-de-estado [estado]="una.estado" (elegido)="alCambiarEstado()!(una.id, $event)" />
+    } @else {
+      <app-estado [estado]="una.estado" />
+    }
     @if (una.oferta.enlace) {
       <a
         class="boton boton--neutro boton--compacto"
@@ -94,14 +98,18 @@
     @for (grupo of gruposEditables; track grupo.seccion) {
       <fieldset [disabled]="guardando()">
         <legend>{{ grupo.titulo }}</legend>
+        @if (grupo.seccion === 'Cabecera') {
+          <p class="ayuda">{{ ayudaDeOferta }}</p>
+        }
         <div class="rejilla">
           @for (campo of grupo.campos; track campo.clave) {
-            <div class="campo" [class.completo]="campo.tipo === 'largo'" [class.casilla]="campo.tipo === 'casilla'">
+            <div class="campo" [class.completo]="campo.tipo === 'largo' || campo.tipo === 'lista'" [class.casilla]="campo.tipo === 'casilla'">
               @switch (campo.tipo) {
                 @case ('casilla') {
                   <input
                     type="checkbox"
                     [id]="'editar-' + campo.clave"
+                    [attr.aria-describedby]="campo.ayuda ? 'ayuda-' + campo.clave : null"
                     [checked]="borrador()[campo.clave] === true"
                     (change)="cambiar(campo.clave, $event)"
                   />
@@ -109,10 +117,17 @@
                 }
                 @case ('opcion') {
                   <label [for]="'editar-' + campo.clave">{{ campo.etiqueta }}</label>
-                  <select [id]="'editar-' + campo.clave" (change)="cambiar(campo.clave, $event)">
-                    <option value="" [selected]="!texto(campo.clave)" i18n="Opcion vacia de un desplegable@@ficha.sinDato">Sin dato</option>
+                  <select
+                    [id]="'editar-' + campo.clave"
+                    [attr.aria-describedby]="campo.ayuda ? 'ayuda-' + campo.clave : null"
+                    (change)="cambiar(campo.clave, $event)"
+                  >
+                    <!-- Una candidatura siempre tiene estado. -->
+                    @if (campo.clave !== 'estado') {
+                      <option value="" [selected]="!texto(campo.clave)" i18n="Opcion vacia de un desplegable@@ficha.sinDato">Sin dato</option>
+                    }
                     @for (opcion of opcionesDe(campo); track opcion) {
-                      <option [value]="opcion" [selected]="opcion === texto(campo.clave)">{{ opcion }}</option>
+                      <option [value]="opcion" [selected]="opcion === texto(campo.clave)">{{ nombreDeOpcion(campo.clave, opcion) }}</option>
                     }
                   </select>
                 }
@@ -120,28 +135,73 @@
                   <label [for]="'editar-' + campo.clave">{{ campo.etiqueta }}</label>
                   <textarea
                     [id]="'editar-' + campo.clave"
+                    [attr.aria-describedby]="campo.ayuda ? 'ayuda-' + campo.clave : null"
                     rows="6"
+                    maxlength="20000"
                     [value]="texto(campo.clave)"
                     (input)="cambiar(campo.clave, $event)"
                   ></textarea>
+                }
+                @case ('lista') {
+                  <label [for]="'editar-' + campo.clave">{{ campo.etiqueta }}</label>
+                  <ul class="avisos">
+                    @for (aviso of avisos(); track aviso) {
+                      <li data-aviso>
+                        <span>{{ nombreDeAviso(aviso) }}</span>
+                        <button
+                          type="button"
+                          class="boton boton--neutro boton--compacto"
+                          [attr.aria-label]="descripcionDeQuitar(aviso)"
+                          (click)="quitarAviso(aviso)"
+                          i18n="Boton que quita un aviso de la lista@@ficha.aviso.quitar"
+                        >Quitar</button>
+                      </li>
+                    }
+                  </ul>
+                  <div class="anadir">
+                    <input
+                      type="text"
+                      [id]="'editar-' + campo.clave"
+                      [attr.aria-describedby]="'ayuda-' + campo.clave"
+                      [attr.maxlength]="maximoDeAviso"
+                      [value]="nuevoAviso()"
+                      (input)="escribirAviso($event)"
+                      (keydown.enter)="$event.preventDefault(); anadirAviso()"
+                    />
+                    <button
+                      type="button"
+                      class="boton boton--neutro boton--compacto"
+                      data-anadir-aviso
+                      [disabled]="avisos().length >= maximoDeAvisos"
+                      (click)="anadirAviso()"
+                      i18n="Boton que añade un aviso a la lista@@ficha.aviso.anadir"
+                    >Añadir</button>
+                  </div>
                 }
                 @default {
                   <label [for]="'editar-' + campo.clave">{{ campo.etiqueta }}</label>
                   <input
                     [id]="'editar-' + campo.clave"
+                    [attr.aria-describedby]="campo.ayuda ? 'ayuda-' + campo.clave : null"
+                    [attr.maxlength]="campo.tipo === 'texto' ? 20000 : null"
                     [type]="tipoDeEntrada(campo)"
                     [value]="texto(campo.clave)"
                     (input)="cambiar(campo.clave, $event)"
                   />
                 }
               }
+              @if (campo.ayuda) {
+                <p class="ayuda" [id]="'ayuda-' + campo.clave">{{ campo.ayuda }}</p>
+              }
             </div>
           }
         </div>
       </fieldset>
     }
+    <!-- Ademas de los de arriba: permite guardar con Enter desde cualquier campo. -->
+    <button type="submit" class="boton boton--primario boton--compacto" [disabled]="guardando()" i18n="Boton que guarda los cambios de la ficha@@ficha.guardar">Guardar</button>
     <p class="apagado" i18n="Aviso de lo que no se edita aqui@@ficha.avisoNoEditable">
-      El estado se cambia con las acciones; la fecha de envío y el contenido de la página, en Notion.
+      El contenido de la página se edita en Notion.
     </p>
   </form>
 } @else {

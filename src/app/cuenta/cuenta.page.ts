@@ -11,7 +11,7 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { MotivoDeSubida, SubidaRechazada, TIPOS_DE_CONSENTIMIENTO, TipoDeConsentimiento, VERSION_DE_CONSENTIMIENTO } from '../alta/dominio';
 import { SubidaDeCv } from '../compartido/subida-de-cv';
@@ -32,7 +32,7 @@ const CONSENTIMIENTOS: readonly { readonly tipo: TipoDeConsentimiento; readonly 
   },
   {
     tipo: TIPOS_DE_CONSENTIMIENTO.enviarCvAIa,
-    descripcion: $localize`:Descripcion del consentimiento de enviar el CV a la IA@@cuenta.consentimientos.ia:Enviar mi CV a Anthropic y Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida`,
+    descripcion: $localize`:Descripcion del consentimiento de enviar el CV a la IA@@cuenta.consentimientos.ia:Enviar mi CV a Anthropic o a Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida`,
   },
 ];
 
@@ -50,7 +50,7 @@ const GUARDADO = $localize`:Resultado de subir un CV desde la cuenta@@cuenta.sub
  */
 @Component({
   selector: 'app-cuenta',
-  imports: [NgTemplateOutlet, SubidaDeCv, TextoDeConsentimiento],
+  imports: [NgTemplateOutlet, RouterLink, SubidaDeCv, TextoDeConsentimiento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../alta/alta.css', './cuenta.css'],
   templateUrl: './cuenta.page.html',
@@ -332,7 +332,7 @@ export class CuentaPage {
         }
       : {
           titulo: $localize`:Titulo de la confirmacion de retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.titulo:¿Retirar el consentimiento para usar IA con tu CV?`,
-          efecto: $localize`:Efecto de retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.texto:Si lo retiras, dejamos de enviar tu CV a Anthropic y Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.`,
+          efecto: $localize`:Efecto de retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.texto:Si lo retiras, dejamos de enviar tu CV a Anthropic o a Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.`,
           confirmar: $localize`:Boton que confirma retirar el consentimiento de usar la IA@@cuenta.consentimientos.ia.confirmar.si:Sí, retirar consentimiento`,
         };
   }

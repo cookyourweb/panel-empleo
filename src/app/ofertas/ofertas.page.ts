@@ -24,6 +24,8 @@ import { FuenteDeEncaje, ResumenDeEncaje } from './encaje';
 import { CandidaturasStore, ColumnaOrdenable } from './candidaturas.store';
 import { CambiosDeCandidatura } from './edicion';
 import { Columna, COLUMNAS, valorDeCelda } from './columnas';
+import { AvisoGeneral } from './aviso-general';
+import { AvisosDeCambios } from './avisos-de-cambios';
 import { EtiquetaEstado } from './etiqueta-estado';
 import { BarraDeSeleccion } from './barra-de-seleccion';
 import { ConfirmarEliminar } from './confirmar-eliminar';
@@ -41,10 +43,6 @@ const ANCHO_ACCIONES = 210;
 /** La columna del check, a la izquierda de la empresa. */
 const ANCHO_CHECK = 40;
 
-/** Lo que dura un aviso: mas si se puede deshacer, para que de tiempo. */
-const DURACION_AVISO = 4500;
-const DURACION_AVISO_CON_DESHACER = 10000;
-
 /** El filtro de alcanzables: apagado, esperando al servidor, listo, o roto (y entonces no se ofrece). */
 const ENCAJES = {
   inactivo: 'inactivo',
@@ -54,11 +52,6 @@ const ENCAJES = {
 } as const;
 
 type EstadoDeEncajes = (typeof ENCAJES)[keyof typeof ENCAJES];
-
-interface Aviso {
-  texto: string;
-  deshacer?: () => Promise<unknown>;
-}
 
 @Component({
   selector: 'app-ofertas',
@@ -72,7 +65,9 @@ interface Aviso {
     ConfirmarEliminar,
     ListaDeEliminadas,
     ContenedorDeCuota,
+    AvisoGeneral,
   ],
+  providers: [AvisosDeCambios],
   templateUrl: './ofertas.page.html',
   styleUrl: './ofertas.page.css',
   host: { '(document:keydown.escape)': 'cerrar()' },
@@ -140,8 +135,9 @@ export class OfertasPage implements OnInit {
   protected readonly algunaMarcada = computed(() => this.store.seleccionadas().size > 0 && !this.todasMarcadas());
   protected readonly confirmando = signal<Candidatura[] | null>(null);
   protected readonly viendoEliminadas = signal(false);
-  protected readonly aviso = signal<Aviso | null>(null);
-  private temporizador?: ReturnType<typeof setTimeout>;
+  protected readonly avisos = inject(AvisosDeCambios);
+  /** El cambio de un estado desde la ficha: el mismo camino que el de la barra. */
+  protected readonly cambiarEstadoDe = (id: string, estado: EstadoDeCandidatura) => this.avisos.cambiarEstado([id], estado);
   protected readonly estados = ESTADOS;
   protected readonly nombre = nombreDeEstado;
   protected readonly descripcionDeAccion = descripcionDeAccion;
@@ -321,13 +317,13 @@ export class OfertasPage implements OnInit {
   protected async eliminar(): Promise<void> {
     const ids = (this.confirmando() ?? []).map((una) => una.id);
     this.confirmando.set(null);
-    await this.intentar(async () => {
+    await this.avisos.intentar(async () => {
       const hechas = await this.store.eliminar(ids);
       if (hechas.includes(this.ficha() ?? '')) {
         this.cerrar();
       }
       const fallidas = ids.length - hechas.length;
-      this.avisar({
+      this.avisos.avisar({
         texto:
           plural(
             hechas.length,
@@ -347,9 +343,9 @@ export class OfertasPage implements OnInit {
   }
 
   protected async restaurar(ids: string[]): Promise<void> {
-    await this.intentar(async () => {
+    await this.avisos.intentar(async () => {
       const vueltas = await this.store.restaurar(ids);
-      this.avisar({
+      this.avisos.avisar({
         texto: plural(
           vueltas.length,
           $localize`:Una oferta restaurada, detras del numero@@ofertas.aviso.restaurada:oferta restaurada`,
@@ -359,62 +355,7 @@ export class OfertasPage implements OnInit {
     });
   }
 
-  protected async cambiarEstado(estado: EstadoDeCandidatura): Promise<void> {
-    const ids = [...this.store.seleccionadas()];
-    await this.intentar(async () => {
-      const antes = await this.store.cambiarEstado(ids, estado);
-      if (!antes.length) {
-        const nuevo = nombreDeEstado(estado);
-        this.avisar({
-          texto: $localize`:Aviso de que ningun cambio de estado hizo falta@@ofertas.aviso.sinCambios:Ninguna cambia: ya estaban en ${nuevo}:estado:.`,
-        });
-        return;
-      }
-      this.avisar({
-        texto:
-          antes.length === 1
-            ? $localize`:Aviso de que una ficha cambio de estado@@ofertas.aviso.cambioUna:${antes.length}:cuantas: ficha pasa a ${nombreDeEstado(estado)}:estado:.`
-            : $localize`:Aviso de que varias fichas cambiaron de estado@@ofertas.aviso.cambioVarias:${antes.length}:cuantas: fichas pasan a ${nombreDeEstado(estado)}:estado:.`,
-        deshacer: async () => {
-          await this.store.devolverEstados(antes);
-          this.avisar({ texto: $localize`:Aviso tras deshacer un cambio de estado@@ofertas.aviso.deshecho:Cambio deshecho.` });
-        },
-      });
-    });
-  }
-
-  protected async deshacer(): Promise<void> {
-    const deshacer = this.aviso()?.deshacer;
-    this.aviso.set(null);
-    if (deshacer) {
-      await this.intentar(deshacer);
-    }
-  }
-
-  protected pausarAviso(): void {
-    clearTimeout(this.temporizador);
-  }
-
-  protected reanudarAviso(): void {
-    this.temporizador = setTimeout(() => this.aviso.set(null), DURACION_AVISO);
-  }
-
-  private avisar(aviso: Aviso): void {
-    clearTimeout(this.temporizador);
-    this.aviso.set(aviso);
-    this.temporizador = setTimeout(
-      () => this.aviso.set(null),
-      aviso.deshacer ? DURACION_AVISO_CON_DESHACER : DURACION_AVISO,
-    );
-  }
-
-  /** Un fallo de Notion se dice en el aviso; la tabla se queda como estaba. */
-  private async intentar(accion: () => Promise<unknown>): Promise<void> {
-    try {
-      await accion();
-    } catch (e) {
-      const motivo = e instanceof Error ? e.message : $localize`:Motivo cuando el error no trae mensaje@@ofertas.aviso.errorDesconocido:error desconocido`;
-      this.avisar({ texto: $localize`:Aviso de que una accion fallo, con el motivo@@ofertas.aviso.fallo:No se pudo: ${motivo}:motivo:` });
-    }
+  protected cambiarEstadoDeSeleccion(estado: EstadoDeCandidatura): Promise<void> {
+    return this.avisos.cambiarEstado([...this.store.seleccionadas()], estado);
   }
 }
