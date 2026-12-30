@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
+import { enviarConsentimiento } from '../compartido/consentimientos';
 import { CONFIGURACION_DE_SESION } from '../sesion/configuracion';
 import { Perfil, TipoDeConsentimiento } from './dominio';
 import { RepositorioDePerfil } from './repositorio-de-perfil';
@@ -67,6 +68,6 @@ export class RepositorioDePerfilHttp implements RepositorioDePerfil {
   }
 
   async consentir(tipo: TipoDeConsentimiento, version: string): Promise<void> {
-    await firstValueFrom(this.http.post(`${this.configuracion.urlApi}/consentimientos`, { tipo, version }));
+    await enviarConsentimiento(this.http, this.configuracion.urlApi, tipo, version);
   }
 }

@@ -1,0 +1,46 @@
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.seccion {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+:is(input[type='email'], input[type='tel'], input[type='url'], textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: transparent;
+  color: hsl(var(--foreground));
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+textarea:focus-visible,
+[tabindex='-1']:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+input[readonly] {
+  border-style: dashed;
+}
+
+[data-quitar-enlace],
+.confirmacion button {
+  margin-top: 0.5rem;
+}
+
+.resultado:empty {
+  display: none;
+}

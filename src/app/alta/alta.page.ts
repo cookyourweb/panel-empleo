@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ResumenDeArchivo } from '../compartido/resumen-de-archivo';
 import { SubidaDeCv } from '../compartido/subida-de-cv';
 import { AltaStore, Paso, PASOS } from './alta.store';
-import { Consentimiento } from './consentimiento';
+import { Consentimiento } from '../compartido/consentimiento';
 import { MotivoManual } from './dominio';
 import { FormularioManual } from './formulario-manual';
 import { IndicadorDePasos } from './indicador-de-pasos';
@@ -13,9 +13,13 @@ import { RevisionDeCampos } from './revision-de-campos';
 // Every reason starts from the same fact: the CV is stored. What failed is only the reading.
 const MENSAJES_DE_MOTIVO: Readonly<Record<MotivoManual, string>> = {
   desactivada: $localize`:Motivo manual, lectura apagada@@alta.manual.motivo.desactivada:Tu CV está guardado (cifrado). La lectura automática no está disponible por ahora, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
-  ya_usada: $localize`:Motivo manual, lectura ya usada@@alta.manual.motivo.yaUsada:Tu CV está guardado (cifrado). Ya has usado tu lectura automática, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
+  ya_usada: $localize`:Motivo manual, lectura ya usada@@alta.manual.motivo.yaUsada:Tu CV está guardado (cifrado). Ya has usado tu lectura de bienvenida: si guardas tu clave de IA en Tu cuenta, podrás repetirla. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.`,
   tope: $localize`:Motivo manual, tope mensual@@alta.manual.motivo.tope:Tu CV está guardado (cifrado). Hemos llegado al límite de lecturas automáticas de este mes, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
+  demasiadas_lecturas: $localize`:Motivo manual, demasiadas lecturas seguidas@@alta.manual.motivo.demasiadasLecturas:Tu CV está guardado. Has hecho muchas lecturas seguidas: prueba dentro de una hora. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.`,
+  clave_invalida: $localize`:Motivo manual, su clave no funciona@@alta.manual.motivo.claveInvalida:Tu CV está guardado. Tu clave de IA no funciona: revísala en Tu cuenta. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.`,
+  limite_de_tu_clave: $localize`:Motivo manual, limite de su clave@@alta.manual.motivo.limiteDeTuClave:Tu CV está guardado. Tu clave ha llegado a su límite o no tiene saldo: revísalo en tu proveedor. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.`,
   proveedor: $localize`:Motivo manual, fallo del proveedor@@alta.manual.motivo.proveedor:Tu CV está guardado y no has perdido tu intento: el servicio que lo lee no ha respondido y puedes volver a probar más tarde. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.`,
+  cv_no_disponible: $localize`:Motivo manual, no se pudo abrir el CV@@alta.manual.motivo.cvNoDisponible:Tu CV está guardado, pero no hemos podido abrirlo para leerlo, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
   indisponible: $localize`:Motivo manual, servicio no disponible@@alta.manual.motivo.indisponible:Tu CV está guardado. Ahora mismo no podemos leerlo automáticamente, así que rellena tu perfil a mano; solo te llevará unos minutos.`,
 };
 

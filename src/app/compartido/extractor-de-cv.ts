@@ -1,4 +1,4 @@
-import { ResultadoExtraccion } from './dominio';
+import { ResultadoExtraccion } from './extraccion';
 
 /** Subida del CV y propuesta de campos a partir de el. */
 export abstract class ExtractorDeCv {

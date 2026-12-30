@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { ResultadoExtraccion } from './dominio';
-import { ExtractorDeCv } from './extractor-de-cv';
+import { ExtractorDeCv } from '../compartido/extractor-de-cv';
 
 /** Siempre la misma propuesta: la demo no lee el archivo ni llama a ningun servicio. */
 @Injectable()

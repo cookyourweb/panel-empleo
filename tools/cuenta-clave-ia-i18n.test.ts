@@ -82,6 +82,21 @@ describe("cuenta: seccion de la clave de IA", () => {
     expect(ingles.get("cuenta.ia.borrar")?.destino).toBe("Delete key");
   });
 
+  it("la ayuda de la clave dice en ingles que tambien lee el CV y rellena el perfil", () => {
+    expect(origen.get("cuenta.ia.ayuda")?.origen.replace(/\s+/g, " ")).toContain("y para leer tu CV y rellenar tu perfil.");
+    expect(ingles.get("cuenta.ia.ayuda")?.destino?.replace(/\s+/g, " ")).toContain("and to read your CV and fill in your profile.");
+  });
+
+  it("ningun mensaje dice que el CV va a Anthropic y Groq: va a uno u otro", () => {
+    const juntos = [...origen, ...ingles]
+      .filter(([, u]) => /Anthropic (y|and) (a )?Groq/.test(`${u.origen} ${u.destino ?? ""}`))
+      .map(([id]) => id)
+      // Es una nota de los enlaces a las dos consolas, no dice a donde va el CV.
+      .filter((id) => id !== "cuenta.ia.consigue.o");
+
+    expect([...new Set(juntos)]).toEqual([]);
+  });
+
   it("ningun mensaje de cuenta.ia ni de cuota tiene español en ingles", () => {
     const ESPAÑOL = /[¿¡ñáéíóú]|\b(clave|tu|tus|puedes|cuota|restantes|gratuitas?)\b/i;
     const mezclados = [...ingles]

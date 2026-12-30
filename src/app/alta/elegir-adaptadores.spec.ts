@@ -1,6 +1,6 @@
 import { elegirAdaptadoresDeAlta } from './elegir-adaptadores';
 import { ExtractorDeCvDemo } from './extractor-de-cv-demo';
-import { ExtractorDeCvHttp } from './extractor-de-cv-http';
+import { ExtractorDeCvHttp } from '../compartido/extractor-de-cv-http';
 import { RepositorioDePerfilDemo } from './repositorio-de-perfil-demo';
 import { RepositorioDePerfilHttp } from './repositorio-de-perfil-http';
 

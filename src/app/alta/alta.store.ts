@@ -7,10 +7,9 @@ import {
   Perfil,
   Propuesta,
   SubidaRechazada,
-  TIPOS_DE_CONSENTIMIENTO,
-  VERSION_DE_CONSENTIMIENTO,
 } from './dominio';
-import { ExtractorDeCv } from './extractor-de-cv';
+import { registrarConsentimientosDelCv } from '../compartido/consentimientos';
+import { ExtractorDeCv } from '../compartido/extractor-de-cv';
 import { RepositorioDePerfil } from './repositorio-de-perfil';
 
 export const PASOS = {
@@ -82,8 +81,7 @@ export class AltaStore {
     this._errorDeConsentimiento.set(false);
     this._consentiendo.set(true);
     try {
-      await this.repositorio.consentir(TIPOS_DE_CONSENTIMIENTO.almacenarCv, VERSION_DE_CONSENTIMIENTO);
-      await this.repositorio.consentir(TIPOS_DE_CONSENTIMIENTO.enviarCvAIa, VERSION_DE_CONSENTIMIENTO);
+      await registrarConsentimientosDelCv((tipo, version) => this.repositorio.consentir(tipo, version));
     } catch {
       this._errorDeConsentimiento.set(true);
       return;
