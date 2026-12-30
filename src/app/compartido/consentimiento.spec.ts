@@ -37,7 +37,7 @@ describe('Consentimiento', () => {
     expect([...aMano.classList]).toEqual(expect.arrayContaining(['boton', 'boton--neutro']));
   });
 
-  it('dice que el CV se guarda cifrado y que puede ir a Anthropic y Groq', async () => {
+  it('dice que el CV se guarda cifrado y que puede ir a Anthropic o a Groq', async () => {
     const { raiz } = await pintar();
     const texto = raiz.textContent ?? '';
 
@@ -46,15 +46,24 @@ describe('Consentimiento', () => {
     expect(texto).toContain('Groq');
   });
 
-  it('dice la verdad completa: Estados Unidos, extraer el perfil una vez y generar CV y cartas cuando ella lo pide', async () => {
+  it('dice la verdad completa: Estados Unidos, leer el perfil cada vez que lo pide y generar CV y cartas', async () => {
     const { raiz } = await pintar();
-    const texto = raiz.querySelector('#consentimiento-texto')!.textContent ?? '';
+    const texto = (raiz.querySelector('#consentimiento-texto')!.textContent ?? '').replace(/\s+/g, ' ');
 
+    expect(texto).toContain('se envía a Anthropic o a Groq');
     expect(texto).toContain('Estados Unidos');
-    expect(texto).toContain('una vez');
-    expect(texto).toContain('CV y cartas de presentación');
-    expect(texto).toContain('Cuando lo pidas');
+    expect(texto).toContain('cada vez que lo pides');
+    expect(texto).not.toContain('una vez a Anthropic');
+    expect(texto).toContain('Cuando lo pidas, también se envía para generar CV y cartas de presentación');
     expect(texto).not.toContain('una sola vez a proveedores externos');
+  });
+
+  it('dice con que cuenta se procesa: la suya si guardo su clave, la nuestra en la lectura de bienvenida', async () => {
+    const { raiz } = await pintar();
+    const texto = (raiz.querySelector('#consentimiento-texto')!.textContent ?? '').replace(/\s+/g, ' ');
+
+    expect(texto).toContain('Si tienes guardada tu propia clave, se procesa en tu cuenta con ese proveedor y según sus condiciones.');
+    expect(texto).toContain('Si no la tienes, la lectura de bienvenida se hace con nuestra cuenta.');
   });
 
   it('dice que puede borrar el CV o retirar el consentimiento desde Tu cuenta', async () => {
@@ -72,6 +81,7 @@ describe('Consentimiento', () => {
     expect(etiqueta).toContain('Anthropic');
     expect(etiqueta).toContain('Groq');
     expect(etiqueta).toContain('generar');
+    expect(etiqueta.replace(/\s+/g, ' ')).toContain('se envíe a Anthropic o a Groq');
   });
 
   it('el texto no usa guiones largos ni flechas', async () => {

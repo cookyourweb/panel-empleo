@@ -2544,7 +2544,7 @@
     </unit>
     <unit id="alta.consentimiento.titulo">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:14</note>
+        <note category="location">src/app/compartido/consentimiento.ts:14</note>
         <note category="description">Titulo del paso de consentimiento</note>
       </notes>
       <segment>
@@ -2554,7 +2554,7 @@
     </unit>
     <unit id="alta.consentimiento.texto">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:20</note>
+        <note category="location">src/app/compartido/consentimiento.ts:20</note>
         <note category="description">Que se guarda del CV</note>
       </notes>
       <segment>
@@ -2564,17 +2564,17 @@
     </unit>
     <unit id="alta.consentimiento.textoIa">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:23</note>
+        <note category="location">src/app/compartido/consentimiento.ts:23</note>
         <note category="description">A quien se envia el CV y para que</note>
       </notes>
       <segment>
-        <source>Para proponerte los datos de tu perfil, el texto de tu CV se envía una vez a Anthropic y a Groq, proveedores de inteligencia artificial que lo procesan en Estados Unidos. Cuando lo pidas, también se envía para generar CV y cartas de presentación adaptados a cada oferta.</source>
-        <target>To suggest your profile details, the text of your CV is sent once to Anthropic and Groq, artificial intelligence providers that process it in the United States. When you ask for it, it is also sent to generate CVs and cover letters tailored to each job offer.</target>
+        <source>Para proponerte los datos de tu perfil, el texto de tu CV se envía a Anthropic o a Groq, proveedores de inteligencia artificial que lo procesan en Estados Unidos, cada vez que lo pides. Cuando lo pidas, también se envía para generar CV y cartas de presentación adaptados a cada oferta. Si tienes guardada tu propia clave, se procesa en tu cuenta con ese proveedor y según sus condiciones. Si no la tienes, la lectura de bienvenida se hace con nuestra cuenta.</source>
+        <target>To suggest your profile details, the text of your CV is sent to Anthropic or Groq, artificial intelligence providers that process it in the United States, every time you ask for it. When you ask for it, it is also sent to generate CVs and cover letters tailored to each job offer. If you have saved your own key, it is processed in your account with that provider and under its terms. If you have not, the welcome reading is done with our account.</target>
       </segment>
     </unit>
     <unit id="alta.consentimiento.textoDerechos">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:28</note>
+        <note category="location">src/app/compartido/consentimiento.ts:28</note>
         <note category="description">Como borrar el CV o retirar el consentimiento</note>
       </notes>
       <segment>
@@ -2584,7 +2584,7 @@
     </unit>
     <unit id="alta.consentimiento.privacidadAntes">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:32</note>
+        <note category="location">src/app/compartido/consentimiento.ts:32</note>
         <note category="description">Antes del enlace a la politica de privacidad</note>
       </notes>
       <segment>
@@ -2594,7 +2594,7 @@
     </unit>
     <unit id="alta.consentimiento.privacidad">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:33</note>
+        <note category="location">src/app/compartido/consentimiento.ts:33</note>
         <note category="description">Enlace a la politica de privacidad</note>
       </notes>
       <segment>
@@ -2604,17 +2604,17 @@
     </unit>
     <unit id="alta.consentimiento.casilla">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:56</note>
+        <note category="location">src/app/compartido/consentimiento.ts:56</note>
         <note category="description">Casilla de consentimiento</note>
       </notes>
       <segment>
-        <source>Entiendo y acepto que mi CV se guarde cifrado y que se envíe a Anthropic y Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
-        <target>I understand and agree that my CV is stored encrypted and sent to Anthropic and Groq, in the United States, to extract my profile and to generate my CVs and cover letters when I ask for them.</target>
+        <source>Entiendo y acepto que mi CV se guarde cifrado y que se envíe a Anthropic o a Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
+        <target>I understand and agree that my CV is stored encrypted and sent to Anthropic or Groq, in the United States, to extract my profile and to generate my CVs and cover letters when I ask for them.</target>
       </segment>
     </unit>
     <unit id="alta.consentimiento.mayor">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:70</note>
+        <note category="location">src/app/compartido/consentimiento.ts:70</note>
         <note category="description">Casilla de mayoria de edad</note>
       </notes>
       <segment>
@@ -2624,7 +2624,7 @@
     </unit>
     <unit id="alta.consentimiento.error">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:40</note>
+        <note category="location">src/app/compartido/consentimiento.ts:40</note>
         <note category="description">Error al registrar el consentimiento</note>
       </notes>
       <segment>
@@ -2634,7 +2634,7 @@
     </unit>
     <unit id="alta.consentimiento.continuar">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:51</note>
+        <note category="location">src/app/compartido/consentimiento.ts:51</note>
         <note category="description">Boton que acepta el consentimiento</note>
       </notes>
       <segment>
@@ -2644,7 +2644,7 @@
     </unit>
     <unit id="alta.consentimiento.registrando">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:52</note>
+        <note category="location">src/app/compartido/consentimiento.ts:52</note>
         <note category="description">Boton de consentimiento mientras se registra</note>
       </notes>
       <segment>
@@ -2654,7 +2654,7 @@
     </unit>
     <unit id="alta.consentimiento.aMano">
       <notes>
-        <note category="location">src/app/alta/consentimiento.ts:59</note>
+        <note category="location">src/app/compartido/consentimiento.ts:59</note>
         <note category="description">Boton para rellenar el perfil sin subir CV</note>
       </notes>
       <segment>
@@ -3088,8 +3088,8 @@
         <note category="description">Motivo manual, lectura ya usada</note>
       </notes>
       <segment>
-        <source>Tu CV está guardado (cifrado). Ya has usado tu lectura automática, así que rellena tu perfil a mano; solo te llevará unos minutos.</source>
-        <target>Your CV is saved (encrypted). You have already used your automatic reading, so please fill in your profile by hand; it will only take a few minutes.</target>
+        <source>Tu CV está guardado (cifrado). Ya has usado tu lectura de bienvenida: si guardas tu clave de IA en Tu cuenta, podrás repetirla. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved (encrypted). You have already used your welcome reading: if you save your AI key in Your account, you can repeat it. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
       </segment>
     </unit>
     <unit id="alta.manual.motivo.tope">
@@ -3100,6 +3100,36 @@
       <segment>
         <source>Tu CV está guardado (cifrado). Hemos llegado al límite de lecturas automáticas de este mes, así que rellena tu perfil a mano; solo te llevará unos minutos.</source>
         <target>Your CV is saved (encrypted). We have reached this month's limit of automatic readings, so please fill in your profile by hand; it will only take a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.demasiadasLecturas">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:18</note>
+        <note category="description">Motivo manual, demasiadas lecturas seguidas</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Has hecho muchas lecturas seguidas: prueba dentro de una hora. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved. You have made many readings in a row: try again in an hour. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.claveInvalida">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:19</note>
+        <note category="description">Motivo manual, su clave no funciona</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Tu clave de IA no funciona: revísala en Tu cuenta. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved. Your AI key does not work: check it in Your account. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.limiteDeTuClave">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:20</note>
+        <note category="description">Motivo manual, limite de su clave</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado. Tu clave ha llegado a su límite o no tiene saldo: revísalo en tu proveedor. Mientras tanto, rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved. Your key has reached its limit or has no credit: check it with your provider. In the meantime, please fill in your profile by hand; it will only take a few minutes.</target>
       </segment>
     </unit>
     <unit id="alta.manual.motivo.proveedor">
@@ -3558,8 +3588,8 @@
         <note category="description">Descripcion del consentimiento de enviar el CV a la IA</note>
       </notes>
       <segment>
-        <source>Enviar mi CV a Anthropic y Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida</source>
-        <target>Send my CV to Anthropic and Groq (United States) to extract my profile and to generate my CVs and cover letters when I ask for them</target>
+        <source>Enviar mi CV a Anthropic o a Groq (Estados Unidos) para extraer mi perfil y para generar mis CV y cartas cuando lo pida</source>
+        <target>Send my CV to Anthropic or Groq (United States) to extract my profile and to generate my CVs and cover letters when I ask for them</target>
       </segment>
     </unit>
     <unit id="cuenta.consentimientos.retirado">
@@ -3628,8 +3658,8 @@
         <note category="description">Efecto de retirar el consentimiento de usar la IA</note>
       </notes>
       <segment>
-        <source>Si lo retiras, dejamos de enviar tu CV a Anthropic y Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.</source>
-        <target>If you withdraw it, we stop sending your CV to Anthropic and Groq, so we will not be able to extract your profile or generate tailored CVs and cover letters. Your profile stays as it is.</target>
+        <source>Si lo retiras, dejamos de enviar tu CV a Anthropic o a Groq, así que no podremos extraer tu perfil ni generar CV y cartas adaptados. Tu perfil se queda como está.</source>
+        <target>If you withdraw it, we stop sending your CV to Anthropic or Groq, so we will not be able to extract your profile or generate tailored CVs and cover letters. Your profile stays as it is.</target>
       </segment>
     </unit>
     <unit id="cuenta.consentimientos.ia.confirmar.si">
@@ -3738,8 +3768,8 @@
         <note category="description">Casilla opcional de usar la IA al subir el CV desde la cuenta</note>
       </notes>
       <segment>
-        <source>Opcional: acepto que mi CV se envíe a Anthropic y Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
-        <target>Optional: I agree that my CV is sent to Anthropic and Groq, in the United States, to extract my profile and to generate my CVs and letters when I ask for them.</target>
+        <source>Opcional: acepto que mi CV se envíe a Anthropic o a Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.</source>
+        <target>Optional: I agree that my CV is sent to Anthropic or Groq, in the United States, to extract my profile and to generate my CVs and letters when I ask for them.</target>
       </segment>
     </unit>
     <unit id="cuenta.subir.explicacionCon">
@@ -4300,10 +4330,10 @@
     <unit id="cuenta.ia.ayuda">
       <notes><note category="location">src/app/cuenta/cuenta.page.html:1</note><note category="description">Ayuda del bloque BYOK</note></notes>
       <segment>
-        <source>Guarda tu propia clave de Anthropic o Groq para generar CV y cartas. Groq tiene un nivel gratuito, así que
+        <source>Guarda tu propia clave de Anthropic o Groq para generar CV y cartas, y para leer tu CV y rellenar tu perfil. Groq tiene un nivel gratuito, así que
       puedes seguir generando sin pagar cuando se acabe tu cuota del mes: las generaciones con tu clave no cuentan en tu cuota.
       Se guarda cifrada y nunca se muestra completa. Si no tienes clave, puedes usar las 3 generaciones de prueba.</source>
-        <target>Save your own Anthropic or Groq key to generate CVs and cover letters. Groq has a free tier, so you can
+        <target>Save your own Anthropic or Groq key to generate CVs and cover letters, and to read your CV and fill in your profile. Groq has a free tier, so you can
       keep generating without paying when your monthly quota runs out: generations with your key do not count against your quota.
       It is stored encrypted and never shown in full. If you do not have a key, you can use the 3 free trial generations.</target>
       </segment>
@@ -5202,6 +5232,276 @@
       <segment>
         <source>Hemos quitado el enlace.</source>
         <target>We have removed the link.</target>
+      </segment>
+    </unit>
+    <unit id="alta.manual.motivo.cvNoDisponible">
+      <notes>
+        <note category="location">src/app/alta/alta.page.ts:19</note>
+        <note category="description">Motivo manual, no se pudo abrir el CV</note>
+      </notes>
+      <segment>
+        <source>Tu CV está guardado, pero no hemos podido abrirlo para leerlo, así que rellena tu perfil a mano; solo te llevará unos minutos.</source>
+        <target>Your CV is saved, but we could not open it to read it, so please fill in your profile by hand; it will only take a few minutes.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.estado.aceptada">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:39</note>
+        <note category="description">Estado de una propuesta del CV ya aceptada</note>
+      </notes>
+      <segment>
+        <source>Aceptado y puesto en el formulario. Pulsa «Guardar cambios» para guardarlo.</source>
+        <target>Accepted and added to the form. Press “Save changes” to save it.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.estado.descartada">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:40</note>
+        <note category="description">Estado de una propuesta del CV descartada</note>
+      </notes>
+      <segment>
+        <source>Descartado. Tu dato se queda como estaba.</source>
+        <target>Discarded. Your value stays as it was.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.fuente.subido">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:60</note>
+        <note category="description">De que CV se ha leido, el subido</note>
+      </notes>
+      <segment>
+        <source>Hemos leído el CV que has subido.</source>
+        <target>We have read the CV you uploaded.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.fuente.drive">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:61</note>
+        <note category="description">De que CV se ha leido, el de Drive</note>
+      </notes>
+      <segment>
+        <source>Hemos leído tu CV maestro de Drive.</source>
+        <target>We have read your master CV from Drive.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.desactivada">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:65</note>
+        <note category="description">Por que no se lee el CV, lectura apagada</note>
+      </notes>
+      <segment>
+        <source>La lectura automática está desactivada por ahora. Puedes editar tu perfil a mano.</source>
+        <target>Automatic reading is turned off for now. You can edit your profile by hand.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.yaUsada">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:66</note>
+        <note category="description">Por que no se lee el CV, lectura ya usada</note>
+      </notes>
+      <segment>
+        <source>Ya has usado tu lectura de bienvenida.</source>
+        <target>You have already used your welcome reading.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.tope">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:67</note>
+        <note category="description">Por que no se lee el CV, tope de gasto</note>
+      </notes>
+      <segment>
+        <source>Se ha alcanzado el tope de gasto común de este mes.</source>
+        <target>The shared spending limit for this month has been reached.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.demasiadasLecturas">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:68</note>
+        <note category="description">Por que no se lee el CV, demasiadas lecturas seguidas</note>
+      </notes>
+      <segment>
+        <source>Has hecho muchas lecturas seguidas. Prueba dentro de una hora.</source>
+        <target>You have made many readings in a row. Try again in an hour.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.claveInvalida">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:69</note>
+        <note category="description">Por que no se lee el CV, su clave no funciona</note>
+      </notes>
+      <segment>
+        <source>Tu clave de IA no funciona. Revísala en Tu cuenta.</source>
+        <target>Your AI key does not work. Check it in Your account.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.limiteDeTuClave">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:70</note>
+        <note category="description">Por que no se lee el CV, limite de su clave</note>
+      </notes>
+      <segment>
+        <source>Tu clave ha llegado a su límite o no tiene saldo. Revísalo en tu proveedor.</source>
+        <target>Your key has reached its limit or has no credit. Check it with your provider.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.guardaClave">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:117</note>
+        <note category="description">Invitacion a guardar su clave para repetir la lectura</note>
+      </notes>
+      <segment>
+        <source>Guarda tu clave de IA en Tu cuenta para repetirla.</source>
+        <target>Save your AI key in Your account to repeat it.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.proveedor">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:68</note>
+        <note category="description">Por que no se lee el CV, fallo del proveedor</note>
+      </notes>
+      <segment>
+        <source>El servicio que lee tu CV no ha respondido. Prueba de nuevo más tarde.</source>
+        <target>The service that reads your CV did not respond. Try again later.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.noDisponible">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:69</note>
+        <note category="description">Por que no se lee el CV, no se pudo abrir</note>
+      </notes>
+      <segment>
+        <source>No hemos podido abrir tu CV. Súbelo de nuevo en Tu cuenta o comprueba que tu CV maestro de Drive se pueda abrir.</source>
+        <target>We could not open your CV. Upload it again in Your account or check that your master CV in Drive can be opened.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.motivo.indisponible">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:70</note>
+        <note category="description">Por que no se lee el CV, servicio no disponible</note>
+      </notes>
+      <segment>
+        <source>Ahora mismo no podemos leer tu CV. Prueba más tarde o edita tu perfil a mano.</source>
+        <target>We cannot read your CV right now. Try again later or edit your profile by hand.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.leido">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:74</note>
+        <note category="description">Aviso de que hay propuestas del CV para revisar</note>
+      </notes>
+      <segment>
+        <source>Revisa lo que hemos leído en tu CV. Nada se guarda hasta que pulses «Guardar cambios».</source>
+        <target>Review what we have read in your CV. Nothing is saved until you press “Save changes”.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.nada">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:75</note>
+        <note category="description">Aviso de que el CV no aporta ningun dato</note>
+      </notes>
+      <segment>
+        <source>No hemos encontrado en tu CV ningún dato que proponerte.</source>
+        <target>We found nothing in your CV to suggest.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.sinCv">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:77</note>
+        <note category="description">Aviso de que no hay ningun CV que leer</note>
+      </notes>
+      <segment>
+        <source>Sube tu CV en Tu cuenta. Si usas un CV maestro de Drive, comprueba que se pueda abrir.</source>
+        <target>Upload your CV in Your account. If you use a master CV in Drive, check that it can be opened.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.titulo">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:91,92</note>
+        <note category="description">Titulo de rellenar el perfil desde el CV</note>
+      </notes>
+      <segment>
+        <source>Desde tu CV</source>
+        <target>From your CV</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.coste">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:92,95</note>
+        <note category="description">Coste de leer el CV con IA</note>
+      </notes>
+      <segment>
+        <source>Usa IA. La primera lectura va por nuestra cuenta; con tu clave puedes repetirla.</source>
+        <target>Uses AI. The first reading is on us; with your own key you can repeat it.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.rellenar">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:103,106</note>
+        <note category="description">Boton que rellena el perfil desde el CV</note>
+      </notes>
+      <segment>
+        <source>Rellenar desde mi CV</source>
+        <target>Fill in from my CV</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.irACuenta">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:114,117</note>
+        <note category="description">Enlace a la cuenta para subir el CV</note>
+      </notes>
+      <segment>
+        <source>Ir a Tu cuenta</source>
+        <target>Go to Your account</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.faltaConsentimiento">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:124,127</note>
+        <note category="description">Por que hace falta consentir para leer el CV</note>
+      </notes>
+      <segment>
+        <source>Para leer tu CV necesitamos tu consentimiento vigente.</source>
+        <target>To read your CV we need your current consent.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.actual">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:143,146</note>
+        <note category="description">Antes del valor que hay ahora en el perfil</note>
+      </notes>
+      <segment>
+        <source>Ahora tienes:</source>
+        <target>You currently have:</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.propuesto">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:147,148</note>
+        <note category="description">Etiqueta del valor propuesto, editable</note>
+      </notes>
+      <segment>
+        <source>Propuesta (puedes corregirla)</source>
+        <target>Suggestion (you can correct it)</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.suma">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:151,154</note>
+        <note category="description">Aviso de que aceptar una lista no la reemplaza</note>
+      </notes>
+      <segment>
+        <source>Al aceptar se añade lo que falte a tu lista; no se quita nada.</source>
+        <target>Accepting adds what is missing to your list; nothing is removed.</target>
+      </segment>
+    </unit>
+    <unit id="perfil.cv.vacio">
+      <notes>
+        <note category="location">src/app/perfil/rellenar-desde-cv.ts:256</note>
+        <note category="description">Un dato del perfil que esta vacio</note>
+      </notes>
+      <segment>
+        <source>(nada)</source>
+        <target>(nothing)</target>
       </segment>
     </unit>
   </file>

@@ -118,4 +118,13 @@ describe('RepositorioDeMiPerfilHttp', () => {
     expect(error.estado).toBe(422);
     expect(error.campos).toEqual(['salario_min', 'stack']);
   });
+
+  it('registra el consentimiento con POST /consentimientos', async () => {
+    const hecho = repositorio.consentir('enviar_cv_a_ia', 'v3');
+    const peticion = http.expectOne(`${API}/consentimientos`);
+    expect(peticion.request.method).toBe('POST');
+    expect(peticion.request.body).toEqual({ tipo: 'enviar_cv_a_ia', version: 'v3' });
+    peticion.flush(null);
+    await hecho;
+  });
 });

@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
+import { enviarConsentimiento, TipoDeConsentimiento } from '../compartido/consentimientos';
 import { CONFIGURACION_DE_SESION } from '../sesion/configuracion';
 import { Busqueda, CambiosDeFicha, ErrorDeGuardado, Ficha, ServicioNoDisponible } from './dominio';
 import { RepositorioDeMiPerfil } from './repositorio-de-mi-perfil';
@@ -52,6 +53,10 @@ export class RepositorioDeMiPerfilHttp implements RepositorioDeMiPerfil {
     } catch (error) {
       throw errorDeGuardado(error);
     }
+  }
+
+  async consentir(tipo: TipoDeConsentimiento, version: string): Promise<void> {
+    await enviarConsentimiento(this.http, this.configuracion.urlApi, tipo, version);
   }
 
   private async pedirBusqueda(): Promise<Busqueda> {

@@ -8,6 +8,10 @@
     <p i18n="Explicacion de la pantalla del perfil@@perfil.explicacion">
       Con estos datos buscamos y puntuamos ofertas y preparamos tus CV. Corrige lo que no esté bien.
     </p>
+    @if (conBusqueda()) {
+      <!-- Fuera del formulario: Enter en una propuesta no debe guardar. -->
+      <app-rellenar-desde-cv [actuales]="datos" [bloqueado]="guardando()" (aceptada)="aceptarDelCv($event)" />
+    }
     <form novalidate (submit)="guardar($event)">
       <fieldset [disabled]="guardando()">
         <section class="seccion" aria-labelledby="perfil-contacto">

@@ -500,6 +500,20 @@ describe('CuentaPage', () => {
     });
   });
 
+  describe('a donde se envia el CV', () => {
+    it('la lista de consentimientos y la retirada dicen Anthropic o Groq, como el texto del consentimiento', async () => {
+      const { raiz, pulsar } = await pintar();
+
+      const lista = raiz.querySelector('#consentimiento-enviar_cv_a_ia')!.textContent!;
+      expect(lista).toContain('a Anthropic o a Groq (Estados Unidos)');
+
+      await pulsar('[data-retirar="enviar_cv_a_ia"]');
+
+      const confirmacion = raiz.querySelector('[data-confirmacion-consentimiento="enviar_cv_a_ia"]')!.textContent!;
+      expect(confirmacion).toContain('dejamos de enviar tu CV a Anthropic o a Groq');
+    });
+  });
+
   describe('clave de IA propia (Anthropic o Groq)', () => {
     it('explica que sirve una clave de Anthropic o de Groq, que Groq tiene capa gratuita y que no cuenta en la cuota', async () => {
       const { raiz } = await pintar();
@@ -509,6 +523,25 @@ describe('CuentaPage', () => {
       expect(ayuda).toContain('Groq tiene un nivel gratuito');
       expect(ayuda).toContain('no cuentan en tu cuota');
       expect(ayuda.toLowerCase()).not.toMatch(/suscripci|precio|plan /);
+    });
+
+    it('dice que la clave tambien se usa para leer su CV y rellenar su perfil', async () => {
+      const { raiz } = await pintar();
+
+      const ayuda = raiz.querySelector('[data-ayuda-ia]')!.textContent!.replace(/\s+/g, ' ');
+      expect(ayuda).toContain('para generar CV y cartas, y para leer tu CV y rellenar tu perfil.');
+    });
+
+    it('el campo de la clave se describe con el texto de ayuda: cada id de aria-describedby existe', async () => {
+      const { raiz } = await pintar();
+
+      const campo = raiz.querySelector<HTMLInputElement>('[data-campo-clave]')!;
+      const ids = (campo.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
+      expect(ids.length).toBeGreaterThan(0);
+      for (const id of ids) {
+        expect(raiz.querySelector(`#${id}`)).not.toBeNull();
+      }
+      expect(raiz.querySelector('[data-ayuda-ia]')!.id).toBe('cuenta-ia-ayuda');
     });
 
     it('una clave de Groq (gsk_) se guarda como proveedor groq', async () => {
@@ -565,7 +598,7 @@ describe('CuentaPage', () => {
       return { ...p, marcar, elegir, marcarObligatorias };
     }
 
-    it('sin ningun CV ofrece subirlo y enseña el texto del consentimiento v2 con la casilla de 18 años', async () => {
+    it('sin ningun CV ofrece subirlo y enseña el texto del consentimiento v3 con la casilla de 18 años', async () => {
       const { raiz } = await conSubida();
 
       const bloque = raiz.querySelector('[data-subir-cv]')!;
@@ -576,7 +609,7 @@ describe('CuentaPage', () => {
       expect(texto).toContain('Estados Unidos');
       expect(bloque.querySelector('label[for="subida-casilla-mayor"]')?.textContent).toContain('18 años o más');
       expect(bloque.querySelector('label[for="subida-casilla-guardar"]')?.textContent).toContain('cifrado');
-      expect(bloque.querySelector('label[for="subida-casilla-ia"]')?.textContent).toContain('Anthropic y Groq');
+      expect(bloque.querySelector('label[for="subida-casilla-ia"]')?.textContent).toContain('a Anthropic o a Groq');
     });
 
     it('sin URL de privacidad en la marca no se pinta ningun enlace', async () => {
@@ -608,7 +641,7 @@ describe('CuentaPage', () => {
       expect(raiz.querySelector('[data-subir-cv] input[type="file"]')).toBeNull();
     });
 
-    it('registra solo almacenar_cv (v2) y luego sube, sin pedir IA si no la marcó, y recarga la lista', async () => {
+    it('registra solo almacenar_cv (v3) y luego sube, sin pedir IA si no la marcó, y recarga la lista', async () => {
       const { raiz, marcarObligatorias, elegir } = await conSubida();
       repositorio.listarCvs.mockResolvedValue([CV_ES]);
       await marcarObligatorias();
@@ -617,7 +650,7 @@ describe('CuentaPage', () => {
       await elegir(archivo);
 
       expect(repositorio.consentir).toHaveBeenCalledTimes(1);
-      expect(repositorio.consentir).toHaveBeenCalledWith('almacenar_cv', 'v2');
+      expect(repositorio.consentir).toHaveBeenCalledWith('almacenar_cv', 'v3');
       expect(repositorio.subirCv).toHaveBeenCalledWith(archivo);
       expect(repositorio.consentir.mock.invocationCallOrder[0]).toBeLessThan(repositorio.subirCv.mock.invocationCallOrder[0]);
       expect(raiz.querySelector('[data-resultado]')!.textContent).toContain('Hemos guardado tu CV');
@@ -633,8 +666,8 @@ describe('CuentaPage', () => {
       await elegir();
 
       expect(repositorio.consentir.mock.calls).toEqual([
-        ['almacenar_cv', 'v2'],
-        ['enviar_cv_a_ia', 'v2'],
+        ['almacenar_cv', 'v3'],
+        ['enviar_cv_a_ia', 'v3'],
       ]);
     });
 
@@ -782,14 +815,14 @@ describe('CuentaPage', () => {
       expect(raiz.querySelector('[data-consentir]')).toBeNull();
     });
 
-    it('dar de nuevo solo el de la IA con un CV guardado: registra v2 y refresca /yo', async () => {
+    it('dar de nuevo solo el de la IA con un CV guardado: registra v3 y refresca /yo', async () => {
       repositorio.listarCvs.mockResolvedValue([{ idioma: 'es', formato: 'pdf', subidoEn: '2026-10-01T10:00:00+00:00' }]);
       consentimientos.set({ almacenarCv: true, enviarCvAIa: false });
       const { raiz, pulsar } = await pintar();
 
       await pulsar('[data-consentir="enviar_cv_a_ia"]');
 
-      expect(repositorio.consentir.mock.calls).toEqual([['enviar_cv_a_ia', 'v2']]);
+      expect(repositorio.consentir.mock.calls).toEqual([['enviar_cv_a_ia', 'v3']]);
       expect(sesion.refrescar).toHaveBeenCalledTimes(1);
       expect(raiz.querySelector('[data-resultado]')!.textContent).toContain('consentimiento');
     });
@@ -834,7 +867,7 @@ describe('CuentaPage', () => {
 
       expect(raiz.querySelector('[data-consentimiento-subida]')).not.toBeNull();
       await pulsar('[data-consentir="almacenar_cv"]');
-      expect(repositorio.consentir.mock.calls).toEqual([['almacenar_cv', 'v2']]);
+      expect(repositorio.consentir.mock.calls).toEqual([['almacenar_cv', 'v3']]);
       expect(repositorio.subirCv).not.toHaveBeenCalled();
     });
 

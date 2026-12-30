@@ -60,7 +60,7 @@ describe("contenedor unico de la plataforma", () => {
     ["src/app/entrada/entrada.page.html", ["columna-formulario", "titulo-seccion"]],
     ["src/app/cuenta/cuenta.page.html", ["columna-formulario", "titulo-seccion"]],
     ["src/app/alta/alta.page.ts", ["columna-formulario", "titulo-seccion"]],
-    ["src/app/alta/consentimiento.ts", ["columna-formulario", "titulo-seccion"]],
+    ["src/app/compartido/consentimiento.ts", ["columna-formulario", "titulo-seccion"]],
     ["src/app/alta/revision-de-campos.ts", ["columna-formulario", "titulo-seccion"]],
     ["src/app/alta/indicador-de-pasos.ts", ["columna-formulario"]],
     ["src/app/compartido/subida-de-cv.ts", ["columna-formulario", "titulo-seccion"]],

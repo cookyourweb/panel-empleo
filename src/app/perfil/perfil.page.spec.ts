@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { ExtractorDeCv } from '../compartido/extractor-de-cv';
+import { ResultadoExtraccion } from '../compartido/extraccion';
+import { Sesion } from '../sesion/sesion';
+
 import { Busqueda, ErrorDeGuardado, Ficha, ServicioNoDisponible } from './dominio';
 import { PerfilPage } from './perfil.page';
 import { RepositorioDeMiPerfil } from './repositorio-de-mi-perfil';
@@ -18,7 +22,9 @@ const BUSQUEDA: Busqueda = {
 };
 
 describe('PerfilPage', () => {
-  const repositorio = { leerFicha: vi.fn(), leerBusqueda: vi.fn(), guardarFicha: vi.fn(), guardarBusqueda: vi.fn() };
+  const repositorio = { leerFicha: vi.fn(), leerBusqueda: vi.fn(), guardarFicha: vi.fn(), guardarBusqueda: vi.fn(), consentir: vi.fn() };
+  const extractor = { subir: vi.fn(), extraer: vi.fn() };
+  const sesion = { consentimientosDados: vi.fn() };
   let fixture: ComponentFixture<PerfilPage>;
   let raiz: HTMLElement;
 
@@ -46,6 +52,8 @@ describe('PerfilPage', () => {
       providers: [
         provideRouter([]),
         { provide: RepositorioDeMiPerfil, useValue: repositorio },
+        { provide: ExtractorDeCv, useValue: extractor },
+        { provide: Sesion, useValue: sesion },
       ],
     });
   });
@@ -390,5 +398,321 @@ describe('PerfilPage', () => {
     await escribir('telefono', '611');
     await guardar();
     expect(repositorio.guardarFicha).toHaveBeenCalledWith({ telefono: '611' });
+  });
+
+  describe('Rellenar desde mi CV', () => {
+    const PROPUESTAS: ResultadoExtraccion = {
+      estado: 'propuesta',
+      propuestas: [
+        { campo: 'rol', valor: 'Tech Lead', cita: 'Tech Lead desde 2020' },
+        { campo: 'aniosExperiencia', valor: '12', cita: 'Más de 12 años' },
+        { campo: 'stack', valor: 'React, TypeScript, React Native', cita: 'React, TypeScript, React Native' },
+        { campo: 'idiomas', valor: 'ES, en', cita: 'Español e inglés' },
+        { campo: 'ubicacion', valor: 'Getafe', cita: '<img src=x onerror="alert(1)"> Getafe' },
+      ],
+    };
+
+    const el = <T extends HTMLElement = HTMLElement>(selector: string) => raiz.querySelector<T>(selector)!;
+    const boton = () => el<HTMLButtonElement>('[data-rellenar]');
+    const tarjeta = (campo: string) => el(`[data-propuesta="${campo}"]`);
+    const enTarjeta = <T extends HTMLElement = HTMLElement>(campo: string, selector: string) =>
+      tarjeta(campo).querySelector<T>(selector)!;
+    const anuncio = () => el('[data-anuncio-cv]').textContent!.trim();
+
+    async function pulsar(elemento: HTMLElement): Promise<void> {
+      elemento.click();
+      await estable();
+    }
+
+    async function escribir(input: HTMLInputElement, valor: string): Promise<void> {
+      input.value = valor;
+      input.dispatchEvent(new Event('input'));
+      await estable();
+    }
+
+    async function rellenar(resultado: ResultadoExtraccion = PROPUESTAS): Promise<void> {
+      extractor.extraer.mockResolvedValue(resultado);
+      await montar();
+      await pulsar(boton());
+    }
+
+    const etiquetas = (campo: string) =>
+      [...raiz.querySelectorAll(`[data-lista="${campo}"] [data-etiqueta]`)].map((e) => e.getAttribute('data-etiqueta'));
+
+    async function guardar(): Promise<void> {
+      await pulsar(el('[data-guardar]'));
+    }
+
+    beforeEach(() => {
+      repositorio.consentir.mockResolvedValue(undefined);
+    });
+
+    it('no lee el CV hasta que se pulsa, y avisa de que usa IA y quien paga', async () => {
+      await montar();
+
+      expect(extractor.extraer).not.toHaveBeenCalled();
+      expect(boton().textContent!.trim()).toBe('Rellenar desde mi CV');
+      expect(boton().type).toBe('button');
+      expect(raiz.textContent).toContain('Usa IA. La primera lectura va por nuestra cuenta; con tu clave puedes repetirla.');
+    });
+
+    it('sin perfil de busqueda no se ofrece: no habria donde guardar lo propuesto', async () => {
+      repositorio.leerBusqueda.mockResolvedValue(null);
+      await montar();
+
+      expect(boton()).toBeNull();
+    });
+
+    it('mientras lee deshabilita el boton, lo anuncia y no pide dos veces', async () => {
+      let resolver!: (r: ResultadoExtraccion) => void;
+      extractor.extraer.mockReturnValue(new Promise<ResultadoExtraccion>((r) => (resolver = r)));
+      await montar();
+      const region = el('[data-anuncio-cv]');
+      expect(region.getAttribute('role')).toBe('status');
+
+      boton().click();
+      boton().click();
+      await estable();
+
+      expect(extractor.extraer).toHaveBeenCalledTimes(1);
+      expect(boton().disabled).toBe(true);
+      expect(boton().getAttribute('aria-busy')).toBe('true');
+      expect(anuncio()).toContain('Leyendo tu CV');
+
+      resolver(PROPUESTAS);
+      await estable();
+      expect(boton().disabled).toBe(false);
+    });
+
+    it('enseña el valor propuesto, la frase del CV y el valor actual de cada campo', async () => {
+      await rellenar();
+
+      expect(enTarjeta<HTMLInputElement>('rol', 'input').value).toBe('Tech Lead');
+      expect(enTarjeta('rol', '[data-cita]').textContent).toContain('Tech Lead desde 2020');
+      expect(enTarjeta('rol', '[data-actual]').textContent).toContain('Frontend');
+      expect(enTarjeta('stack', '[data-actual]').textContent).toContain('angular, react');
+      expect(raiz.querySelectorAll('[data-propuesta]')).toHaveLength(5);
+      expect(el<HTMLInputElement>('#perfil-rol').value).toBe('Frontend');
+    });
+
+    it('la frase del CV se pinta como texto, no como HTML', async () => {
+      await rellenar();
+
+      expect(enTarjeta('ubicacion', '[data-cita]').textContent).toContain('<img src=x onerror="alert(1)">');
+      expect(raiz.querySelector('img')).toBeNull();
+    });
+
+    it('aceptar lleva el valor al formulario sin guardar nada', async () => {
+      await rellenar();
+
+      await pulsar(enTarjeta('rol', '[data-aceptar]'));
+
+      expect(el<HTMLInputElement>('#perfil-rol').value).toBe('Tech Lead');
+      expect(tarjeta('rol').textContent).toContain('Guardar cambios');
+      expect(enTarjeta('rol', '[data-aceptar]')).toBeNull();
+      expect(document.activeElement).toBe(enTarjeta('rol', '[data-estado]'));
+      expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+      expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+    });
+
+    it('guardar despues de aceptar usa el guardado de siempre, solo con lo aceptado', async () => {
+      await rellenar();
+      await pulsar(enTarjeta('rol', '[data-aceptar]'));
+      await pulsar(enTarjeta('anios_experiencia', '[data-aceptar]'));
+
+      await guardar();
+
+      expect(repositorio.guardarBusqueda).toHaveBeenCalledWith({ rol: 'Tech Lead', anios_experiencia: 12 });
+      expect(repositorio.guardarFicha).not.toHaveBeenCalled();
+    });
+
+    it('se puede editar la propuesta antes de aceptarla', async () => {
+      await rellenar();
+
+      await escribir(enTarjeta<HTMLInputElement>('rol', 'input'), 'Arquitecta frontend');
+      await pulsar(enTarjeta('rol', '[data-aceptar]'));
+
+      expect(el<HTMLInputElement>('#perfil-rol').value).toBe('Arquitecta frontend');
+    });
+
+    it('una propuesta vaciada no se puede aceptar', async () => {
+      await rellenar();
+
+      await escribir(enTarjeta<HTMLInputElement>('rol', 'input'), '  ');
+
+      expect(enTarjeta<HTMLButtonElement>('rol', '[data-aceptar]').disabled).toBe(true);
+    });
+
+    it('Enter en una propuesta no guarda el perfil', async () => {
+      await rellenar();
+
+      expect(enTarjeta('rol', 'input').closest('form')).toBeNull();
+    });
+
+    it('descartar deja el formulario como estaba', async () => {
+      await rellenar();
+
+      await pulsar(enTarjeta('rol', '[data-descartar]'));
+
+      expect(el<HTMLInputElement>('#perfil-rol').value).toBe('Frontend');
+      expect(tarjeta('rol').textContent).toContain('Descartado');
+      expect(enTarjeta('rol', '[data-aceptar]')).toBeNull();
+      expect(document.activeElement).toBe(enTarjeta('rol', '[data-estado]'));
+      await guardar();
+      expect(repositorio.guardarBusqueda).not.toHaveBeenCalled();
+    });
+
+    it('aceptar tecnologias e idiomas añade lo que falta y no reemplaza la lista', async () => {
+      await rellenar();
+
+      await pulsar(enTarjeta('stack', '[data-aceptar]'));
+      await pulsar(enTarjeta('idiomas', '[data-aceptar]'));
+
+      expect(etiquetas('stack')).toEqual(['angular', 'react', 'TypeScript', 'React Native']);
+      expect(etiquetas('idiomas')).toEqual(['es', 'en']);
+      expect(el('[data-lista="stack"] [data-quitar="TypeScript"]')).not.toBeNull();
+      await guardar();
+      expect(repositorio.guardarBusqueda).toHaveBeenCalledWith({
+        stack: ['angular', 'react', 'TypeScript', 'React Native'],
+        idiomas: ['es', 'en'],
+      });
+    });
+
+    it('mientras se guarda no se puede aceptar: la relectura lo pisaria', async () => {
+      repositorio.guardarBusqueda.mockReturnValue(new Promise(() => {}));
+      await rellenar();
+      await pulsar(enTarjeta('rol', '[data-aceptar]'));
+
+      await guardar();
+
+      expect(enTarjeta<HTMLButtonElement>('ubicacion', '[data-aceptar]').disabled).toBe(true);
+      expect(boton().disabled).toBe(true);
+    });
+
+    it.each([
+      ['subido', 'el CV que has subido'],
+      ['drive', 'CV maestro de Drive'],
+    ] as const)('dice de que CV ha leido: %s', async (fuente, texto) => {
+      await rellenar({ ...PROPUESTAS, fuente } as ResultadoExtraccion);
+
+      expect(el('[data-fuente]').textContent).toContain(texto);
+    });
+
+    it('si el CV no aporta nada, lo dice', async () => {
+      await rellenar({ estado: 'propuesta', propuestas: [] });
+
+      expect(el('[data-aviso-cv]').textContent).toContain('No hemos encontrado');
+    });
+
+    it('403: explica el consentimiento con el mismo texto del alta, sin dialogos del navegador', async () => {
+      const dialogo = vi.spyOn(window, 'confirm');
+      await rellenar({ estado: 'manual', motivo: 'indisponible', estadoHttp: 403 });
+
+      expect(el('[data-falta-consentimiento]').textContent).toContain('consentimiento');
+      expect(el('app-consentimiento #consentimiento-texto')).not.toBeNull();
+      expect(boton().disabled).toBe(true);
+      expect(repositorio.consentir).not.toHaveBeenCalled();
+      expect(dialogo).not.toHaveBeenCalled();
+    });
+
+    async function consentir(): Promise<void> {
+      await pulsar(el('#consentimiento-casilla'));
+      await pulsar(el('#consentimiento-mayor'));
+      await pulsar(el('[data-continuar]'));
+    }
+
+    it('403: al consentir registra los dos consentimientos y vuelve a leer', async () => {
+      await rellenar({ estado: 'manual', motivo: 'indisponible', estadoHttp: 403 });
+      extractor.extraer.mockResolvedValue(PROPUESTAS);
+
+      await consentir();
+
+      expect(repositorio.consentir.mock.calls).toEqual([['almacenar_cv', 'v3'], ['enviar_cv_a_ia', 'v3']]);
+      expect(sesion.consentimientosDados).toHaveBeenCalled();
+      expect(extractor.extraer).toHaveBeenCalledTimes(2);
+      expect(el('app-consentimiento')).toBeNull();
+      expect(tarjeta('rol')).not.toBeNull();
+    });
+
+    it('403: si no se puede registrar el consentimiento no se lee el CV', async () => {
+      repositorio.consentir.mockRejectedValue(new Error('x'));
+      await rellenar({ estado: 'manual', motivo: 'indisponible', estadoHttp: 403 });
+
+      await consentir();
+
+      expect(el('app-consentimiento .error')).not.toBeNull();
+      expect(sesion.consentimientosDados).not.toHaveBeenCalled();
+      expect(extractor.extraer).toHaveBeenCalledTimes(1);
+    });
+
+    it('403: «a mano» cierra el consentimiento sin registrar nada', async () => {
+      await rellenar({ estado: 'manual', motivo: 'indisponible', estadoHttp: 403 });
+
+      await pulsar(el('[data-a-mano]'));
+
+      expect(el('app-consentimiento')).toBeNull();
+      expect(boton().disabled).toBe(false);
+      expect(repositorio.consentir).not.toHaveBeenCalled();
+    });
+
+    it('404: manda a subir el CV en Tu cuenta', async () => {
+      await rellenar({ estado: 'manual', motivo: 'indisponible', estadoHttp: 404 });
+
+      expect(el('[data-aviso-cv]').textContent).toContain('Sube tu CV en Tu cuenta');
+      expect(el('[data-aviso-cv] a[href="/cuenta"]')).not.toBeNull();
+    });
+
+    it('503: dice que el servicio no esta disponible y deja probar otra vez', async () => {
+      await rellenar({ estado: 'manual', motivo: 'indisponible', estadoHttp: 503 });
+
+      expect(el('[data-aviso-cv]').textContent).toContain('El servicio no está disponible ahora mismo');
+      expect(boton().disabled).toBe(false);
+    });
+
+    it.each([
+      ['desactivada', 'desactivada'],
+      ['ya_usada', 'Ya has usado tu lectura de bienvenida.'],
+      ['tope', 'Se ha alcanzado el tope de gasto común de este mes.'],
+      ['demasiadas_lecturas', 'Has hecho muchas lecturas seguidas. Prueba dentro de una hora.'],
+      ['clave_invalida', 'Tu clave de IA no funciona. Revísala en Tu cuenta.'],
+      ['limite_de_tu_clave', 'Tu clave ha llegado a su límite o no tiene saldo. Revísalo en tu proveedor.'],
+      ['proveedor', 'no ha respondido'],
+      ['cv_no_disponible', 'No hemos podido abrir tu CV'],
+      ['indisponible', 'no podemos leer tu CV'],
+    ] as const)('motivo %s: mensaje en claro', async (motivo, texto) => {
+      await rellenar({ estado: 'manual', motivo } as ResultadoExtraccion);
+
+      expect(el('[data-aviso-cv]').textContent).toContain(texto);
+      expect(raiz.querySelectorAll('[data-propuesta]')).toHaveLength(0);
+    });
+
+    it.each(['ya_usada', 'tope'] as const)('%s sin clave guardada: invita a guardarla, con enlace a Tu cuenta', async (motivo) => {
+      await rellenar({ estado: 'manual', motivo, puedeConSuClave: true });
+
+      expect(el('[data-aviso-cv]').textContent).toContain('Guarda tu clave de IA en Tu cuenta para repetirla.');
+      expect(el('[data-aviso-cv] a[href="/cuenta"]')).not.toBeNull();
+    });
+
+    it.each(['ya_usada', 'tope'] as const)('%s sin la marca del servidor: no invita a guardar clave', async (motivo) => {
+      await rellenar({ estado: 'manual', motivo });
+
+      expect(el('[data-aviso-cv]').textContent).not.toContain('Guarda tu clave');
+      expect(el('[data-aviso-cv] a')).toBeNull();
+    });
+
+    it('clave_invalida: enlaza a Tu cuenta para revisarla', async () => {
+      await rellenar({ estado: 'manual', motivo: 'clave_invalida' });
+
+      expect(el('[data-aviso-cv] a[href="/cuenta"]')).not.toBeNull();
+    });
+
+    it('volver a leer quita el aviso y las propuestas anteriores', async () => {
+      await rellenar();
+      await pulsar(enTarjeta('rol', '[data-descartar]'));
+
+      await pulsar(boton());
+
+      expect(enTarjeta('rol', '[data-aceptar]')).not.toBeNull();
+    });
   });
 });

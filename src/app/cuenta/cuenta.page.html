@@ -132,7 +132,7 @@
                   (change)="alternar(marcaIa, $event)"
                 />
                 <label for="subida-casilla-ia" i18n="Casilla opcional de usar la IA al subir el CV desde la cuenta@@cuenta.subir.casillaIa">
-                  Opcional: acepto que mi CV se envíe a Anthropic y Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.
+                  Opcional: acepto que mi CV se envíe a Anthropic o a Groq, en Estados Unidos, para extraer mi perfil y para generar mis CV y cartas cuando yo lo pida.
                 </label>
               </div>
               <div class="casilla">
@@ -305,8 +305,8 @@
     <h2 class="titulo-seccion" id="cuenta-ia-titulo" tabindex="-1" data-titulo-seccion="ia" i18n="Titulo de la seccion de API key@@cuenta.ia.titulo">
       Tu clave de IA
     </h2>
-    <p class="pista" data-ayuda-ia i18n="Ayuda del bloque BYOK@@cuenta.ia.ayuda">
-      Guarda tu propia clave de Anthropic o Groq para generar CV y cartas. Groq tiene un nivel gratuito, así que
+    <p class="pista" id="cuenta-ia-ayuda" data-ayuda-ia i18n="Ayuda del bloque BYOK@@cuenta.ia.ayuda">
+      Guarda tu propia clave de Anthropic o Groq para generar CV y cartas, y para leer tu CV y rellenar tu perfil. Groq tiene un nivel gratuito, así que
       puedes seguir generando sin pagar cuando se acabe tu cuota del mes: las generaciones con tu clave no cuentan en tu cuota.
       Se guarda cifrada y nunca se muestra completa. Si no tienes clave, puedes usar las 3 generaciones de prueba.
     </p>
